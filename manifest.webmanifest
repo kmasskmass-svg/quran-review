@@ -1,0 +1,16 @@
+{
+ "name": "مراجعة الحفظ بخط المصحف",
+ "short_name": "مراجعة الحفظ",
+ "description": "اقرأ من حفظك فيظهر لك المصحف كلمةً كلمة، وينبّهك عند الخطأ.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "app.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fffdf7",
+ "theme_color": "#0e4a3b",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+ ]
+}
