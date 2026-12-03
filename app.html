@@ -24,7 +24,7 @@
 --bg:light-dark(#efece3,#0c1411);--paper:light-dark(#fffdf7,#131d19);--ink:light-dark(#191a17,#ece6d6);
 --green:light-dark(#0e4a3b,#0d3b2f);--green2:light-dark(#e3eee9,#17302a);--gold:light-dark(#a87a26,#cfa04c);
 --muted:light-dark(#6b6a62,#9c978a);--line:light-dark(#e2dccb,#25342e);--card:light-dark(#fffefa,#111a17);
---err:light-dark(#c0392b,#ff7466);--hint:light-dark(#b26b00,#f2b24a);--peek:light-dark(#a8a395,#6f7c76)}
+--err:light-dark(#c0392b,#ff7466);--readc:light-dark(#1f7a5c,#79d0ab);--hint:light-dark(#b26b00,#f2b24a);--peek:light-dark(#a8a395,#6f7c76)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -195,6 +195,12 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 .hmbar{position:sticky;top:0;z-index:16;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:500}
 .hmbar .btn{flex:0 0 auto;min-height:38px}
 #helpDlg{z-index:26}
+.msw{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;width:100%;max-width:min(640px,max(340px,calc((100svh - 150px)/1.5)))}
+.msw button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer}
+.msw button[aria-pressed=true]{background:var(--green);color:#fff}
+.nazar .w.h,.nazar .en.h{visibility:visible;color:var(--ink);background:none}
+.nazar .w.r,.nazar .w.n{color:var(--readc)}
+.nazar .w.cur{visibility:visible;color:var(--ink);background:none;box-shadow:inset 0 -.12em 0 var(--gold)}
 .guide details{border-bottom:1px dashed var(--line);padding:8px 0}
 .guide summary{cursor:pointer;font-weight:500;min-height:32px}
 .guide p{margin:6px 0 0;color:var(--muted)}
@@ -221,6 +227,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 <div class="hmbar" id="hmBar" hidden><span>وضع الشرح: اضغط أي زر أو خيار لتعرف عمله، دون أن يعمل.</span><button class="btn sm pri" id="hmEnd">إنهاء الشرح</button></div>
 <main>
  <section class="stage">
+  <div class="msw" id="modeSw" role="group" aria-label="نوع المراجعة"><button data-m="hifz">تسميع من الحفظ</button><button data-m="nazar">قراءة نظرًا</button></div>
   <div class="pnav"><button id="pPrev" aria-label="الصفحة السابقة">›</button><span id="pInfo">—</span><button id="pNext" aria-label="الصفحة التالية">‹</button></div>
   <div class="page" id="page"><div class="loading" id="loading">جارٍ تحميل المصحف…</div></div>
  </section>
@@ -235,7 +242,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
    <div class="heard" id="heard">ما يُسمع من تلاوتك يظهر هنا.</div>
    <p class="note" id="engNote"></p>
   </div>
-  <div class="card">
+  <div class="card" id="hintCard">
    <h2>عند التوقف أو النسيان</h2>
    <div class="row">
     <button class="btn" id="hintBtn">أظهر الكلمة</button>
@@ -306,6 +313,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 <div class="dlg" id="setDlg" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="box">
  <h3 id="setT">الإعدادات</h3>
  <label class="f">التنبيه الصوتي عند الخطأ <input type="checkbox" id="oAlert"></label>
+ <label class="f">نوع صوت الخطأ <select id="oSnd"></select></label>
  <label class="f">قوة صوت الخطأ <select id="oVol"><option value="1">منخفض</option><option value="2">متوسط</option><option value="3">عالٍ</option></select></label>
  <label class="f">مدة صوت الخطأ <select id="oBlen"><option value="1">قصيرة (نصف ثانية)</option><option value="2">متوسطة (ثانية)</option><option value="3">طويلة (ثانيتان تقريبًا)</option></select></label>
  <div class="row" style="padding:8px 0"><button class="btn" id="testSnd">جرّب صوت الخطأ</button></div>
@@ -419,11 +427,12 @@ let IN_ART=false;try{IN_ART=('claude' in window)||window.top!==window.self}catch
 const toastEl=$('#toast');let tT;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 
 /* ---------- settings ---------- */
-const DEF={mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
+const DEF={snd:'uhoh',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
 const set=Object.assign({},DEF,store.get('set',{}));
 if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2}
-if(store.get('sv',0)<4){set.vol=3;set.blen=3;store.set('sv',4);store.set('set',set)}
-const binds={oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
+if(store.get('sv',0)<4){set.vol=3;set.blen=3}
+if(store.get('sv',0)<5){set.snd='uhoh';store.set('sv',5);store.set('set',set)}
+const binds={oSnd:'snd',oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
 
 /* ---------- data ---------- */
 let D,AY=[],GW=[],ayaAt={},pageLines={};
@@ -455,7 +464,7 @@ function setRange(g0,g1,label){
  saveSess();lastMutAya=-1;{const c=document.getElementById('mutChip');if(c)c.hidden=true}
  if(!S.st){S.st=new Uint8Array(GW.length);S.fl=new Uint8Array(GW.length)}
  S.st.fill(0);S.fl.fill(0);for(let i=g0;i<=g1;i++)S.st[i]=1;
- Object.assign(S,{id:Date.now(),g0,g1,pos:g0,uttBase:g0,nErr:0,nStuck:0,nHint:0,nPeek:0,errs:[],errPos:-1,errHere:0,t0:0,tAcc:0,done:false,label,follow:true,lastProg:Date.now()});
+ Object.assign(S,{nazar:set.mode==='nazar'&&!T.on,id:Date.now(),g0,g1,pos:g0,uttBase:g0,nErr:0,nStuck:0,nHint:0,nPeek:0,errs:[],errPos:-1,errHere:0,t0:0,tAcc:0,done:false,label,follow:true,lastProg:Date.now()});
  store.set('last',{g0,g1,label});
  $('#rngLbl').textContent=label;
  S.view=GW[g0].p;render();updStats();heard('');
@@ -485,7 +494,7 @@ function render(){
  pageEl.innerHTML=`<div class="ph"><span style="font-family:Hafs,serif;font-size:1.15em">${D.suras[fa.s-1][0]}</span><span>الجزء ${AR(fa.j)}</span></div><div class="frame" id="frame">${h}</div><div class="pf">${AR(p)}</div>`;
  for(const el of pageEl.querySelectorAll('.w'))wEl[el.id.slice(1)]=el;
  for(const el of pageEl.querySelectorAll('.en'))eEl[el.id.slice(1)]=el;
- $('#frame').classList.toggle('ghost',!!set.ghost);$('#frame').classList.toggle('hideout',!set.out||T.on);
+ $('#frame').classList.toggle('ghost',!!set.ghost);$('#frame').classList.toggle('hideout',!set.out||T.on);$('#frame').classList.toggle('nazar',set.mode==='nazar'&&!T.on);
  for(const g in wEl)paint(+g);
  $('#pInfo').textContent='صفحة '+AR(p)+' · '+clean(D.suras[fa.s-1][0]);
  fit();
@@ -561,7 +570,7 @@ function errorEvent(g,h,kind){if(g>S.g1)return;
  S.errHere=S.errPos===g?S.errHere+1:1;S.errPos=g;
  if(kind==='err'){if(!(S.fl[g]&1)){S.nErr++;S.errs.push({g,h});addWeak(g)}S.fl[g]|=1}else S.nStuck++;
  fx(g);
- if(S.errHere>=+set.before){const ed=({1:.6,2:1.15,3:1.9}[set.blen]||1.9)*1000;setTimeout(chime,set.alert?ed:0);hint(g,+set.words,true);S.errHere=0}
+ if(S.errHere>=+set.before){const ed=sndLen()+100;setTimeout(chime,set.alert?ed:0);hint(g,+set.words,true);S.errHere=0}
  updStats();}
 function hint(g,n,auto){let c=0;for(let i=g;i<g+n&&i<=S.g1;i++)if(S.st[i]===1){S.st[i]=3;c++;paint(i)}
  if(c){S.nHint+=c;if(!auto)S.lastProg=Date.now()}
@@ -569,16 +578,26 @@ function hint(g,n,auto){let c=0;for(let i=g;i<g+n&&i<=S.g1;i++)if(S.st[i]===1){S
  updStats();}
 let actx;function ac(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
 function unlockAudio(){const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
-// صوت الخطأ: طنين حادّ مزدوج ثم نغمة طويلة هابطة؛ يختلف عن نغمة تشغيل المايكروفون وإيقافه في المتصفح
-const ERR_PAT={1:[[880,620,0,.55]],2:[[1050,1050,0,.16],[880,440,.24,.9]],3:[[1050,1050,0,.16],[1050,1050,.24,.16],[900,330,.5,1.35]]};
+// أصوات الخطأ: كلها تختلف عن نغمة المتصفح الصاعدة عند تشغيل المايكروفون وإيقافه
+const SND={
+ uhoh:{n:'نغمتان هابطتان (الافتراضي)',w:[['triangle',0,1],['square',0,.18]],lp:2600,p:{1:[[587,587,0,.14],[440,440,.17,.32]],2:[[622,622,0,.2],[440,415,.24,.55]],3:[[622,622,0,.2],[440,415,.24,.55],[622,622,.95,.2],[440,392,1.19,.7]]}},
+ buzz:{n:'طنين حادّ',w:[['square',0,1],['sawtooth',7,1]],lp:3200,p:{1:[[880,620,0,.55]],2:[[1050,1050,0,.16],[880,440,.24,.9]],3:[[1050,1050,0,.16],[1050,1050,.24,.16],[900,330,.5,1.35]]}},
+ horn:{n:'بوق غليظ',w:[['sawtooth',0,1],['sawtooth',9,.8]],lp:1100,p:{1:[[220,196,0,.45]],2:[[220,220,0,.3],[196,175,.38,.7]],3:[[220,220,0,.3],[220,220,.4,.3],[196,165,.8,1.1]]}},
+ bell:{n:'جرس',bell:true,p:{1:[[880,0]],2:[[988,0],[740,.45]],3:[[988,0],[740,.45],[988,.9],[587,1.35]]}},
+ tick:{n:'نقرات خفيفة (للقراءة الهادئة)',tick:true,p:{1:[0,.12],2:[0,.12,.24],3:[0,.12,.24,.5,.62,.74]}}};
 function beep(force){if(!set.alert&&!force)return;const a=ac();if(!a)return;try{
- const t0=a.currentTime+.02,vol={1:.3,2:.55,3:.9}[set.vol]||.9;
+ const t0=a.currentTime+.02,vol={1:.3,2:.55,3:.9}[set.vol]||.9,S_=SND[set.snd]||SND.uhoh,P=S_.p[set.blen]||S_.p[3];
  const comp=a.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;comp.connect(a.destination);
- const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(comp);
- for(const[f0,f1,st,len]of ERR_PAT[set.blen]||ERR_PAT[3]){const g=a.createGain();g.connect(lp);
+ if(S_.tick){const len=Math.floor(a.sampleRate*.04),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  for(const st of P){const src=a.createBufferSource();src.buffer=buf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=3;const g=a.createGain();g.gain.value=vol*2.2;src.connect(bp).connect(g).connect(comp);src.start(t0+st)}return}
+ if(S_.bell){for(const[f,st]of P)for(const[m,amp,dec]of[[1,1,1.4],[2.76,.45,.7],[5.4,.25,.35],[8.93,.12,.2]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;
+   g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol*amp*.8,t0+st+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+st+dec);o.connect(g).connect(comp);o.start(t0+st);o.stop(t0+st+dec+.05)}return}
+ const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=S_.lp;lp.connect(comp);
+ for(const[f0,f1,st,len]of P){const g=a.createGain();g.connect(lp);
   g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol,t0+st+.015);g.gain.setValueAtTime(vol,t0+st+len*.75);g.gain.exponentialRampToValueAtTime(.0001,t0+st+len);
-  for(const[type,det]of[['square',0],['sawtooth',7]]){const o=a.createOscillator();o.type=type;o.detune.value=det;o.frequency.setValueAtTime(f0,t0+st);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+st+len);o.connect(g);o.start(t0+st);o.stop(t0+st+len+.05)}}
+  for(const[type,det,mix]of S_.w){const o=a.createOscillator(),mg=a.createGain();mg.gain.value=mix;o.type=type;o.detune.value=det;o.frequency.setValueAtTime(f0,t0+st);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+st+len);o.connect(mg).connect(g);o.start(t0+st);o.stop(t0+st+len+.05)}}
 }catch(e){}}
+const sndLen=()=>{const S_=SND[set.snd]||SND.uhoh,P=S_.p[set.blen]||S_.p[3];if(S_.tick)return (P[P.length-1]+.1)*1000;if(S_.bell)return (P[P.length-1][1]+1)*1000;const L=P[P.length-1];return (L[2]+L[3])*1000};
 function chime(){if(!set.alert)return;const a=ac();if(!a)return;try{const t0=a.currentTime+.05;[[660,0],[990,.14]].forEach(([f,st])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.35,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+.35);o.connect(g).connect(a.destination);o.start(t0+st);o.stop(t0+st+.4)})}catch(e){}}
 function fx(g){beep();if(set.vib&&navigator.vibrate)try{navigator.vibrate(+set.blen===1?250:[220,90,220,90,500])}catch(e){}
  if(GW[g].p!==S.view){S.view=GW[g].p;render()}const el=wEl[g];if(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}}
@@ -609,7 +628,7 @@ function heard(t,partial){if(!t&&!partial){finals='';heardEl.textContent='ما �
 /* ---------- speech engines ---------- */
 const micBtn=$('#micBtn'),micLbl=$('#micLbl'),engNote=$('#engNote');
 let eng=null;
-function micUI(on){S.running=on;micBtn.classList.toggle('on',on);micLbl.textContent=on?'يستمع… اضغط للإيقاف':'ابدأ التسميع';if(on){S.lastProg=Date.now();wake(true)}else{wake(false);saveSess()}}
+function micUI(on){S.running=on;micBtn.classList.toggle('on',on);micLbl.textContent=on?'يستمع… اضغط للإيقاف':(set.mode==='nazar'&&!T.on?'ابدأ القراءة':'ابدأ التسميع');if(on){S.lastProg=Date.now();wake(true)}else{wake(false);saveSess()}}
 function makeWebSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
  let rec=null,want=false;
  const E={kind:'web',start(){want=true;rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;
@@ -677,13 +696,13 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textar
 function stats(){const tot=S.g1-S.g0+1;let ok=0,done=0;for(let g=S.g0;g<=S.g1;g++){if(S.st[g]>=2)done++;if(S.st[g]===2&&!(S.fl[g]&1))ok++}
  return{tot,ok,done,acc:done?Math.round(ok/done*100):0,dur:S.t0?Date.now()-S.t0:0}}
 function saveSess(){if(T.on||!S.st||!S.id||S.pos<=S.g0)return;const x=stats();const hist=store.get('hist',[]);
- const rec={id:S.id,d:Date.now(),label:S.label,g0:S.g0,g1:S.g1,n:x.done,tot:x.tot,acc:x.acc,err:S.nErr,hint:S.nHint,peek:S.nPeek,dur:x.dur,full:S.done};
+ const rec={id:S.id,d:Date.now(),label:(S.nazar?'نظرًا: ':'')+S.label,g0:S.g0,g1:S.g1,n:x.done,tot:x.tot,acc:x.acc,err:S.nErr,hint:S.nHint,peek:S.nPeek,dur:x.dur,full:S.done};
  const i=hist.findIndex(h=>h.id===S.id);if(i>=0)hist[i]=rec;else hist.unshift(rec);store.set('hist',hist.slice(0,300))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSess()});
 addEventListener('pagehide',saveSess);
 function finish(){S.done=true;const wasRun=S.running;if(eng&&S.running)eng.stop();if(T.on){testQDone(wasRun);return}const{acc}=stats();
  for(const g in wEl)paint(+g);
- $('#repAcc').textContent=AR(acc)+'٪';$('#repSub').textContent=S.label+' — نسبة الكلمات التي قرأتها دون خطأ أو تلميح';
+ $('#repT').textContent=S.nazar?'تمت القراءة، بارك الله فيك':'تمت المراجعة، بارك الله فيك';$('#repAcc').textContent=AR(acc)+'٪';$('#repSub').textContent=S.label+' — نسبة الكلمات التي قرأتها دون خطأ أو تلميح';
  $('#repStats').innerHTML=[['e',S.nErr,'أخطاء'],['n',S.nHint,'تلميحات'],['',S.nPeek,'نظرات'],['',S.nStuck,'توقفات']].map(x=>`<div class="${x[0]}"><b>${AR(x[1])}</b><span>${x[2]}</span></div>`).join('');
  const ul=$('#repErrs');ul.innerHTML='';
  S.errs.forEach(({g,h})=>{const W=GW[g],A=AY[W.ay];const li=document.createElement('li');const q=document.createElement('span');q.className='q';q.textContent=W.t;
@@ -720,10 +739,11 @@ $('#rngBtn').onclick=()=>D&&open('rngDlg');$('#setBtn').onclick=()=>open('setDlg
 $('#rS').onchange=()=>{const n=D.suras[$('#rS').value-1][1];$('#rA1').max=$('#rA2').max=n;$('#rA1').value=1;$('#rA2').value=n};
 $('#rGo').onclick=()=>{if(T.on)testEnd('abort');if(eng&&S.running)eng.stop();stopPlay();
  if(rTab==='s')rangeSura(+$('#rS').value,+$('#rA1').value,+$('#rA2').value);else if(rTab==='p')rangePages(+$('#rP1').value,+$('#rP2').value);else rangeJuz(+$('#rJ').value);close('rngDlg')};
+$('#oSnd').innerHTML=Object.entries(SND).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 for(const[id,key]of Object.entries(binds)){const el=document.getElementById(id);if(!el)continue;
  if(el.type==='checkbox')el.checked=!!set[key];else el.value=String(set[key]);
  el.addEventListener('change',()=>{set[key]=el.type==='checkbox'?el.checked:(isNaN(+el.value)||key==='reciter'||key==='rep'||key==='rate'?el.value:+el.value);store.set('set',set);
-  if(D&&['ghost','out','first','scale','markErr'].includes(key))render();if(key==='mutAuto'&&!set.mutAuto)$('#mutChip').hidden=true;if(key==='mutMin'||key==='mutMode'){if(lastMutAya>=0)renderMut(lastMutAya,$('#mutList'))}})}
+  if(D&&['ghost','out','first','scale','markErr'].includes(key))render();if(['snd','vol','blen'].includes(key)){unlockAudio();beep(true)}if(key==='mutAuto'&&!set.mutAuto)$('#mutChip').hidden=true;if(key==='mutMin'||key==='mutMode'){if(lastMutAya>=0)renderMut(lastMutAya,$('#mutList'))}})}
 
 
 /* ---------- test ---------- */
@@ -785,7 +805,7 @@ $('#tbEnd').onclick=()=>{if(!T.on)return;if($('#tbEnd').dataset.sure){delete $('
 function grade(x){return x>=90?'ممتاز':x>=80?'جيد جدًا':x>=70?'جيد':x>=60?'مقبول':'يحتاج إلى مراجعة'}
 function testEnd(why){if(!T.on)return;if(eng&&S.running)eng.stop();if(T.paused){T.pausedMs+=Date.now()-T.pauseAt;T.paused=false}
  if(!T.res[T.qi]&&T.qs[T.qi])T.res[T.qi]=qResult(T.qs[T.qi]);
- const dur=tElapsed();T.on=false;tBar();close('tqDlg');
+ const dur=tElapsed();T.on=false;tBar();close('tqDlg');setMode(set.mode);
  let tot=0,ok=0,err=0,hn=0,pk=0;const asked=T.res.filter(Boolean);asked.forEach(r=>{tot+=r.tot;ok+=r.ok;err+=r.err;hn+=r.hint;pk+=r.peek});
  const sc=tot?Math.round(ok/tot*100):0,un=T.qs.length-asked.length;
  if(why==='abort'){return}
@@ -819,7 +839,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=14,APP_LABEL='1.14';
+const APP_BUILD=15,APP_LABEL='1.15';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
 const canUpd=()=>!IN_ART&&/^https?:$/.test(location.protocol);
@@ -838,6 +858,11 @@ $('#updNow').onclick=()=>{try{if(eng&&S.running)eng.stop()}catch(e){}saveSess();
 $('#updCheck').onclick=()=>checkUpd(true);
 setTimeout(()=>checkUpd(false),4000);setInterval(()=>checkUpd(false),15*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd(false)});
+/* ---------- mode ---------- */
+function setMode(m){if(T.on&&m==='nazar'){toast('القراءة نظرًا غير متاحة أثناء الاختبار');return}set.mode=m;store.set('set',set);
+ $$('#modeSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));S.nazar=m==='nazar';micUI(S.running);if(D)render();
+ $('#hintCard').hidden=m==='nazar'}
+$$('#modeSw button').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('.hq'))return;setMode(b.dataset.m)}));
 /* ---------- mutashabihat ---------- */
 let NG=null,NGn=0;
 function buildNG(n){NG=new Map();NGn=n;for(const A of AY)for(let g=A.g0;g+n-1<=A.g1;g++){let k=GW[g].k;for(let j=1;j<n;j++)k+=' '+GW[g+j].k;let a=NG.get(k);if(!a)NG.set(k,a=[]);a.push(g)}}
@@ -919,7 +944,8 @@ $('#goManual').onclick=()=>{close('micDlg');const c=$('#nextW').closest('.card')
 const HELP=[
 ['كيف يعمل التسميع',[
 [null,'','سير المراجعة','اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل.'],
-[null,'','ماذا يحدث عند الخطأ؟','إذا قرأت كلمة خطأً أو تجاوزت كلمات لم يُكشف شيء ولم يتقدم موضعك، بل يُسمع صوت الخطأ (طنينان ثم نغمة هابطة) ويهتز الجوال. فإن تكرر الخطأ في الموضع نفسه ٣ مرات ظهرت لك الكلمة الصحيحة باللون البرتقالي مع رنين قصير صاعد، فتكمل منها. وتُسجَّل الأخطاء في التقرير والسجل دون أن تُلوَّن الصفحة بالأحمر. كل ذلك قابل للتغيير من الإعدادات.'],
+[null,'','القراءة نظرًا','اضغط «قراءة نظرًا» فوق الصفحة، فيظهر المقطع كاملًا. اقرأ منه وحدك، أو اضغط «ابدأ القراءة» ليتابعك التطبيق ويصحّح لك: خط ذهبي تحت الكلمة التي عليك، والمقروء بالأخضر، وصوت الخطأ إن خالفت المصحف. وتُحفظ القراءة في السجل مسبوقة بكلمة «نظرًا». ولا يتاح هذا الوضع أثناء الاختبار.'],
+[null,'','ماذا يحدث عند الخطأ؟','إذا قرأت كلمة خطأً أو تجاوزت كلمات لم يُكشف شيء ولم يتقدم موضعك، بل يُسمع صوت الخطأ (تختار نوعه من الإعدادات) ويهتز الجوال. فإن تكرر الخطأ في الموضع نفسه ٣ مرات ظهرت لك الكلمة الصحيحة باللون البرتقالي مع رنين قصير صاعد، فتكمل منها. وتُسجَّل الأخطاء في التقرير والسجل دون أن تُلوَّن الصفحة بالأحمر. كل ذلك قابل للتغيير من الإعدادات.'],
 [null,'','إذا توقفت','إذا سكتّ ٨ ثوانٍ دون أن تتقدم عُدّ ذلك ترددًا، فيُسمع التنبيه ويُحسب ضمن الثلاث. ويمكنك قبل ذلك أن تضغط «أظهر الكلمة»، أو تنظر إلى السطر أو نصف الوجه أو الوجه.'],
 [null,'','إذا لم يعمل المايكروفون','عند ضغط «ابدأ التسميع» في متصفح لا يدعم الصوت تظهر نافذة من التطبيق تبيّن السبب والحل. أشهر الأسباب فتح الرابط من داخل واتساب أو تيليجرام، والحل فتحه في كروم (أندرويد) أو سفاري (آيفون). وإلى ذلك الحين راجع بأزرار «تسميع يدوي».'],
 [null,'','الاختبار','اضغط «اختبار» في أعلى الصفحة، واختر النطاق ونوع الاختبار، ثم «ابدأ الاختبار». يظهر لك أول كلمات السؤال فتكمل من حفظك حتى يكتمل، ثم تظهر نتيجته وتنتقل إلى التالي. وفي أعلى الصفحة شريط فيه رقم السؤال والوقت، وأزرار الإيقاف المؤقت والتخطي والإنهاء.'],
@@ -933,6 +959,7 @@ const HELP=[
 ['#guideBtn','c','الدليل','يعرض شرح كل أزرار التطبيق في مكان واحد.'],
 ['#instBtn','c','ثبّت التطبيق','يضع التطبيق بأيقونته على الشاشة الرئيسية ليُفتح كالتطبيقات المثبّتة. يظهر هذا الزر حين يسمح المتصفح بالتثبيت، أو في آيفون ليعرض لك الخطوات.']]],
 ['التسميع',[
+['#modeSw','c','تسميع أو قراءة نظرًا','«تسميع من الحفظ»: الصفحة مخفية وتظهر الكلمات كلما قرأتها. «قراءة نظرًا»: الصفحة ظاهرة كلها كالمصحف، فتقرأ منها؛ وإن ضغطت «ابدأ القراءة» تابعك التطبيق، فيضع خطًا ذهبيًا تحت موضعك، ويلوّن ما قرأته بالأخضر، وينبّهك إن قرأت كلمة على غير ما في المصحف أو تجاوزت. ويمكنك القراءة دون المايكروفون أصلًا.'],
 ['#micBtn','c','ابدأ التسميع','يشغّل المايكروفون. اقرأ من حفظك بصوت واضح، فتظهر كل كلمة صحيحة في موضعها. إذا أخطأت أو توقفت طويلًا يصدر تنبيه. اضغط الزر مرة أخرى للإيقاف. في أول مرة يطلب المتصفح إذن المايكروفون فاسمح له. وإذا كان متصفحك لا يدعم الصوت ظهرت لك نافذة تبيّن السبب والحل.'],
 ['.stats','c','العدّادات','«أخطاء»: الكلمات التي أخطأت فيها أو تجاوزتها. «تلميحات»: الكلمات التي ظهرت لك قبل أن تقرأها. «نظرات»: مرات إظهار السطر أو نصف الوجه أو الوجه. «الوقت»: منذ أول كلمة قرأتها.'],
 ['#heard','c','ما يُسمع','ما التقطه التعرّف على الصوت من تلاوتك. إن نبّهك التطبيق على كلمة قرأتها صحيحة فانظر هنا لتعرف ما سمعه، ويمكنك حينها جعل «دقة المطابقة» متساهلة.'],
@@ -976,8 +1003,9 @@ const HELP=[
 ['#autoRec','i','سجّل تلاوتي','إذا فعّلته يسجّل التطبيق صوتك كلما بدأت التسميع، ويُحفظ التسجيل أسفله لتستمع إليه أو تنزّله.']]],
 ['الإعدادات',[
 ['#oAlert','i','التنبيه الصوتي','صوت مميز يدل على الخطأ عند الخطأ أو التوقف. إن أوقفته يبقى التنبيه المرئي على موضع الكلمة.'],
+['#oSnd','i','نوع صوت الخطأ','اختر الصوت الذي تحب سماعه عند الخطأ: «نغمتان هابطتان» (الافتراضي)، أو «طنين حادّ»، أو «بوق غليظ»، أو «جرس»، أو «نقرات خفيفة» تناسب القراءة الهادئة. يُسمعك التطبيق الصوت فور اختياره.'],
 ['#oVol','i','قوة صوت الخطأ','ارفعها إن كنت لا تسمع التنبيه وأنت تقرأ. في بعض الجوالات يخفض النظام صوت الصفحة أثناء عمل المايكروفون، فاجعلها «عالٍ» وارفع صوت الوسائط في الجهاز.'],
-['#oBlen','i','مدة صوت الخطأ','«طويلة» (الافتراضي): طنينان حادّان ثم نغمة طويلة هابطة نحو ثانيتين. «متوسطة»: طنين ثم نغمة هابطة. «قصيرة»: نغمة هابطة واحدة. وعند ظهور الكلمة الصحيحة بعد آخر تنبيه يُسمع رنين صاعد قصير مختلف.'],
+['#oBlen','i','مدة صوت الخطأ','«طويلة» (الافتراضي): يتكرر الصوت فيطول نحو ثانيتين. «متوسطة»: نحو ثانية. «قصيرة»: نصف ثانية تقريبًا. وعند ظهور الكلمة الصحيحة بعد آخر تنبيه يُسمع رنين صاعد قصير مختلف.'],
 ['#testSnd','c','جرّب صوت الخطأ','يُسمعك صوت الخطأ بالقوة والمدة المختارتين، ثم رنين ظهور الكلمة.'],
 ['#oVib','i','الاهتزاز','يهتز الجوال عند الخطأ، في الأجهزة التي تدعم ذلك.'],
 ['#oMark','i','تلوين الأخطاء بالأحمر','إذا فعّلته ظهرت الكلمات التي أخطأت فيها بالأحمر بعد أن تقرأها صحيحة. وهو مطفأ افتراضيًا، فتبقى الصفحة بلون المصحف، وتُسجَّل الأخطاء في التقرير والسجل في الحالتين.'],
@@ -1001,7 +1029,7 @@ for(const[,items]of HELP)for(const[sel,mode,t,d]of items){if(!sel)continue;const
 $('#guideBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;open('guideDlg')});
 $('#guideInst').onclick=()=>{close('guideDlg');openInst()};
 $('#helpAll').onclick=()=>{close('helpDlg');open('guideDlg')};
-$('#testSnd').onclick=()=>{unlockAudio();beep(true);setTimeout(()=>{const a=set.alert;set.alert=true;chime();set.alert=a},({1:.6,2:1.15,3:1.9}[set.blen]||1.9)*1000+150)};
+$('#testSnd').onclick=()=>{unlockAudio();beep(true);setTimeout(()=>{const a=set.alert;set.alert=true;chime();set.alert=a},sndLen()+150)};
 $('#cpPhone').onclick=()=>navigator.clipboard.writeText('0550668851').then(()=>toast('نُسخ الرقم')).catch(()=>toast('الرقم: 0550668851'));
 /* وضع الشرح: في الشاشات اللمسية تُخفى علامات ؟ لئلا تلتقط اللمسات الموجهة إلى الأزرار، ويُشرح الزر بلمسه في هذا الوضع */
 const TOUCH=matchMedia('(pointer: coarse)').matches;const RT=document.documentElement;RT.classList.toggle('touch',TOUCH);
@@ -1019,7 +1047,7 @@ load().then(()=>{
  $('#rJ').innerHTML=[...Array(30)].map((_,i)=>`<option value="${i+1}">الجزء ${AR(i+1)}</option>`).join('');
  const last=store.get('last',null);
  if(last&&last.g1<GW.length)setRange(last.g0,last.g1,last.label);else rangeSura(1,1,7);
- $('#rS').value=AY[GW[S.g0].ay].s;$('#rS').onchange();
+ $('#rS').value=AY[GW[S.g0].ay].s;$('#rS').onchange();setMode(set.mode);
 }).catch(e=>{$('#loading').textContent='تعذر تحميل المصحف: '+e.message});
 }
 </script>
