@@ -245,6 +245,7 @@ const F=[
 ['نظرة عند النسيان','أظهر السطر أو نصف الوجه أو الوجه كاملًا لثوانٍ، ثم يعود مخفيًا.'],
 ['تصحيح تلقائي وتقرير','الخطأ بالأحمر والتلميح بالبرتقالي، وفي النهاية نسبة الإتقان وقائمة الأخطاء.'],
 ['استمع إلى ٢٣ قارئًا','منهم الحصري المعلّم والمنشاوي وعبدالباسط والعفاسي والسديس والشريم، مع التكرار وتغيير السرعة.'],
+['المتشابهات','لكل آية: الآيات المكررة بلفظها، والعبارات المشتركة مع غيرها، مع إبراز ما يختلف قبلها وبعدها، كـ«إن الله» و«إنه» و«وهو» قبل «على كل شيء قدير».'],
 ['التلقين','يقرأ الشيخ الآية، ثم يستمع التطبيق إليك وأنت تسمّعها، ثم ينتقل إلى ما بعدها.'],
 ['سجّل تلاوتك','سجّل نفسك أثناء التسميع، واستمع إلى التسجيل أو نزّله.'],
 ['سجل ومواضع الضعف','تُحفظ جلساتك، وتُجمع الآيات التي تكثر فيها أخطاؤك لتراجعها بضغطة.'],
@@ -257,6 +258,7 @@ const page=location.href.split('#')[0];
 let framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
 const appUrl=new URL('app.html',page).href;
 if(!framed)document.getElementById('go').href=appUrl;
+if(!framed&&/^https?:/.test(location.protocol))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.build)document.getElementById('go').href=appUrl+'?v='+j.build}).catch(()=>{});
 const isWeb=/^https?:/.test(page)&&!framed;
 if(framed)document.getElementById('go').href='https://claude.ai/artifact/Ujf4ZUNBYWAov4uurYg5wx';
 const link=isWeb?page:'(ضع رابط الصفحة هنا)';
