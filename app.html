@@ -236,6 +236,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
  <h3 id="setT">الإعدادات</h3>
  <label class="f">التنبيه الصوتي عند الخطأ <input type="checkbox" id="oAlert"></label>
  <label class="f">الاهتزاز عند الخطأ (الجوال) <input type="checkbox" id="oVib"></label>
+ <label class="f">لوّن الكلمات التي أخطأت فيها بالأحمر <input type="checkbox" id="oMark"></label>
  <label class="f">عدد مرات التنبيه قبل إظهار الكلمة <select id="oBefore"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3">٣ مرات</option><option value="4">٤ مرات</option><option value="5">٥ مرات</option><option value="99">لا تُظهر تلقائيًا</option></select></label>
  <label class="f">عدد الكلمات التي تظهر <select id="oWords"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></label>
  <label class="f">التوقف الذي يُعد ترددًا <select id="oHes"><option value="0">لا تحتسبه</option><option value="5">٥ ثوانٍ</option><option value="8">٨ ثوانٍ</option><option value="12">١٢ ثانية</option><option value="20">٢٠ ثانية</option></select></label>
@@ -296,9 +297,10 @@ let IN_ART=false;try{IN_ART=('claude' in window)||window.top!==window.self}catch
 const toastEl=$('#toast');let tT;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 
 /* ---------- settings ---------- */
-const DEF={alert:true,vib:true,before:2,words:1,hes:8,strict:1,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
+const DEF={markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
 const set=Object.assign({},DEF,store.get('set',{}));
-const binds={oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
+if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2;store.set('sv',3);store.set('set',set)}
+const binds={oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
 
 /* ---------- data ---------- */
 let D,AY=[],GW=[],ayaAt={},pageLines={};
@@ -365,7 +367,7 @@ function render(){
  fit();
 }
 function paint(g){const el=wEl[g];if(!el)return;const st=S.st?S.st[g]:0;const W=GW[g];
- let c='w '+['o','h','r','n','x'][st];if(S.fl&&S.fl[g]&1&&st>=2)c+=' e';
+ let c='w '+['o','h','r','n','x'][st];if(set.markErr&&S.fl&&S.fl[g]&1&&st>=2)c+=' e';
  if(set.first&&st===1&&(g===AY[W.ay].g0))c+=' f';
  if(st===1&&g===S.pos&&!S.done)c+=' cur';
  if(el.classList.contains('pk'))c+=' pk';if(el.classList.contains('pl'))c+=' pl';
@@ -396,6 +398,7 @@ function advance(p0,ts,commit){
  const end=S.g1;
  while(i<ts.length&&p<=end){const t=ts[i],W=GW[p];
   if(match(t,W.k)){ops.push([p,2]);p++;i++;continue}
+  if(S.st[p]===3){let q=p;while(q<=end&&S.st[q]===3)q++;if(q<=end&&match(t,GW[q].k)){for(let g=p;g<q;g++)ops.push([g,3]);ops.push([q,2]);p=q+1;i++;continue}}
   const nl=letters(ts,i,W.k.replace(/ /g,''));if(nl){ops.push([p,2]);p++;i+=nl;continue}
   if(i+1<ts.length&&match(t+ts[i+1],W.k)){ops.push([p,2]);p++;i+=2;continue}
   if(p+1<=end&&match(t,W.k+GW[p+1].k)){ops.push([p,2],[p+1,2]);p+=2;i++;continue}
@@ -408,9 +411,9 @@ function advance(p0,ts,commit){
   let found=0;const LA=[3,3,2][set.strict];
   for(let j=1;j<=LA&&p+j<=end;j++)if(match(t,GW[p+j].k)&&(GW[p+j].k.length>2||(i+1<ts.length&&p+j+1<=end&&match(ts[i+1],GW[p+j+1].k)))){found=j;break}
   if(found){const shortOk=set.strict<2&&found===1&&GW[p].k.length<=3;
-   for(let j=0;j<found;j++)ops.push([p+j,shortOk?2:4]);
-   if(!shortOk&&errAt<0){errAt=p;heardBad='(تجاوز)'}
-   p+=found;continue}
+   if(shortOk){ops.push([p,2]);p+=found;continue} // كلمة قصيرة فاتت التعرّفَ على الصوت غالبًا
+   // تجاوزٌ لكلمات لم تُقرأ: لا تُكشف ولا يُتقدَّم، بل يُنبَّه في موضعها
+   if(errAt<0){errAt=p;heardBad='(تجاوز)'}i++;continue}
   if(errAt<0){errAt=p;heardBad=t}i++;
  }
  return{p,ops,errAt,heardBad};
@@ -427,8 +430,8 @@ function onPartial(text){if(!text||S.done)return;const ts=toks(text);heard(text,
 function onFinal(text){if(S.done)return;const ts=toks(text);heard(text,false);if(!ts.length)return;
  const r=advance(S.uttBase,ts,true);apply(r.ops);const p=Math.max(r.p,S.pos);
  for(let g=S.uttBase;g<p;g++)paint(g);
- if(r.errAt>=0&&r.errAt>=S.pos-1)errorEvent(Math.max(r.errAt,S.pos),r.heardBad,'err');
- S.uttBase=p;setPos(p)}
+ S.uttBase=p;setPos(p);
+ if(r.errAt>=0&&r.errAt>=S.pos-1&&!S.done)errorEvent(Math.max(r.errAt,S.pos),r.heardBad,'err')}
 function errorEvent(g,h,kind){if(g>S.g1)return;
  S.errHere=S.errPos===g?S.errHere+1:1;S.errPos=g;
  if(kind==='err'){if(!(S.fl[g]&1)){S.nErr++;S.errs.push({g,h});addWeak(g)}S.fl[g]|=1}else S.nStuck++;
@@ -583,7 +586,7 @@ $('#rGo').onclick=()=>{if(eng&&S.running)eng.stop();stopPlay();
 for(const[id,key]of Object.entries(binds)){const el=document.getElementById(id);if(!el)continue;
  if(el.type==='checkbox')el.checked=!!set[key];else el.value=String(set[key]);
  el.addEventListener('change',()=>{set[key]=el.type==='checkbox'?el.checked:(isNaN(+el.value)||key==='reciter'||key==='rep'||key==='rate'?el.value:+el.value);store.set('set',set);
-  if(D&&['ghost','out','first','scale'].includes(key))render()})}
+  if(D&&['ghost','out','first','scale','markErr'].includes(key))render()})}
 
 
 /* ---------- mic diagnostics ---------- */
@@ -649,10 +652,11 @@ const HELP=[
 ['الإعدادات',[
 ['#oAlert','i','التنبيه الصوتي','صوت قصير عند الخطأ أو التوقف. إن أوقفته يبقى التنبيه المرئي على موضع الكلمة.'],
 ['#oVib','i','الاهتزاز','يهتز الجوال عند الخطأ، في الأجهزة التي تدعم ذلك.'],
-['#oBefore','i','مرات التنبيه قبل الإظهار','كم مرة ينبّهك التطبيق عند الموضع نفسه قبل أن يُظهر لك الكلمة. اختر «لا تُظهر تلقائيًا» إن أردت أن تُظهرها بنفسك فقط.'],
+['#oMark','i','تلوين الأخطاء بالأحمر','إذا فعّلته ظهرت الكلمات التي أخطأت فيها بالأحمر بعد أن تقرأها صحيحة. وهو مطفأ افتراضيًا، فتبقى الصفحة بلون المصحف، وتُسجَّل الأخطاء في التقرير والسجل في الحالتين.'],
+['#oBefore','i','مرات التنبيه قبل الإظهار','كم مرة ينبّهك التطبيق عند الموضع نفسه قبل أن يُظهر لك الكلمة الصحيحة (الافتراضي ٣ مرات). اختر «لا تُظهر تلقائيًا» إن أردت أن تُظهرها بنفسك فقط.'],
 ['#oWords','i','عدد الكلمات التي تظهر','كم كلمة تظهر لك عند التلميح، تلقائيًا أو بزر «أظهر الكلمة».'],
 ['#oHes','i','التوقف الذي يُعد ترددًا','إذا سكتّ هذه المدة دون أن تتقدم عُدّ ذلك ترددًا، فينبّهك التطبيق ويُحسب ضمن مرات التنبيه.'],
-['#oStrict','i','دقة المطابقة','«متساهلة» تقبل الفروق الصغيرة في النطق والتعرّف على الصوت، و«صارمة» تحاسب على كل كلمة متجاوزة. اجعلها متساهلة إن كثرت التنبيهات على كلمات صحيحة.'],
+['#oStrict','i','دقة المطابقة','«صارمة» (الافتراضي) تحاسب على كل كلمة، ولو كانت حرفًا قصيرًا كالواو أو «مِن». و«متساهلة» تقبل الفروق الصغيرة في النطق والتعرّف على الصوت. اجعلها متساهلة إن كثرت التنبيهات على كلمات صحيحة.'],
 ['#oPeek','i','مدة النظرة','كم ثانية يبقى السطر أو نصف الوجه أو الوجه ظاهرًا عند النظرة.'],
 ['#oGhost','i','أماكن الكلمات المخفية','يرسم خطًا خفيفًا مكان كل كلمة مخفية، فترى طول الكلمات وعددها دون أن تراها.'],
 ['#oFirst','i','أول كلمة من كل آية','يُظهر بداية كل آية بلون ذهبي خفيف، وهو عون لمن يحفظ الآيات بأوائلها.'],
