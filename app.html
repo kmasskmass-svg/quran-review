@@ -235,6 +235,9 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 <div class="dlg" id="setDlg" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="box">
  <h3 id="setT">الإعدادات</h3>
  <label class="f">التنبيه الصوتي عند الخطأ <input type="checkbox" id="oAlert"></label>
+ <label class="f">قوة صوت الخطأ <select id="oVol"><option value="1">منخفض</option><option value="2">متوسط</option><option value="3">عالٍ</option></select></label>
+ <label class="f">مدة صوت الخطأ <select id="oBlen"><option value="1">قصيرة (نصف ثانية)</option><option value="2">متوسطة (ثانية)</option><option value="3">طويلة (ثانيتان تقريبًا)</option></select></label>
+ <div class="row" style="padding:8px 0"><button class="btn" id="testSnd">جرّب صوت الخطأ</button></div>
  <label class="f">الاهتزاز عند الخطأ (الجوال) <input type="checkbox" id="oVib"></label>
  <label class="f">لوّن الكلمات التي أخطأت فيها بالأحمر <input type="checkbox" id="oMark"></label>
  <label class="f">عدد مرات التنبيه قبل إظهار الكلمة <select id="oBefore"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3">٣ مرات</option><option value="4">٤ مرات</option><option value="5">٥ مرات</option><option value="99">لا تُظهر تلقائيًا</option></select></label>
@@ -297,10 +300,11 @@ let IN_ART=false;try{IN_ART=('claude' in window)||window.top!==window.self}catch
 const toastEl=$('#toast');let tT;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 
 /* ---------- settings ---------- */
-const DEF={markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
+const DEF={vol:3,blen:3,markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
 const set=Object.assign({},DEF,store.get('set',{}));
-if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2;store.set('sv',3);store.set('set',set)}
-const binds={oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
+if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2}
+if(store.get('sv',0)<4){set.vol=3;set.blen=3;store.set('sv',4);store.set('set',set)}
+const binds={oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
 
 /* ---------- data ---------- */
 let D,AY=[],GW=[],ayaAt={},pageLines={};
@@ -436,14 +440,26 @@ function errorEvent(g,h,kind){if(g>S.g1)return;
  S.errHere=S.errPos===g?S.errHere+1:1;S.errPos=g;
  if(kind==='err'){if(!(S.fl[g]&1)){S.nErr++;S.errs.push({g,h});addWeak(g)}S.fl[g]|=1}else S.nStuck++;
  fx(g);
- if(S.errHere>=+set.before){hint(g,+set.words,true);S.errHere=0}
+ if(S.errHere>=+set.before){const ed=({1:.6,2:1.15,3:1.9}[set.blen]||1.9)*1000;setTimeout(chime,set.alert?ed:0);hint(g,+set.words,true);S.errHere=0}
  updStats();}
 function hint(g,n,auto){let c=0;for(let i=g;i<g+n&&i<=S.g1;i++)if(S.st[i]===1){S.st[i]=3;c++;paint(i)}
  if(c){S.nHint+=c;if(!auto)S.lastProg=Date.now()}
  // الكلمات المُظهرة تُعد مقروءة حين يتلوها؛ لا تتقدم تلقائيًا
  updStats();}
-let actx;function beep(){if(!set.alert)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),gn=actx.createGain();o.type='sine';o.frequency.value=440;gn.gain.setValueAtTime(.0001,actx.currentTime);gn.gain.exponentialRampToValueAtTime(.25,actx.currentTime+.02);gn.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.35);o.connect(gn).connect(actx.destination);o.start();o.stop(actx.currentTime+.4)}catch(e){}}
-function fx(g){beep();if(set.vib&&navigator.vibrate)try{navigator.vibrate(120)}catch(e){}
+let actx;function ac(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
+function unlockAudio(){const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
+// صوت الخطأ: طنين حادّ مزدوج ثم نغمة طويلة هابطة؛ يختلف عن نغمة تشغيل المايكروفون وإيقافه في المتصفح
+const ERR_PAT={1:[[880,620,0,.55]],2:[[1050,1050,0,.16],[880,440,.24,.9]],3:[[1050,1050,0,.16],[1050,1050,.24,.16],[900,330,.5,1.35]]};
+function beep(force){if(!set.alert&&!force)return;const a=ac();if(!a)return;try{
+ const t0=a.currentTime+.02,vol={1:.3,2:.55,3:.9}[set.vol]||.9;
+ const comp=a.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;comp.connect(a.destination);
+ const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(comp);
+ for(const[f0,f1,st,len]of ERR_PAT[set.blen]||ERR_PAT[3]){const g=a.createGain();g.connect(lp);
+  g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol,t0+st+.015);g.gain.setValueAtTime(vol,t0+st+len*.75);g.gain.exponentialRampToValueAtTime(.0001,t0+st+len);
+  for(const[type,det]of[['square',0],['sawtooth',7]]){const o=a.createOscillator();o.type=type;o.detune.value=det;o.frequency.setValueAtTime(f0,t0+st);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+st+len);o.connect(g);o.start(t0+st);o.stop(t0+st+len+.05)}}
+}catch(e){}}
+function chime(){if(!set.alert)return;const a=ac();if(!a)return;try{const t0=a.currentTime+.05;[[660,0],[990,.14]].forEach(([f,st])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.35,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+.35);o.connect(g).connect(a.destination);o.start(t0+st);o.stop(t0+st+.4)})}catch(e){}}
+function fx(g){beep();if(set.vib&&navigator.vibrate)try{navigator.vibrate(+set.blen===1?250:[220,90,220,90,500])}catch(e){}
  if(GW[g].p!==S.view){S.view=GW[g].p;render()}const el=wEl[g];if(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}}
 // hesitation
 setInterval(()=>{if(S.running&&!S.done&&+set.hes>0&&Date.now()-S.lastProg>set.hes*1000&&S.pos<=S.g1){S.lastProg=Date.now();errorEvent(S.pos,'','stuck')}
@@ -489,7 +505,7 @@ async function makeDictation(){try{const d=await claude.use('dictation');if(!d)r
 async function initEngine(){
  if(IN_ART){eng=await makeDictation();if(!eng){engNote.textContent='التعرف على الصوت غير متاح في هذا العرض. اضغط «ابدأ التسميع» لمعرفة الحل.';engNote.className='note warn'}else engNote.textContent='يستعمل التعرف على الصوت في Claude. للاستماع إلى القراء والتسجيل افتح نسخة الملف.'}
  else{eng=makeWebSpeech();if(!eng){const en=envInfo();engNote.textContent=en.short+' اضغط «ابدأ التسميع» لمعرفة الحل.';engNote.className='note warn'}else engNote.textContent=eng?'التعرف على الصوت يعمل عبر المتصفح (يُفضّل كروم أو إيدج).':'متصفحك لا يدعم التعرف على الكلام؛ افتح الصفحة في كروم أو إيدج، أو استعمل التسميع اليدوي.';if(!eng)engNote.className='note warn'}}
-micBtn.addEventListener('click',()=>{if(!eng){micHelp('unsupported');return}
+micBtn.addEventListener('click',()=>{unlockAudio();if(!eng){micHelp('unsupported');return}
  if(S.done)restart();if(S.running){eng.stop();micUI(false)}else{S.uttBase=S.pos;engNote.className='note';eng.start()}});
 let wl;async function wake(on){try{if(on&&navigator.wakeLock&&!wl)wl=await navigator.wakeLock.request('screen');if(!on&&wl){wl.release();wl=null}}catch(e){}}
 
@@ -619,6 +635,12 @@ function micHelp(reason){const en=envInfo();let why=en.why,fix=en.fix;
 $('#goManual').onclick=()=>{close('micDlg');const c=$('#nextW').closest('.card');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')};
 /* ---------- help ---------- */
 const HELP=[
+['كيف يعمل التسميع',[
+[null,'','سير المراجعة','اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل.'],
+[null,'','ماذا يحدث عند الخطأ؟','إذا قرأت كلمة خطأً أو تجاوزت كلمات لم يُكشف شيء ولم يتقدم موضعك، بل يُسمع صوت الخطأ (طنينان ثم نغمة هابطة) ويهتز الجوال. فإن تكرر الخطأ في الموضع نفسه ٣ مرات ظهرت لك الكلمة الصحيحة باللون البرتقالي مع رنين قصير صاعد، فتكمل منها. وتُسجَّل الأخطاء في التقرير والسجل دون أن تُلوَّن الصفحة بالأحمر. كل ذلك قابل للتغيير من الإعدادات.'],
+[null,'','إذا توقفت','إذا سكتّ ٨ ثوانٍ دون أن تتقدم عُدّ ذلك ترددًا، فيُسمع التنبيه ويُحسب ضمن الثلاث. ويمكنك قبل ذلك أن تضغط «أظهر الكلمة»، أو تنظر إلى السطر أو نصف الوجه أو الوجه.'],
+[null,'','إذا لم يعمل المايكروفون','عند ضغط «ابدأ التسميع» في متصفح لا يدعم الصوت تظهر نافذة من التطبيق تبيّن السبب والحل. أشهر الأسباب فتح الرابط من داخل واتساب أو تيليجرام، والحل فتحه في كروم (أندرويد) أو سفاري (آيفون). وإلى ذلك الحين راجع بأزرار «تسميع يدوي».'],
+[null,'','نبّهني على كلمة قرأتها صحيحة','التعرف على الصوت قد يُسقط حرفًا قصيرًا أو يكتب الكلمة بإملاء آخر. انظر في خانة «ما يُسمع» لترى ما التقطه، فإن تكرر ذلك فاجعل «دقة المطابقة» متوسطة أو متساهلة من الإعدادات.']]],
 ['الشريط العلوي',[
 ['#rngBtn','c','المقطع','يبيّن ما تراجعه الآن. اضغطه لتختار سورة (من آية إلى آية) أو صفحات أو جزءًا كاملًا. كلمات المقطع تُخفى، وما خارجه يظهر باهتًا. ويتذكر التطبيق آخر مقطع اخترته.'],
 ['#setBtn','c','الإعدادات','تضبط فيها التنبيه والاهتزاز، وعدد مرات التنبيه قبل أن تظهر الكلمة، وعدد الكلمات التي تظهر، ومدة التوقف التي تُعد ترددًا، ودقة المطابقة، ومدة النظرة، وحجم الخط. تُحفظ في جهازك.'],
@@ -650,7 +672,10 @@ const HELP=[
 ['التسجيل',[
 ['#autoRec','i','سجّل تلاوتي','إذا فعّلته يسجّل التطبيق صوتك كلما بدأت التسميع، ويُحفظ التسجيل أسفله لتستمع إليه أو تنزّله.']]],
 ['الإعدادات',[
-['#oAlert','i','التنبيه الصوتي','صوت قصير عند الخطأ أو التوقف. إن أوقفته يبقى التنبيه المرئي على موضع الكلمة.'],
+['#oAlert','i','التنبيه الصوتي','صوت مميز يدل على الخطأ عند الخطأ أو التوقف. إن أوقفته يبقى التنبيه المرئي على موضع الكلمة.'],
+['#oVol','i','قوة صوت الخطأ','ارفعها إن كنت لا تسمع التنبيه وأنت تقرأ. في بعض الجوالات يخفض النظام صوت الصفحة أثناء عمل المايكروفون، فاجعلها «عالٍ» وارفع صوت الوسائط في الجهاز.'],
+['#oBlen','i','مدة صوت الخطأ','«طويلة» (الافتراضي): طنينان حادّان ثم نغمة طويلة هابطة نحو ثانيتين. «متوسطة»: طنين ثم نغمة هابطة. «قصيرة»: نغمة هابطة واحدة. وعند ظهور الكلمة الصحيحة بعد آخر تنبيه يُسمع رنين صاعد قصير مختلف.'],
+['#testSnd','c','جرّب صوت الخطأ','يُسمعك صوت الخطأ بالقوة والمدة المختارتين، ثم رنين ظهور الكلمة.'],
 ['#oVib','i','الاهتزاز','يهتز الجوال عند الخطأ، في الأجهزة التي تدعم ذلك.'],
 ['#oMark','i','تلوين الأخطاء بالأحمر','إذا فعّلته ظهرت الكلمات التي أخطأت فيها بالأحمر بعد أن تقرأها صحيحة. وهو مطفأ افتراضيًا، فتبقى الصفحة بلون المصحف، وتُسجَّل الأخطاء في التقرير والسجل في الحالتين.'],
 ['#oBefore','i','مرات التنبيه قبل الإظهار','كم مرة ينبّهك التطبيق عند الموضع نفسه قبل أن يُظهر لك الكلمة الصحيحة (الافتراضي ٣ مرات). اختر «لا تُظهر تلقائيًا» إن أردت أن تُظهرها بنفسك فقط.'],
@@ -665,12 +690,13 @@ const HELP=[
 const helpBadge=(t,d)=>{const b=document.createElement('span');b.className='hq';b.textContent='؟';b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','ما عمل: '+t);
  const go=e=>{e.preventDefault();e.stopPropagation();showHelp(t,d)};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});return b};
 function showHelp(t,d){$('#helpT').textContent=t;const p=document.createElement('p');p.textContent=d;$('#helpB').replaceChildren(p);open('helpDlg')}
-for(const[,items]of HELP)for(const[sel,mode,t,d]of items){const el=$(sel);if(!el)continue;
+for(const[,items]of HELP)for(const[sel,mode,t,d]of items){if(!sel)continue;const el=$(sel);if(!el)continue;
  if(mode==='c'){const host=el;host.classList.add('hh');const b=helpBadge(t,d);b.classList.add('c');host.append(b)}
  else{const lab=el.closest('label')||el;const b=helpBadge(t,d);const tn=[...lab.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn&&lab.tagName==='LABEL'){const sp=document.createElement('span');sp.style.cssText='display:flex;align-items:center;flex:1';tn.replaceWith(sp);sp.append(document.createTextNode(tn.textContent.trim()),b)}else lab.after(b)}}
 {const gl=$('#guideList');for(const[sec,items]of HELP){const h=document.createElement('h4');h.textContent=sec;gl.append(h);for(const[, ,t,d]of items){const dt=document.createElement('details');const sm=document.createElement('summary');sm.textContent=t;const p=document.createElement('p');p.textContent=d;dt.append(sm,p);gl.append(dt)}}}
 $('#guideBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;open('guideDlg')});
 $('#helpAll').onclick=()=>{close('helpDlg');open('guideDlg')};
+$('#testSnd').onclick=()=>{unlockAudio();beep(true);setTimeout(()=>{const a=set.alert;set.alert=true;chime();set.alert=a},({1:.6,2:1.15,3:1.9}[set.blen]||1.9)*1000+150)};
 $('#cpPhone').onclick=()=>navigator.clipboard.writeText('0550668851').then(()=>toast('نُسخ الرقم')).catch(()=>toast('الرقم: 0550668851'));
 if(!store.get('seenHelp',false)){setTimeout(()=>toast('اضغط علامة ؟ على أي زر لتعرف عمله'),1500);store.set('seenHelp',true)}
 /* ---------- boot ---------- */
