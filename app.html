@@ -34,7 +34,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header.top{background:var(--green);color:#f6f1e3;padding:10px max(3vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:0}
-header.top .rng{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header.top .rng{margin-inline-start:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;min-height:40px;color:#fff}
 .chip:hover{background:rgba(255,255,255,.2)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:18px max(3vw,14px) 30px;max-width:1240px;margin:auto;align-items:start}
@@ -138,7 +138,8 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 .hq{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font:700 12px/1 "IBM Plex Sans Arabic",sans-serif;cursor:help;flex:none;position:relative;vertical-align:middle;margin-inline-start:6px}
 .hq::after{content:"";position:absolute;inset:-10px}
 .hq:hover{filter:brightness(1.1)}
-.hh>.hq.c{position:absolute;top:-8px;left:-8px;margin:0;box-shadow:0 0 0 2px var(--card)}
+.hh>.hq.c{position:absolute;top:-12px;left:-12px;width:19px;height:19px;font-size:11px;margin:0;box-shadow:0 0 0 2px var(--card)}
+.hh>.hq.c::after{inset:-3px}
 .chip.hh>.hq.c{box-shadow:0 0 0 2px var(--green)}
 .mic.hh>.hq.c{top:-8px;left:-8px}
 #helpDlg{z-index:25}
@@ -186,12 +187,20 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 .ttab td:nth-child(n+3){text-align:center;font-variant-numeric:tabular-nums}
 .ttab th:nth-child(n+3){text-align:center}
 #tPre button[aria-selected=true],#tTabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.touch .hq{display:none}
+.touch.helpmode .hq{display:inline-grid}
+.helpmode .hq{pointer-events:none}
+.helpmode [data-hk]{outline:2px dashed var(--gold);outline-offset:2px;cursor:help}
+.helpmode select,.helpmode input{pointer-events:none}
+.hmbar{position:sticky;top:0;z-index:16;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:500}
+.hmbar .btn{flex:0 0 auto;min-height:38px}
+#helpDlg{z-index:26}
 .guide details{border-bottom:1px dashed var(--line);padding:8px 0}
 .guide summary{cursor:pointer;font-weight:500;min-height:32px}
 .guide p{margin:6px 0 0;color:var(--muted)}
 .guide h4{margin:14px 0 4px;color:var(--gold);font-size:15px}
 .kbd{font-size:12px;color:var(--muted)}
-@media(max-width:600px){header.top{padding:8px 12px;gap:6px}header.top h1{font-size:17px;width:100%}header.top .rng{margin-inline-start:0}.chip{padding:4px 12px;min-height:38px;font-size:14px}}
+@media(max-width:600px){header.top{padding:8px 12px;gap:6px}header.top h1{font-size:17px;width:100%}header.top .rng{margin-inline-start:0;padding-top:6px}.chip{padding:4px 12px;min-height:38px;font-size:14px}}
 .hist li span{text-align:end}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
@@ -209,6 +218,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 </header>
 <div class="upd" id="updBar" hidden><span>يتوفر إصدار جديد من التطبيق.</span><button class="btn sm pri" id="updOpen">تحديث</button><button class="btn sm" id="updLater">لاحقًا</button></div>
 <div class="tbar" id="testBar" hidden><span id="tbInfo"></span><span class="tbt" id="tbTime"></span><button class="btn sm" id="tbPause">إيقاف مؤقت</button><button class="btn sm" id="tbSkip">تخطّ السؤال</button><button class="btn sm" id="tbEnd">إنهاء الاختبار</button></div>
+<div class="hmbar" id="hmBar" hidden><span>وضع الشرح: اضغط أي زر أو خيار لتعرف عمله، دون أن يعمل.</span><button class="btn sm pri" id="hmEnd">إنهاء الشرح</button></div>
 <main>
  <section class="stage">
   <div class="pnav"><button id="pPrev" aria-label="الصفحة السابقة">›</button><span id="pInfo">—</span><button id="pNext" aria-label="الصفحة التالية">‹</button></div>
@@ -310,7 +320,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
  <label class="f">أظهر أول كلمة من كل آية <input type="checkbox" id="oFirst"></label>
  <label class="f">أظهر ما خارج المقطع باهتًا <input type="checkbox" id="oOut"></label>
  <label class="f">حجم الخط <select id="oScale"><option value="0.9">أصغر</option><option value="1">عادي</option><option value="1.08">أكبر</option></select></label>
- <div class="row" style="margin-top:14px"><button class="btn pri" data-close>تم</button></div>
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-close>تم</button><button class="btn hmTog">شرح الخيارات</button></div>
 </div></div>
 
 <div class="dlg" id="repDlg" role="dialog" aria-modal="true" aria-labelledby="repT"><div class="box">
@@ -336,8 +346,8 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 </div></div>
 <div class="dlg" id="guideDlg" role="dialog" aria-modal="true" aria-labelledby="guideT"><div class="box">
  <h3 id="guideT">دليل الاستخدام</h3>
- <p class="note" style="margin-top:0">اضغط علامة <span class="hq" style="cursor:default">؟</span> بجانب أي زر لتعرف عمله، أو تصفّح الدليل هنا.</p>
- <div class="row" style="margin-bottom:6px"><button class="btn" id="guideInst">كيف أثبّت التطبيق على الشاشة الرئيسية؟</button></div>
+ <p class="note" style="margin-top:0">لتعرف عمل أي زر: اضغط «وضع الشرح» ثم المس الزر، فيظهر شرحه دون أن يعمل. وفي الحاسب تكفي علامة «؟» بجانب كل زر. أو تصفّح الدليل كله هنا.</p>
+ <div class="row" style="margin-bottom:6px"><button class="btn pri hmTog" data-close>وضع الشرح: اضغط أي زر لتعرف عمله</button><button class="btn" id="guideInst">كيف أثبّت التطبيق على الشاشة الرئيسية؟</button></div>
  <div class="guide" id="guideList"></div>
  <div class="row" style="margin-top:14px"><button class="btn pri" data-close>إغلاق</button></div>
 </div></div>
@@ -386,7 +396,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
  <label class="f">مدة الاختبار <select id="tT"><option value="0">لا محدود</option><option value="5">٥ دقائق</option><option value="10">١٠ دقائق</option><option value="15">١٥ دقيقة</option><option value="20">٢٠ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="45">٤٥ دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونصف</option></select></label>
  <label class="f">كلمات البداية التي تُعرض <select id="tK"><option value="1">كلمة</option><option value="2">كلمتان</option><option value="3">٣ كلمات</option><option value="5">٥ كلمات</option></select></label>
  <p class="note" id="tSum"></p>
- <div class="row" style="margin-top:12px"><button class="btn pri" id="tGo">ابدأ الاختبار</button><button class="btn" data-close>إلغاء</button></div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="tGo">ابدأ الاختبار</button><button class="btn hmTog">شرح الخيارات</button><button class="btn" data-close>إلغاء</button></div>
 </div></div>
 <div class="dlg" id="tqDlg" role="dialog" aria-modal="true" aria-labelledby="tqT"><div class="box" style="max-width:440px">
  <h3 id="tqT"></h3><div class="big" id="tqScore"></div><p class="note" id="tqSub"></p>
@@ -809,7 +819,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=13,APP_LABEL='1.13';
+const APP_BUILD=14,APP_LABEL='1.14';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
 const canUpd=()=>!IN_ART&&/^https?:$/.test(location.protocol);
@@ -980,19 +990,28 @@ const HELP=[
 ['#oFirst','i','أول كلمة من كل آية','يُظهر بداية كل آية بلون ذهبي خفيف، وهو عون لمن يحفظ الآيات بأوائلها.'],
 ['#oOut','i','ما خارج المقطع','يُظهر الآيات التي قبل المقطع وبعده في الصفحة باهتةً، أو يخفيها تمامًا.'],
 ['#oScale','i','حجم الخط','يكبّر خط المصحف أو يصغّره.']]]];
+const HREG=[];const reg=(host,t,d)=>{host.dataset.hk=HREG.length;HREG.push([t,d])};
 const helpBadge=(t,d)=>{const b=document.createElement('span');b.className='hq';b.textContent='؟';b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','ما عمل: '+t);
  const go=e=>{e.preventDefault();e.stopPropagation();showHelp(t,d)};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});return b};
 function showHelp(t,d){$('#helpT').textContent=t;const p=document.createElement('p');p.textContent=d;$('#helpB').replaceChildren(p);open('helpDlg')}
 for(const[,items]of HELP)for(const[sel,mode,t,d]of items){if(!sel)continue;const el=$(sel);if(!el)continue;
- if(mode==='c'){const host=el;host.classList.add('hh');const b=helpBadge(t,d);b.classList.add('c');host.append(b)}
- else{const lab=el.closest('label')||el;const b=helpBadge(t,d);const tn=[...lab.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn&&lab.tagName==='LABEL'){const sp=document.createElement('span');sp.style.cssText='display:flex;align-items:center;flex:1';tn.replaceWith(sp);sp.append(document.createTextNode(tn.textContent.trim()),b)}else lab.after(b)}}
+ if(mode==='c'){const host=el;host.classList.add('hh');reg(host,t,d);const b=helpBadge(t,d);b.classList.add('c');host.append(b)}
+ else{const lab=el.closest('label')||el;reg(lab,t,d);const b=helpBadge(t,d);const tn=[...lab.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn&&lab.tagName==='LABEL'){const sp=document.createElement('span');sp.style.cssText='display:flex;align-items:center;flex:1';tn.replaceWith(sp);sp.append(document.createTextNode(tn.textContent.trim()),b)}else lab.after(b)}}
 {const gl=$('#guideList');for(const[sec,items]of HELP){const h=document.createElement('h4');h.textContent=sec;gl.append(h);for(const[, ,t,d]of items){const dt=document.createElement('details');const sm=document.createElement('summary');sm.textContent=t;const p=document.createElement('p');p.textContent=d;dt.append(sm,p);gl.append(dt)}}}
 $('#guideBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;open('guideDlg')});
 $('#guideInst').onclick=()=>{close('guideDlg');openInst()};
 $('#helpAll').onclick=()=>{close('helpDlg');open('guideDlg')};
 $('#testSnd').onclick=()=>{unlockAudio();beep(true);setTimeout(()=>{const a=set.alert;set.alert=true;chime();set.alert=a},({1:.6,2:1.15,3:1.9}[set.blen]||1.9)*1000+150)};
 $('#cpPhone').onclick=()=>navigator.clipboard.writeText('0550668851').then(()=>toast('نُسخ الرقم')).catch(()=>toast('الرقم: 0550668851'));
-if(!store.get('seenHelp',false)){setTimeout(()=>toast('اضغط علامة ؟ على أي زر لتعرف عمله'),1500);store.set('seenHelp',true)}
+/* وضع الشرح: في الشاشات اللمسية تُخفى علامات ؟ لئلا تلتقط اللمسات الموجهة إلى الأزرار، ويُشرح الزر بلمسه في هذا الوضع */
+const TOUCH=matchMedia('(pointer: coarse)').matches;const RT=document.documentElement;RT.classList.toggle('touch',TOUCH);
+function helpMode(on){RT.classList.toggle('helpmode',on);$('#hmBar').hidden=!on;if(on){$$('.dlg.open').forEach(d=>{if(!['setDlg','testDlg','rngDlg'].includes(d.id))close(d.id)});toast('اضغط أي زر أو خيار لتعرف عمله')}}
+document.addEventListener('click',e=>{if(!RT.classList.contains('helpmode'))return;if(e.target.closest('#hmBar,#helpDlg,.hmTog'))return;
+ const h=e.target.closest('[data-hk]');if(!h)return;e.preventDefault();e.stopPropagation();const[t,d]=HREG[+h.dataset.hk];showHelp(t,d)},true);
+$('#hmEnd').onclick=()=>helpMode(false);
+$$('.hmTog').forEach(b=>b.onclick=()=>helpMode(!RT.classList.contains('helpmode')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RT.classList.contains('helpmode')&&!$('.dlg.open'))helpMode(false)});
+if(!store.get('seenHelp2',false)){setTimeout(()=>toast(TOUCH?'لمعرفة عمل أي زر: اضغط «الدليل» ثم «وضع الشرح»':'اضغط علامة ؟ على أي زر لتعرف عمله'),1500);store.set('seenHelp2',true)}
 /* ---------- boot ---------- */
 initEngine();
 load().then(()=>{
