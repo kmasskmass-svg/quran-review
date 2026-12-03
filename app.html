@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مراجعة الحفظ بخط المصحف</title>
+<title>تعاهُد — حفظ وتسميع وقراءة ومتشابهات بخط المصحف</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e4a3b">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مراجعة الحفظ">
+<meta name="apple-mobile-web-app-title" content="تعاهُد">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
@@ -33,7 +33,8 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header.top{background:var(--green);color:#f6f1e3;padding:10px max(3vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:0}
+header.top h1{font-size:24px;margin:0;font-weight:700;letter-spacing:0;font-family:Hafs,'IBM Plex Sans Arabic',serif;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+header.top h1 .sub{font:500 14px 'IBM Plex Sans Arabic',sans-serif;color:#d8c99f}
 header.top .rng{margin-inline-start:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;min-height:40px;color:#fff}
 .chip:hover{background:rgba(255,255,255,.2)}
@@ -206,7 +207,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 .guide p{margin:6px 0 0;color:var(--muted)}
 .guide h4{margin:14px 0 4px;color:var(--gold);font-size:15px}
 .kbd{font-size:12px;color:var(--muted)}
-@media(max-width:600px){header.top{padding:8px 12px;gap:6px}header.top h1{font-size:17px;width:100%}header.top .rng{margin-inline-start:0;padding-top:6px}.chip{padding:4px 12px;min-height:38px;font-size:14px}}
+@media(max-width:600px){header.top{padding:8px 12px;gap:6px}header.top h1{font-size:22px;width:100%}header.top h1 .sub{font-size:13px}header.top .rng{margin-inline-start:0;padding-top:6px}.chip{padding:4px 12px;min-height:38px;font-size:14px}}
 .hist li span{text-align:end}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
@@ -219,7 +220,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 </head>
 <body>
 <header class="top">
- <h1>مراجعة الحفظ بخط المصحف</h1>
+ <h1>تعاهُد <small class="sub">حفظ وتسميع وقراءة ومتشابهات بخط المصحف</small></h1>
  <div class="rng"><button class="chip" id="rngBtn"><span id="rngLbl">اختر المقطع</span></button><button class="chip" id="setBtn">الإعدادات</button><button class="chip" id="histBtn">السجل</button><button class="chip" id="testBtn">اختبار</button><button class="chip" id="guideBtn">الدليل</button><button class="chip" id="instBtn" hidden>ثبّت التطبيق</button></div>
 </header>
 <div class="upd" id="updBar" hidden><span>يتوفر إصدار جديد من التطبيق.</span><button class="btn sm pri" id="updOpen">تحديث</button><button class="btn sm" id="updLater">لاحقًا</button></div>
@@ -824,7 +825,7 @@ const INST={
  android:['أندرويد (كروم)',['افتح رابط التطبيق في كروم، لا من داخل واتساب أو تيليجرام.','اضغط النقاط الثلاث ⋮ أعلى الشاشة.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت»، فتظهر الأيقونة بين تطبيقاتك.']],
  samsung:['سامسونج (متصفح سامسونج)',['افتح الرابط في متصفح سامسونج إنترنت.','اضغط زر القائمة ☰ أسفل الشاشة.','اختر «إضافة صفحة إلى» ثم «الشاشة الرئيسية».']],
  ios:['آيفون وآيباد (سفاري)',['افتح الرابط في سفاري، لا من داخل تطبيق آخر.','اضغط زر المشاركة (مربع يخرج منه سهم للأعلى) أسفل الشاشة أو أعلاها.','مرّر القائمة واختر «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة» في الأعلى.','إن لم يعمل المايكروفون من الأيقونة في آيفون فافتح التطبيق من سفاري للتسميع بالصوت.']],
- pc:['الحاسب (كروم أو إيدج)',['افتح رابط التطبيق في كروم أو إيدج.','اضغط رمز التثبيت (شاشة عليها سهم) في آخر شريط العنوان، أو من القائمة ⋮ اختر «تثبيت مراجعة الحفظ».','اضغط «تثبيت»، فيصير له نافذة وأيقونة مستقلة.']]};
+ pc:['الحاسب (كروم أو إيدج)',['افتح رابط التطبيق في كروم أو إيدج.','اضغط رمز التثبيت (شاشة عليها سهم) في آخر شريط العنوان، أو من القائمة ⋮ اختر «تثبيت تعاهُد».','اضغط «تثبيت»، فيصير له نافذة وأيقونة مستقلة.']]};
 let instEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function instOrder(){const ua=navigator.userAgent;if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return['ios','android','samsung','pc'];if(/SamsungBrowser/i.test(ua))return['samsung','android','ios','pc'];if(/Android/i.test(ua))return['android','samsung','ios','pc'];return['pc','android','ios','samsung']}
@@ -839,7 +840,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=15,APP_LABEL='1.15';
+const APP_BUILD=16,APP_LABEL='1.16';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
 const canUpd=()=>!IN_ART&&/^https?:$/.test(location.protocol);
