@@ -278,6 +278,8 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 .cmp div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
 .cmp span{display:block;font-size:13px;color:var(--muted)}
 .intro p{margin:0 0 10px;line-height:1.85}
+.frame .w.pl,.frame .en.pl{visibility:visible!important;color:var(--ink)!important;background:color-mix(in srgb,var(--gold) 22%,transparent)!important;border-radius:3px}
+.frame .w.pl .tj{color:inherit}
 .guide details{border-bottom:1px dashed var(--line);padding:8px 0}
 .guide summary{cursor:pointer;font-weight:500;min-height:32px}
 .guide p{margin:6px 0 0;color:var(--muted)}
@@ -306,6 +308,7 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 <div class="bar2 vb" id="vBar" hidden><span id="vTxt"></span><span class="lg"><span><i class="lc"></i> استدركته</span><span><i class="lr"></i> ذُكِّرت به</span></span><button class="btn sm" id="vPrev">› السابقة</button><button class="btn sm" id="vNext">التالية ‹</button><button class="btn sm pri" id="vBack">عودة إلى موضعي</button></div>
 <div class="bar2 rb" id="rBar" hidden><span id="rTxt"></span><button class="btn sm" id="rSkip">تخطّ الآية</button><button class="btn sm" id="rEnd">إنهاء المراجعة</button></div>
 <div class="mdr" id="mutDrawer" aria-hidden="true"><div class="mdr-in"><div class="mdr-h"><b id="mdrT">المتشابهات</b><button class="btn sm" id="mdrClose">طيّ ▲</button></div><div id="mdrBody" class="mut"></div></div><button class="mdr-tab" id="mutTab" hidden aria-controls="mutDrawer" aria-expanded="false"></button></div>
+<div class="bar2" id="shBar" hidden><span id="shTxt"></span><button class="btn sm" id="shRep">أعد</button><button class="btn sm pri" id="shStopB">إيقاف</button></div>
 <main>
  <section class="stage">
   <div class="msw" id="modeSw" role="group" aria-label="نوع المراجعة"><button data-m="hifz">تسميع من الحفظ</button><button data-m="nazar">قراءة نظرًا</button></div>
@@ -610,6 +613,7 @@ function render(){
  for(const g in wEl)paint(+g);
  $('#pInfo').textContent='صفحة '+AR(p)+'، '+clean(D.suras[fa.s-1][0]);
  fit();
+ if(typeof shuHLk!=='undefined'&&shuHLk>=0){const A=AY[shuHLk];for(let g=A.g0;g<=A.g1;g++){wEl[g]&&wEl[g].classList.add('pl');eEl[g]&&eEl[g].classList.add('pl');paint(g)}}
  if(T.on&&T.paused){const o=document.createElement('div');o.className='pov';o.innerHTML='<div><b>الاختبار متوقف مؤقتًا</b><button class="btn pri" id="povGo">استئناف</button></div>';pageEl.append(o);o.querySelector('#povGo').onclick=()=>testPause(false)}
 }
 function paint(g){const el=wEl[g];if(!el)return;const st=S.st?S.st[g]:0;const W=GW[g];
@@ -857,7 +861,7 @@ $('#histClear').onclick=()=>{if($('#histClear').dataset.sure){store.set('hist',[
 
 /* ---------- dialogs ---------- */
 function open(id){$('#'+id).classList.add('open');const f=$('#'+id+' select,#'+id+' button');f&&f.focus()}
-function close(id){$('#'+id).classList.remove('open');if(id==='helpDlg'&&typeof shuAud!=='undefined'&&shuAud)shuAud.pause()}
+function close(id){$('#'+id).classList.remove('open')}
 $$('.dlg').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))close(d.id)})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.dlg.open').forEach(d=>close(d.id))});
 let rTab='s';
@@ -966,7 +970,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=21,APP_LABEL='1.21',APP_NOTES=["الاستماع إلى مواضع خلاف شعبة: الآية أو الوجه كاملًا برواية شعبة بصوت قارئ مسجَّل", "تلوين أحكام التجويد، ومواضع خلاف شعبة لحفص، وقسم «حفص وشعبة» في الإحصائيات"];
+const APP_BUILD=22,APP_LABEL='1.22',APP_NOTES=["الاستماع إلى مواضع خلاف شعبة: تنتقل إلى الصفحة وتُضاء الآية التي تُتلى، مع شريط فيه «أعد» و«إيقاف»", "تلوين أحكام التجويد، ومواضع خلاف شعبة لحفص، وقسم «حفص وشعبة» في الإحصائيات"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -1107,11 +1111,18 @@ async function shuReads(){if(SHR)return SHR;const c=store.get('shuReads',null);i
  const r=await fetch(MQ+'ayat_timing/reads',{cache:'no-store'});const j=await r.json();const L=(Array.isArray(j)?j:(j.reads||j.data||[])).filter(x=>/شعبة|Shu.?ba|Shoba|Sho'ba/i.test(String(x.rewaya||'')+' '+String(x.name||'')));
  SHR=L.map(x=>({id:x.id,name:String(x.name||'').trim(),url:String(x.folder_url||x.server||'')}));store.set('shuReads',{t:Date.now(),l:SHR});return SHR}
 const TIM={};async function shuTiming(read,s_){const k=read+':'+s_;if(TIM[k])return TIM[k];const r=await fetch(MQ+'ayat_timing?surah='+s_+'&read='+read);const j=await r.json();TIM[k]=(Array.isArray(j)?j:(j.ayat_timing||j.data||[]));return TIM[k]}
-async function shuPlay(read,url,s_,a1,a2,btn){try{if(!/^https:\/\//.test(url))throw 0;const T_=await shuTiming(read,s_);const st=T_.find(x=>+x.ayah===a1),en=T_.find(x=>+x.ayah===a2);if(!st||!en)throw 0;
- if(!shuAud){shuAud=new Audio();shuAud.addEventListener('timeupdate',()=>{if(shuStop&&shuAud.currentTime*1000>=shuStop){shuAud.pause();shuStop=0}})}
+let SHP=null,shuHLk=-1;
+function shuHL(k){if(k===shuHLk)return;for(const el of pageEl.querySelectorAll('.pl'))el.classList.remove('pl');shuHLk=k;if(k<0){for(const g in wEl)paint(+g);return}
+ const A=AY[k];if(GW[A.g0].p!==S.view){S.view=GW[A.g0].p;S.follow=false;render()}for(let g=A.g0;g<=A.g1;g++){wEl[g]&&wEl[g].classList.add('pl');eEl[g]&&eEl[g].classList.add('pl');paint(g)}}
+function shuEnd(){shuStop=0;SHP=null;$('#shBar').hidden=true;shuHL(-1)}
+$('#shStopB').onclick=()=>{if(shuAud)shuAud.pause();shuEnd()};
+$('#shRep').onclick=()=>{if(SHP){const p_=SHP;shuPlay(p_.read,p_.url,p_.s,p_.a1,p_.a2,null,p_.name)}};
+async function shuPlay(read,url,s_,a1,a2,btn,rname){try{if(!/^https:\/\//.test(url))throw 0;const T_=await shuTiming(read,s_);const st=T_.find(x=>+x.ayah===a1),en=T_.find(x=>+x.ayah===a2);if(!st||!en)throw 0;
+ if(!shuAud){shuAud=new Audio();shuAud.addEventListener('timeupdate',()=>{const t=shuAud.currentTime*1000;if(shuStop&&t>=shuStop){shuAud.pause();shuEnd();return}if(SHP){const x=SHP.tm.find(y=>+y.ayah>=SHP.a1&&+y.ayah<=SHP.a2&&t>=+y.start_time&&t<+y.end_time);if(x)shuHL(ayaAt[SHP.s][+x.ayah])}});shuAud.addEventListener('ended',shuEnd);shuAud.addEventListener('pause',()=>{if(!shuStop)shuEnd()})}
  const src=url.replace(/\/?$/,'/')+String(s_).padStart(3,'0')+'.mp3';if(shuAud.src!==src)shuAud.src=src;shuStop=+en.end_time;
  const go=()=>{shuAud.currentTime=(+st.start_time)/1000;shuAud.play().catch(()=>toast('تعذر التشغيل'))};if(shuAud.readyState>=1)go();else shuAud.addEventListener('loadedmetadata',go,{once:true});
- if(btn)toast('يُشغَّل برواية شعبة: '+clean(D.suras[s_-1][0])+' '+AR(a1)+(a2>a1?'–'+AR(a2):''))}catch(e){shuNo()}}
+ SHP={read,url,s:s_,a1,a2,tm:T_,name:rname||''};$('#shTxt').textContent='يُتلى برواية شعبة'+(rname?' بصوت '+rname:'')+': '+clean(D.suras[s_-1][0])+' '+AR(a1)+(a2>a1?'–'+AR(a2):'');$('#shBar').hidden=false;
+ if(btn){close('helpDlg');if(T.on){}else{S.view=AY[ayaAt[s_][a1]].p;S.follow=false;render();pageEl.scrollIntoView({behavior:'smooth',block:'start'})}}}catch(e){shuNo()}}
 function shuNo(){toast('لم يتيسر تشغيل رواية شعبة هنا؛ افتح الرابط للاستماع إلى السورة كاملة')}
 function shuAudioUI(g,box){const A=AY[GW[g].ay],p=A.p;const pg=AY.filter(x=>x.p===p&&x.s===A.s);const a1=pg[0].a,a2=pg[pg.length-1].a;
  const wrap=document.createElement('div');wrap.innerHTML=`<p class="note" style="margin:6px 0">استمع إلى الموضع برواية شعبة:</p><label class="f">القارئ <select class="shR"><option>جارٍ البحث…</option></select></label><div class="row"><button class="btn pri shA">الآية ${AR(A.a)}</button><button class="btn shP">الوجه كاملًا (${AR(a1)}–${AR(a2)})</button><button class="btn shX">إيقاف</button></div><p class="note shN" hidden></p>`;
@@ -1120,9 +1131,9 @@ function shuAudioUI(g,box){const A=AY[GW[g].ay],p=A.p;const pg=AY.filter(x=>x.p=
  if(IN_ART){fail();return}
  shuReads().then(L=>{if(!L.length){fail();return}const pref=store.get('shuRead',null);sel.innerHTML=L.map(x=>`<option value="${H(x.id)}">${H(x.name)}</option>`).join('');if(pref&&L.some(x=>String(x.id)===String(pref)))sel.value=pref;
   sel.onchange=()=>store.set('shuRead',sel.value);const cur=()=>L.find(x=>String(x.id)===sel.value)||L[0];
-  wrap.querySelector('.shA').onclick=e=>{const r=cur();shuPlay(r.id,r.url,A.s,A.a,A.a,e.currentTarget)};
-  wrap.querySelector('.shP').onclick=e=>{const r=cur();shuPlay(r.id,r.url,A.s,a1,a2,e.currentTarget)}}).catch(fail);
- wrap.querySelector('.shX').onclick=()=>{if(shuAud)shuAud.pause()}}
+  wrap.querySelector('.shA').onclick=e=>{const r=cur();shuPlay(r.id,r.url,A.s,A.a,A.a,e.currentTarget,r.name)};
+  wrap.querySelector('.shP').onclick=e=>{const r=cur();shuPlay(r.id,r.url,A.s,a1,a2,e.currentTarget,r.name)}}).catch(fail);
+ wrap.querySelector('.shX').onclick=()=>{if(shuAud)shuAud.pause();shuEnd()}}
 function shuShow(g){shuFont();const A=AY[GW[g].ay];$('#helpT').textContent='خلاف شعبة لحفص — '+clean(D.suras[A.s-1][0])+' '+AR(A.a);
  const box=document.createElement('div');box.innerHTML=`<div class="cmp"><div><span>رواية حفص</span><div class="hfw"></div></div><div><span>رواية شعبة</span><div class="shw"></div></div></div><p class="note">الرسم من نص مجمع الملك فهد للروايتين. تلقَّ الخلاف من شيخ متقن قبل القراءة به.</p>`;
  box.querySelector('.hfw').textContent=GW[g].t.replace('۞ ','');box.querySelector('.shw').textContent=SHU.get(g);shuAudioUI(g,box);$('#helpB').replaceChildren(box);open('helpDlg')}
@@ -1352,7 +1363,7 @@ const HELP=[
 [null,'','تثبيت التطبيق على الشاشة الرئيسية','ليصير التطبيق بأيقونته بين تطبيقات جوالك ويُفتح بشاشة كاملة: في أندرويد افتح الرابط في كروم ثم ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وفي آيفون افتحه في سفاري ثم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي الحاسب اضغط رمز التثبيت في شريط العنوان في كروم أو إيدج. وإن ظهر زر «ثبّت التطبيق» في أعلى الصفحة فاضغطه مباشرة. والتطبيق المثبّت يتحدث وحده كما يتحدث الموقع.'],
 [null,'','الإحصائيات','من زر «إحصائيات»: إحصائياتك الشخصية تبين أضعف صفحاتك وسورك، ونوع أخطائك (بداية الآية، أو الفاصلة، أو عبارة متشابهة، أو وسط الآية) مع نصيحة بما تراجعه. وإحصائيات المصحف للتخطيط: صفحات كل سورة وجزء بالأسطر، ومتوسط الآيات في الصفحة، وأطول الآيات، وحاسبة تبيّن متى تختم بعدد صفحات معين في اليوم ومتى تتم الحفظ. وللضبط: الآيات المكررة، والآيات التي تختلف في كلمة مع إبرازها، والفواصل الأكثر تكرارًا وسورها، ومواضع ذكر الأنبياء. وللتدبر: أكثر الكلمات تكرارًا وما تغطيه من النص، والكلمات التي وردت مرة واحدة في كل سورة. وللاختبار: أوائل الأرباع مع زر «سمّع»، وأوائل الصفحات، والآيات بحسب حرفها الأول. اضغط أي موضع لتراه في المصحف.'],
 [null,'','أحكام التجويد','فعّل «لوّن أحكام التجويد» من الإعدادات، فتتلوّن الأحكام في كل كلمة ظاهرة، وفي القراءة نظرًا خاصة، ويظهر تحت الصفحة دليل الألوان. اضغط حرفًا ملوّنًا لترى حكمه. والأحكام مستخرجة من علامات الضبط في مصحف المدينة. أما تجويدك أنت فلا يحكم عليه التطبيق، لأن التعرّف على الصوت يلتقط الحروف وحدها.'],
-[null,'','حفص وشعبة','حفص وشعبة راويا الإمام عاصم الكوفي. فعّل «أظهر مواضع خلاف شعبة لحفص» من الإعدادات ليُوضع خط بنفسجي تحت كلمات الخلاف، واضغط الكلمة لترى رسمها في الروايتين، وتستمع إلى الآية أو الوجه كاملًا برواية شعبة بصوت قارئ مُسجَّل في موقع mp3quran.net إن توفر له توقيت للآيات. وفي «إحصائيات» ثم «حفص وشعبة» تعريف بالروايتين، وسبب اختلافهما، وعدد المواضع، وقائمتها لكل سورة.'],
+[null,'','حفص وشعبة','حفص وشعبة راويا الإمام عاصم الكوفي. فعّل «أظهر مواضع خلاف شعبة لحفص» من الإعدادات ليُوضع خط بنفسجي تحت كلمات الخلاف، واضغط الكلمة لترى رسمها في الروايتين، وتستمع إلى الآية أو الوجه كاملًا برواية شعبة بصوت قارئ مُسجَّل في موقع mp3quran.net. عند الضغط تُغلق النافذة وتنتقل إلى الصفحة، وتُضاء الآية التي تُتلى، وفي الأعلى شريط فيه «أعد» و«إيقاف». وفي «إحصائيات» ثم «حفص وشعبة» تعريف بالروايتين، وسبب اختلافهما، وعدد المواضع، وقائمتها لكل سورة.'],
 [null,'','ما الجديد','أول مرة تفتح فيها إصدارًا جديدًا تظهر لك نافذة «ما الجديد في تعاهُد» فيها قائمة الميزات الجديدة. ويمكنك فتحها متى شئت بالضغط على رقم الإصدار أسفل الصفحة.'],
 [null,'','التحديثات','يتحدث التطبيق وحده كلما نُشر إصدار جديد. وإذا كانت الصفحة مفتوحة عند صدوره ظهر شريط ذهبي في أعلاها: «يتوفر إصدار جديد»، فاضغط «تحديث» لترى ما الجديد ثم «حدّث الآن». يُحفظ تقدمك قبل إعادة التحميل. ويمكنك التحقق بنفسك من زر «تحقق من التحديثات» أسفل الصفحة.'],
 [null,'','نبّهني على كلمة قرأتها صحيحة','التعرف على الصوت قد يُسقط حرفًا قصيرًا أو يكتب الكلمة بإملاء آخر. انظر في خانة «ما يُسمع» لترى ما التقطه، فإن تكرر ذلك فاجعل «دقة المطابقة» متوسطة أو متساهلة من الإعدادات.']]],
