@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#0e4a3b">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="description" content="تطبيق ويب مجاني لمراجعة حفظ القرآن الكريم بخط مصحف المدينة: اقرأ من حفظك فتظهر الكلمات كلما قرأتها، وينبّهك عند الخطأ.">
+<meta name="description" content="تعاهُد: تطبيق مجاني لحفظ القرآن وتسميعه بالصوت، والقراءة نظرًا، والاختبار، والمتشابهات، وأحكام التجويد، وخلاف شعبة لحفص، بخط مصحف المدينة.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="تعاهُد — حفظ وتسميع وقراءة ومتشابهات بخط المصحف">
-<meta property="og:description" content="اقرأ من حفظك، فيظهر لك المصحف كلمةً كلمة، وينبّهك عند الخطأ. مجاني ودون تسجيل.">
+<meta property="og:description" content="تسمّع من حفظك فيظهر المصحف كلمةً كلمة وينبّهك عند الخطأ، وتقرأ نظرًا، وتختبر نفسك، وتراجع المتشابهات وأحكام التجويد وخلاف شعبة لحفص. مجاني ودون تسجيل.">
 <meta property="og:image" content="https://kmasskmass-svg.github.io/quran-review/og.png">
 <meta property="og:url" content="https://kmasskmass-svg.github.io/quran-review/">
 <meta property="og:image:width" content="1200">
@@ -98,6 +98,8 @@ td:first-child{font-weight:700;white-space:nowrap}
 .sbtns .btn{min-height:48px;font-size:16px;padding:8px 20px}
 .btn.wa{background:#25d366;color:#06240f}.btn.tg{background:#2aa3e0;color:#fff}.btn.x{background:#000;color:#fff;border:1px solid #444}.btn.cp{background:var(--goldL);color:#1d1606}
 .note{font-size:14px;color:#cfc6ad;margin-top:10px}
+/* riwaya */
+.intro2 p{margin:0 0 12px;line-height:1.95;max-width:72ch}
 /* share dialog */
 .sdlg{position:fixed;inset:0;z-index:20;background:rgba(6,20,15,.6);display:flex;align-items:center;justify-content:center;padding:14px}
 .sbox{background:var(--green2);color:#f5efdf;border-radius:22px;max-width:620px;width:100%;max-height:92svh;overflow:auto;padding:26px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
@@ -168,6 +170,18 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
  </div>
 </section>
 
+<section id="riwaya" style="background:var(--tint)">
+ <div class="wrap" style="max-width:900px">
+  <h2>حفص وشعبة: لماذا الروايتان؟</h2>
+  <div class="intro2">
+   <p><b>عاصم بن أبي النَّجود الكوفي</b> (ت ١٢٧هـ) أحد القرّاء السبعة، وإمام القراءة بالكوفة بعد شيخه أبي عبد الرحمن السُّلَمي، ولقراءته راويان مشهوران:</p>
+   <p><b>حفص بن سليمان الأسدي الكوفي</b> (ت ١٨٠هـ)، ربيب عاصم، قرأ عليه مرارًا، وكان أعلم الناس بقراءته وأضبطهم لحروفها. وروايته أوسع الروايات انتشارًا في العالم الإسلامي اليوم، وبها طُبع مصحف المدينة الذي في التطبيق.</p>
+   <p><b>أبو بكر شعبة بن عيّاش الأسدي الكوفي</b> (ت ١٩٣هـ)، قرأ على عاصم، وكان من أئمة القراءة والحديث.</p>
+   <p><b>لماذا اختلفت روايتاهما وشيخهما واحد؟</b> قال حفص: قال لي عاصم: القراءة التي أقرأتك بها هي التي قرأتها عرضًا على أبي عبد الرحمن السلمي عن علي، والتي أقرأتها أبا بكر بن عياش هي التي كنت أعرضها على زر بن حبيش عن ابن مسعود. والروايتان كلتاهما متواترة عن النبي ﷺ.</p>
+   <p><b>ولماذا جمعناهما في التطبيق؟</b> لأن شعبة أقرب الرواة إلى حفص، فهما راويا إمام واحد، والخلاف بينهما محصور معدود. فمعرفته أيسر طريق لحافظ رواية حفص إذا أراد أن يبدأ في علم القراءات، وتعينه إذا سمع إمامًا يقرأ برواية شعبة فلا يظنه مخطئًا، وتحفظه من خلط الروايتين. وفي التطبيق ٦٧٤ كلمة في ٥٧٩ آية خالف فيها شعبة حفصًا، مستخرجة من نصّي مجمع الملك فهد للروايتين.</p>
+  </div>
+ </div>
+</section>
 <section id="devices">
  <div class="wrap dev">
   <div>
@@ -252,6 +266,8 @@ const F=[
 ['نظرة عند النسيان','أظهر السطر أو نصف الوجه أو الوجه كاملًا لثوانٍ، ثم يعود مخفيًا.'],
 ['تصحيح تلقائي وتقرير','الخطأ بالأحمر والتلميح بالبرتقالي، وفي النهاية نسبة الإتقان وقائمة الأخطاء.'],
 ['استمع إلى ٢٣ قارئًا','منهم الحصري المعلّم والمنشاوي وعبدالباسط والعفاسي والسديس والشريم، مع التكرار وتغيير السرعة.'],
+['أحكام التجويد','تتلوّن الغنة والإخفاء والإدغام والإقلاب والقلقلة والمدود وما لا يُنطق، من علامات ضبط مصحف المدينة نفسه، مع شرح كل حكم بلمسه.'],
+['خلاف شعبة لحفص','تُعلَّم مواضع خلاف شعبة على صفحات حفص، وتلمس الكلمة فترى رسمها في الروايتين بخط مجمع الملك فهد، مع قائمة المواضع لكل سورة.'],
 ['الإحصائيات','أضعف صفحاتك ونوع أخطائك، وصفحات كل سورة وجزء مع حاسبة لخطط الختم والحفظ، والآيات المكررة والمتشابهة في كلمة، والفواصل، وأوائل الأرباع، والآيات بحسب حرفها الأول.'],
 ['موضعك وختماتك','يحفظ موضع توقفك فتتابع منه، ويعيدك إلى الصفحات السابقة بأخطائك، ولك ختمة مراجعة حفظ وختمة قراءة نظرًا، لكل منهما علامة.'],
 ['مراجعة مواضع الأخطاء','يجمع الآيات التي أخطأت فيها ويُسمِّعك إياها بعدد التكرار الذي تختاره، ويفرّق بين ما استدركته بنفسك وما ذكّرك به.'],
@@ -274,8 +290,12 @@ if(!framed&&/^https?:/.test(location.protocol))fetch('version.json?t='+Date.now(
 const isWeb=/^https?:/.test(page)&&!framed;
 if(framed)document.getElementById('go').href='https://claude.ai/artifact/Ujf4ZUNBYWAov4uurYg5wx';
 const link=isWeb?page:'(ضع رابط الصفحة هنا)';
-const text=`تطبيق «تعاهُد» لحفظ القرآن وتسميعه وقراءته ومتشابهاته بخط المصحف 📖
-تقرأ من حفظك فيظهر لك المصحف كلمةً كلمة، وينبّهك إذا أخطأت أو توقفت، ويُظهر لك الكلمة أو السطر عند النسيان، مع الاستماع لكبار القرّاء.
+const text=`تطبيق «تعاهُد» لحفظ القرآن الكريم بخط مصحف المدينة 📖
+• تسمّع من حفظك فيظهر لك المصحف كلمةً كلمة، وينبّهك عند الخطأ
+• تقرأ نظرًا فيتابعك ويصحّح لك
+• اختبارات، وختمتا حفظ ونظر بعلامات، ومراجعة لمواضع أخطائك
+• المتشابهات، وأحكام التجويد ملوّنة، ومواضع خلاف شعبة لحفص
+• الاستماع لكبار القرّاء، وإحصائيات للتخطيط والضبط
 مجاني ودون تسجيل:
 ${link}
 
@@ -284,7 +304,7 @@ document.getElementById('msg').textContent=text;
 const enc=encodeURIComponent;
 document.getElementById('sWa').href='https://wa.me/?text='+enc(text);
 document.getElementById('sTg').href='https://t.me/share/url?url='+enc(link)+'&text='+enc(text.replace(link,'').trim());
-document.getElementById('sX').href='https://x.com/intent/post?text='+enc('تطبيق مجاني لمراجعة حفظ القرآن بخط المصحف: يظهر لك ما قرأته فقط وينبّهك عند الخطأ.\n'+link);
+document.getElementById('sX').href='https://x.com/intent/post?text='+enc('تعاهُد: تطبيق مجاني لحفظ القرآن وتسميعه وقراءته نظرًا، مع الاختبارات والمتشابهات وأحكام التجويد وخلاف شعبة لحفص، بخط مصحف المدينة.\n'+link);
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
 document.getElementById('sCp').addEventListener('click',()=>{navigator.clipboard.writeText(text).then(()=>toast('نُسخت الرسالة، الصقها حيث شئت')).catch(()=>toast('لم يتيسر النسخ؛ حدّد الرسالة وانسخها يدويًا'))});
 document.getElementById('cpPhone').addEventListener('click',()=>{navigator.clipboard.writeText('0550668851').then(()=>toast('نُسخ الرقم')).catch(()=>toast('الرقم: 0550668851'))});
