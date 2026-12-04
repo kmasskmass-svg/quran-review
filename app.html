@@ -680,11 +680,13 @@ let IN_ART=false;try{IN_ART=('claude' in window)||window.top!==window.self}catch
 const toastEl=$('#toast');let tT;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 
 /* ---------- settings ---------- */
-const DEF={tajweed:false,shuba:false,snd:'uhoh',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
+const DEF={tajweed:false,shuba:false,snd:'wood',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
 const set=Object.assign({},DEF,store.get('set',{}));
 if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2}
 if(store.get('sv',0)<4){set.vol=3;set.blen=3}
 if(store.get('sv',0)<5){set.snd='uhoh';store.set('sv',5);store.set('set',set)}
+const SND_KEYS=['wood','drop','tick'];
+if(store.get('sv',0)<7){if(!SND_KEYS.includes(set.snd))set.snd='wood';store.set('sv',7);store.set('set',set)}
 const binds={oTaj:'tajweed',oShu:'shuba',oSnd:'snd',oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
 
 /* ---------- data ---------- */
@@ -862,24 +864,22 @@ let actx;function ac(){try{actx=actx||new (window.AudioContext||window.webkitAud
 function unlockAudio(){const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
 // أصوات الخطأ: كلها تختلف عن نغمة المتصفح الصاعدة عند تشغيل المايكروفون وإيقافه
 const SND={
- uhoh:{n:'نغمتان هابطتان (الافتراضي)',w:[['triangle',0,1],['square',0,.18]],lp:2600,p:{1:[[587,587,0,.14],[440,440,.17,.32]],2:[[622,622,0,.2],[440,415,.24,.55]],3:[[622,622,0,.2],[440,415,.24,.55],[622,622,.95,.2],[440,392,1.19,.7]]}},
- buzz:{n:'طنين حادّ',w:[['square',0,1],['sawtooth',7,1]],lp:3200,p:{1:[[880,620,0,.55]],2:[[1050,1050,0,.16],[880,440,.24,.9]],3:[[1050,1050,0,.16],[1050,1050,.24,.16],[900,330,.5,1.35]]}},
- horn:{n:'بوق غليظ',w:[['sawtooth',0,1],['sawtooth',9,.8]],lp:1100,p:{1:[[220,196,0,.45]],2:[[220,220,0,.3],[196,175,.38,.7]],3:[[220,220,0,.3],[220,220,.4,.3],[196,165,.8,1.1]]}},
- bell:{n:'جرس',bell:true,p:{1:[[880,0]],2:[[988,0],[740,.45]],3:[[988,0],[740,.45],[988,.9],[587,1.35]]}},
+ wood:{n:'نقرة خشبية (الافتراضي)',tone:true,atk:.004,h:[[1,1,1],[4,.3,.18],[9.8,.07,.06]],p:{1:[[440,0,.35],[349,.16,.45]],2:[[440,0,.35],[349,.16,.35],[294,.32,.55]],3:[[440,0,.35],[349,.16,.35],[294,.32,.5],[440,.9,.35],[349,1.06,.35],[294,1.22,.6]]}},
+ drop:{n:'قطرة ماء',tone:true,atk:.004,h:[[1,1,1],[2,.12,.4]],p:{1:[[700,0,.28,1500]],2:[[700,0,.28,1500],[600,.3,.32,1300]],3:[[700,0,.28,1500],[600,.3,.32,1300],[700,.9,.28,1500],[600,1.2,.4,1300]]}},
  tick:{n:'نقرات خفيفة (للقراءة الهادئة)',tick:true,p:{1:[0,.12],2:[0,.12,.24],3:[0,.12,.24,.5,.62,.74]}}};
 function beep(force){if(!set.alert&&!force)return;const a=ac();if(!a)return;try{
- const t0=a.currentTime+.02,vol={1:.3,2:.55,3:.9}[set.vol]||.9,S_=SND[set.snd]||SND.uhoh,P=S_.p[set.blen]||S_.p[3];
+ const t0=a.currentTime+.02,vol={1:.3,2:.55,3:.9}[set.vol]||.9,S_=SND[set.snd]||SND.wood,P=S_.p[set.blen]||S_.p[3];
  const comp=a.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;comp.connect(a.destination);
  if(S_.tick){const len=Math.floor(a.sampleRate*.04),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
   for(const st of P){const src=a.createBufferSource();src.buffer=buf;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=3;const g=a.createGain();g.gain.value=vol*2.2;src.connect(bp).connect(g).connect(comp);src.start(t0+st)}return}
- if(S_.bell){for(const[f,st]of P)for(const[m,amp,dec]of[[1,1,1.4],[2.76,.45,.7],[5.4,.25,.35],[8.93,.12,.2]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;
-   g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol*amp*.8,t0+st+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+st+dec);o.connect(g).connect(comp);o.start(t0+st);o.stop(t0+st+dec+.05)}return}
+ if(S_.tone){for(const[f,st,D_,f1]of P)for(const[m,amp,dm]of S_.h){const dec=D_*dm,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f*m,t0+st);if(f1)o.frequency.exponentialRampToValueAtTime(f1*m,t0+st+.09);
+   g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol*amp*.8,t0+st+S_.atk);g.gain.exponentialRampToValueAtTime(.0001,t0+st+Math.max(dec,S_.atk+.03));o.connect(g).connect(comp);o.start(t0+st);o.stop(t0+st+dec+.05)}return}
  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=S_.lp;lp.connect(comp);
  for(const[f0,f1,st,len]of P){const g=a.createGain();g.connect(lp);
   g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(vol,t0+st+.015);g.gain.setValueAtTime(vol,t0+st+len*.75);g.gain.exponentialRampToValueAtTime(.0001,t0+st+len);
   for(const[type,det,mix]of S_.w){const o=a.createOscillator(),mg=a.createGain();mg.gain.value=mix;o.type=type;o.detune.value=det;o.frequency.setValueAtTime(f0,t0+st);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+st+len);o.connect(mg).connect(g);o.start(t0+st);o.stop(t0+st+len+.05)}}
 }catch(e){}}
-const sndLen=()=>{const S_=SND[set.snd]||SND.uhoh,P=S_.p[set.blen]||S_.p[3];if(S_.tick)return (P[P.length-1]+.1)*1000;if(S_.bell)return (P[P.length-1][1]+1)*1000;const L=P[P.length-1];return (L[2]+L[3])*1000};
+const sndLen=()=>{const S_=SND[set.snd]||SND.wood,P=S_.p[set.blen]||S_.p[3];if(S_.tick)return (P[P.length-1]+.1)*1000;if(S_.tone)return Math.max(...P.map(n=>n[1]+n[2]))*1000;const L=P[P.length-1];return (L[2]+L[3])*1000};
 function chime(){if(!set.alert)return;const a=ac();if(!a)return;try{const t0=a.currentTime+.05;[[660,0],[990,.14]].forEach(([f,st])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.35,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+.35);o.connect(g).connect(a.destination);o.start(t0+st);o.stop(t0+st+.4)})}catch(e){}}
 function fx(g){beep();if(set.vib&&navigator.vibrate)try{navigator.vibrate(+set.blen===1?250:[220,90,220,90,500])}catch(e){}
  if(GW[g].p!==S.view){S.view=GW[g].p;render()}const el=wEl[g];if(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}}
@@ -1129,7 +1129,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=28,APP_LABEL='1.28',APP_NOTES=["إذا توقفت عند كلمة ثم أعدت ما قبلها لتتذكر، كلمة أو كلمتين أو من أول الآية، فلا يُعدّ ذلك خطأً", "ويمكنك أن تبدأ التسميع من أول الآية أو من الآية التي قبل المقطع إذا قبح البدء من موضعه، فيتابعك التطبيق حتى تبلغ المقطع", "ويتحمّل خطأ المتعرّف على الصوت في كلمة من المُعاد", "ولا يُحسب وقت الإعادة سكوتًا أو ترددًا"];
+const APP_BUILD=30,APP_LABEL='1.30',APP_NOTES=["أصوات التنبيه عند الخطأ ثلاثة هادئة: «نقرة خشبية» وهي الافتراضي، و«قطرة ماء»، و«نقرات خفيفة»", "من كان يستعمل صوتًا محذوفًا نُقل إلى «نقرة خشبية»، ويمكنه تغييره من الإعدادات"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -1818,7 +1818,7 @@ const HELP=[
 ['#autoRec','i','سجّل تلاوتي','إذا فعّلته يسجّل التطبيق صوتك كلما بدأت التسميع، ويُحفظ التسجيل أسفله لتستمع إليه أو تنزّله.']]],
 ['الإعدادات',[
 ['#oAlert','i','التنبيه الصوتي','صوت مميز يدل على الخطأ عند الخطأ أو التوقف. إن أوقفته يبقى التنبيه المرئي على موضع الكلمة.'],
-['#oSnd','i','نوع صوت الخطأ','اختر الصوت الذي تحب سماعه عند الخطأ: «نغمتان هابطتان» (الافتراضي)، أو «طنين حادّ»، أو «بوق غليظ»، أو «جرس»، أو «نقرات خفيفة» تناسب القراءة الهادئة. يُسمعك التطبيق الصوت فور اختياره.'],
+['#oSnd','i','نوع صوت الخطأ','اختر الصوت الذي تحب سماعه عند الخطأ: «نقرة خشبية» (الافتراضي)، أو «قطرة ماء»، أو «نقرات خفيفة» تناسب القراءة في المسجد أو بجوار نائم. يُسمعك التطبيق الصوت فور اختياره، وتضبط قوته ومدته من الخيارين التاليين. وإذا أردت التنبيه بلا صوت فأطفئ «التنبيه الصوتي» وأبقِ الاهتزاز.'],
 ['#oVol','i','قوة صوت الخطأ','ارفعها إن كنت لا تسمع التنبيه وأنت تقرأ. في بعض الجوالات يخفض النظام صوت الصفحة أثناء عمل المايكروفون، فاجعلها «عالٍ» وارفع صوت الوسائط في الجهاز.'],
 ['#oBlen','i','مدة صوت الخطأ','«طويلة» (الافتراضي): يتكرر الصوت فيطول نحو ثانيتين. «متوسطة»: نحو ثانية. «قصيرة»: نصف ثانية تقريبًا. وعند ظهور الكلمة الصحيحة بعد آخر تنبيه يُسمع رنين صاعد قصير مختلف.'],
 ['#testSnd','c','جرّب صوت الخطأ','يُسمعك صوت الخطأ بالقوة والمدة المختارتين، ثم رنين ظهور الكلمة.'],
