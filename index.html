@@ -126,6 +126,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 @media(max-width:900px){.hero .wrap,.dev,footer .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.phone .tag{inset-inline-start:-6px}.phone .tag.t2{inset-inline-end:-6px}}
 @media(max-width:600px){.steps,.feats,.hadith{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.rvh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.rvh div{background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:12px;text-align:center}.rvh b{display:block;font-size:28px;color:#a3772a}.rvh small{color:#6b6b6b}
+.rvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.rvi{background:var(--card,#fff);border:1px solid rgba(0,0,0,.08);border-inline-start:4px solid #a3772a;border-radius:14px;padding:10px 14px}.rvi .rh{display:flex;justify-content:space-between;color:#6b6b6b;font-size:14px}.rvi .rh b{color:inherit}.rvi .rt{color:#a3772a;font-weight:700}.rvi p{margin:6px 0;line-height:1.8}.rvi i{font-style:normal;color:#6b6b6b;font-size:13px}
 </style>
 </head>
 <body>
@@ -210,6 +212,14 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
  </div>
 </section>
 
+<section id="reviews" style="background:var(--tint)">
+ <div class="wrap">
+  <h2>آراء المستخدمين</h2>
+  <div class="rvh" id="rvH"></div>
+  <div class="rvl" id="rvL"><p class="lead">جارٍ تحميل الآراء…</p></div>
+  <p class="lead" style="margin-top:14px">تكتب رأيك من داخل التطبيق: القائمة ← «رأيك وتقييمك».</p>
+ </div>
+</section>
 <section class="share" id="share">
  <div class="wrap">
   <h2>انشره، فلك مثل أجر من انتفع به</h2>
@@ -328,6 +338,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeS(
 const nat=document.getElementById('sNat');
 if(navigator.share&&isWeb){const doS=()=>navigator.share({title:'تعاهُد',text,url:page}).catch(()=>{});for(const n of [nat,document.getElementById('sNat2')]){n.hidden=false;n.addEventListener('click',doS)}}
 }
+</script>
+<script>
+(async()=>{const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),H=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function csv(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);R.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
+const L_=document.getElementById('rvL'),Hd=document.getElementById('rvH');
+try{const r=await fetch('https://docs.google.com/spreadsheets/d/1JB06nfLawdo8fZGhII2KWM8yhmHqPF-0nwnxnwKXRH4/gviz/tq?tqx=out:csv&t='+Date.now());const rows=csv(await r.text());const hd=rows.shift()||[];
+ const col=re=>hd.findIndex(h=>re.test(h));const c={rate:col(/تقييم/),op:col(/رأي|تعليق/),miss:col(/الناقص/),ui:col(/الواجهة/),sug:col(/اقتراح/),share:col(/تشجع|تشجّع/),name:col(/اسم/),hide:col(/إخفاء|اخفاء/)};
+ const L=rows.filter(x=>x.length>1&&!(c.hide>=0&&(x[c.hide]||'').trim())).map(x=>({rate:+x[c.rate]||0,op:x[c.op]||'',miss:x[c.miss]||'',ui:x[c.ui]||'',sug:x[c.sug]||'',share:x[c.share]||'',name:x[c.name]||''})).reverse();
+ if(!L.length){L_.innerHTML='<p class="lead">لم يُكتب رأي بعد، فكن أول من يكتب رأيه من داخل التطبيق.</p>';return}
+ const rd=L.filter(x=>x.rate),avg=rd.reduce((a,x)=>a+x.rate,0)/(rd.length||1),ans=L.filter(x=>x.share).length,yes=L.filter(x=>x.share==='نعم').length;
+ Hd.innerHTML=`<div><b>${A(avg.toFixed(1))}</b><small>متوسط التقييم من ١٠</small></div><div><b>${A(L.length)}</b><small>رأيًا</small></div><div><b>${ans?A(Math.round(yes/ans*100))+'٪':'—'}</b><small>يشجّعون على نشره</small></div>`;
+ const sec=(t,v)=>v.trim()?`<p><i>${t}:</i> ${H(v.trim())}</p>`:'';
+ L_.innerHTML=L.slice(0,12).map(x=>`<div class="rvi"><div class="rh"><b>${H(x.name.trim()||'مستخدم')}</b><span class="rt">${x.rate?A(x.rate)+'/١٠':''}</span></div>${sec('رأيه',x.op)}${sec('الناقص',x.miss)}${sec('في الواجهة',x.ui)}${sec('اقتراح',x.sug)}</div>`).join('')}
+catch(e){L_.innerHTML='<p class="lead">تعذر تحميل الآراء الآن.</p>'}})();
 </script>
 </body>
 </html>
