@@ -477,6 +477,11 @@ header.top{grid-template-columns:auto 1fr auto auto}
 .lbsend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:10px;border:1px dashed color-mix(in srgb,var(--gold) 60%,var(--line));border-radius:12px}
 .lbsend input{flex:1;min-width:140px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:inherit}
 .lbr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}.lbr .i{width:30px;text-align:center;font-weight:700;color:var(--muted)}.lbr .n{flex:1}.lbr .p{font-weight:700;color:var(--gold)}.lbr.me{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:10px}
+.cmphow{border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:12px;padding:8px 12px;margin:0 0 12px;background:var(--card)}
+.cmphow summary{cursor:pointer;font-weight:700;color:var(--gold)}.cmphow ol{list-style:arabic-indic;margin:8px 0 0;padding-inline-start:20px;line-height:1.9;font-size:14.5px}.cmphow li{margin-bottom:6px}
+.cmpmade{margin-top:12px;border:2px solid var(--gold);border-radius:14px;padding:12px;background:color-mix(in srgb,var(--gold) 8%,var(--card));text-align:center}
+.cmpmade .code{font:700 26px/1.4 monospace;letter-spacing:.06em;direction:ltr;margin:6px 0}.cmpmade .row{justify-content:center}
+.fbplea{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));font-weight:600;line-height:1.8}
 </style>
 </head>
 <body>
@@ -767,7 +772,8 @@ header.top{grid-template-columns:auto 1fr auto auto}
 <div class="fwchip" id="fwChip" hidden><button id="fwChipGo">قارن خواتيم هذه الآية في السورة</button><button id="fwChipX" aria-label="إخفاء">×</button></div>
 <div class="dlg" id="fbDlg" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="box sbox2" style="max-width:560px">
  <div class="sth"><h3 id="fbT">رأيك في «تعاهُد»</h3><button class="btn sm" data-close>إغلاق</button></div>
- <p class="note" style="margin-top:0">رأيك يعين على تحسين التطبيق، وتُنشر الآراء في صفحة «آراء المستخدمين» ليراها الجميع، فلا تكتب فيها ما لا تحب ظهوره.</p>
+ <p class="fbplea">نحتاج رأيك الصادق: ذِكرُ العيب والنقص أنفع لنا من المدح، فاكتب ما لم يعجبك وما تتمناه.</p>
+ <p class="note" style="margin-top:0">تُنشر الآراء في صفحة «آراء المستخدمين» ليراها الجميع، فلا تكتب فيها ما لا تحب ظهوره، والاسم اختياري. وتستطيع تأجيل هذه النافذة، وستعود بعد يومين حتى تكتب رأيك، ولا تمنعك من استعمال التطبيق.</p>
  <div class="fbq"><label>تقييمك للتطبيق من عشرة</label><div class="fbr" id="fbRate"></div></div>
  <div class="fbq"><label for="fbOp">رأيك وتعليقك</label><textarea id="fbOp" maxlength="1500"></textarea></div>
  <div class="fbq"><label for="fbMiss">ما الناقص في التطبيق؟</label><textarea id="fbMiss" maxlength="1500"></textarea></div>
@@ -775,7 +781,7 @@ header.top{grid-template-columns:auto 1fr auto auto}
  <div class="fbq"><label for="fbSug">اقتراحات أخرى</label><textarea id="fbSug" maxlength="1500"></textarea></div>
  <div class="fbq"><label>هل تشجّع على استخدامه ونشره؟</label><div class="fbs" id="fbShare"><button data-v="نعم">نعم</button><button data-v="ربما">ربما</button><button data-v="لا">لا</button></div></div>
  <div class="fbq"><label for="fbName">اسمك (اختياري، يظهر مع رأيك)</label><input type="text" id="fbName" maxlength="60"></div>
- <div class="row"><button class="btn pri" id="fbSend">أرسل رأيك</button><button class="btn" id="fbLater">لاحقًا</button><button class="btn" id="fbNever">لا تسألني مرة أخرى</button></div>
+ <div class="row"><button class="btn pri" id="fbSend">أرسل رأيك</button><button class="btn" id="fbLater">لاحقًا</button></div>
  <p class="note" id="fbMsg"></p>
 </div></div>
 <div class="dlg" id="rvDlg" role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="box sbox2">
@@ -796,6 +802,17 @@ header.top{grid-template-columns:auto 1fr auto auto}
 </div></div>
 <div class="dlg" id="cmpDlg" role="dialog" aria-modal="true" aria-labelledby="cmpT"><div class="box sbox2" style="max-width:600px">
  <div class="sth"><h3 id="cmpT">مسابقة الحفظ</h3><button class="btn sm" data-close>إغلاق</button></div>
+<details class="cmphow" id="cmpHow"><summary>كيف تعمل المسابقة؟</summary>
+  <ol>
+   <li><b>تحدّي اليوم:</b> خمسة أسئلة تتجدد كل يوم، وهي نفسها عند كل من يختار المستوى نفسه (جزء عمّ أو تبارك أو قد سمع أو المصحف كله). اختر المستوى واضغط «ابدأ»، وبعد النتيجة أرسلها إلى «لوحة اليوم» لترى ترتيبك بين المتسابقين، ويُحسب لك عدد أيامك المتتالية.</li>
+   <li><b>مسابقة على هذا الجهاز:</b> أضف المتسابقين (اسمك وحدك إن كنت تتسابق مع نفسك)، واختر النطاق وأنواع الأسئلة وعددها ثم «ابدأ المسابقة». قبل كل سؤال تظهر شاشة «الدور على فلان» فيُعطى الجوال لصاحب الدور.</li>
+   <li><b>أنواع الأسئلة:</b> «أكمل بصوتك»: يظهر أول المقطع فتكمل من حفظك والتطبيق يتابعك، وإذا انتهيت أو عجزت فاضغط «تخطَّ» في الشريط العلوي. «أين وردت الآية؟»: تظهر آية فتختار سورتها. «بماذا خُتمت؟»: تظهر آية بلا خاتمتها فتختار خاتمتها من نظائرها.</li>
+   <li><b>النقاط:</b> لكل سؤال عشر نقاط. في «أكمل» تُحسب بنسبة ما قرأته صحيحًا دون خطأ ولا تذكير، وفي سؤالي الاختيار عشر نقاط للإجابة الصحيحة.</li>
+   <li><b>تحدٍّ ترسله لغيرك:</b> بعد أي مسابقة يظهر رمز التحدي وزر «شارك التحدي»، فيصل صاحبك رابط يفتح له الأسئلة نفسها بالترتيب نفسه. وإن أردت أن تنظّم مسابقة لطلابك أو أصحابك دون أن تشارك فيها فاضغط «أنشئ تحديًا وأرسله» فتحصل على الرمز والرابط فورًا.</li>
+   <li><b>دخول تحدٍّ وصلك:</b> اضغط الرابط الذي وصلك، أو افتح «عندي رمز تحدٍّ» والصق الرمز، واكتب اسمك وابدأ.</li>
+   <li><b>لوحة الترتيب:</b> بعد كل تحدٍّ زر «أرسل نتيجتك إلى لوحة الترتيب»، فتظهر نتيجتك مع كل من أجاب عن الأسئلة نفسها، أفضل نتيجة لكل اسم. ولا يُرسل شيء إلا إذا ضغطت الزر، وقد يتأخر ظهور النتيجة دقيقة أو دقيقتين.</li>
+  </ol>
+ </details>
  <div class="cmpday" id="cmpDay"></div>
  <div class="tabs" id="cmpTabs"><button data-c="new" aria-selected="true">مسابقة جديدة</button><button data-c="code" aria-selected="false">عندي رمز تحدٍّ</button></div>
  <div data-cp="new">
@@ -805,7 +822,8 @@ header.top{grid-template-columns:auto 1fr auto auto}
   <div class="fbq"><label>أنواع الأسئلة</label><div class="fbs" id="cmpTy"><button data-t="1">أكمل بصوتك</button><button data-t="2">أين وردت الآية؟</button><button data-t="4">بماذا خُتمت؟</button></div></div>
   <div class="fbq"><label>عدد الأسئلة لكل متسابق</label><div class="fbs" id="cmpN"><button data-n="3">٣</button><button data-n="5">٥</button><button data-n="10">١٠</button></div></div>
   <div class="fbq"><label>طول «أكمل»</label><div class="fbs" id="cmpL"><button data-l="2">قصير</button><button data-l="4">متوسط</button><button data-l="7">طويل</button></div></div>
-  <div class="row"><button class="btn pri" id="cmpGo">ابدأ المسابقة</button></div>
+  <div class="row"><button class="btn pri" id="cmpGo">ابدأ المسابقة</button><button class="btn" id="cmpMake">أنشئ تحديًا وأرسله</button></div>
+  <div class="cmpmade" id="cmpMade" hidden></div>
  </div>
  <div data-cp="code" hidden>
   <p class="note">أدخل رمز التحدي الذي وصلك، فتظهر لك الأسئلة نفسها التي أجاب عنها صاحبك، ثم قارنا النتيجة.</p>
@@ -1332,7 +1350,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=42,APP_LABEL='1.42',APP_NOTES=["جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك"];
+const APP_BUILD=42,APP_LABEL='1.42',APP_NOTES=["جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -1728,7 +1746,7 @@ $('#fbSend').onclick=async()=>{const v=id=>$(id).value.trim();if(!fbV.rate){$('#
  try{await fetch(FB.form.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body:p});store.set('fbSent',Date.now());$('#fbMsg').textContent='';close('fbDlg');toast('وصل رأيك، جزاك الله خيرًا')}
  catch(e){$('#fbMsg').textContent='تعذر الإرسال، تأكد من الاتصال ثم أعد المحاولة.'}finally{$('#fbSend').disabled=false}};
 $('#fbLater').onclick=()=>{store.set('fbLater',Date.now());close('fbDlg')};
-$('#fbNever').onclick=()=>{store.set('fbNever',1);close('fbDlg')};
+$('#fbDlg [data-close]').addEventListener('click',()=>{if(!store.get('fbSent'))store.set('fbLater',Date.now())});
 function csvRows(t){const R_=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);R_.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);R_.push(row)}return R_}
 async function rvLoad(){const B=$('#rvBody');B.innerHTML='<p class="note">جارٍ التحميل…</p>';
  try{const id=FB.sheet.match(/\/d\/([\w-]+)/)[1];const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&t=${Date.now()}`);if(!r.ok)throw 0;const rows=csvRows(await r.text());const hd=rows.shift()||[];
@@ -1747,7 +1765,8 @@ $('#rvAdd').onclick=()=>{close('rvDlg');fbOpen()};
 if(!fbOn()){$('#fbBtn').hidden=true;$('#rvBtn').hidden=true}
 // أيام الاستخدام: يُطلب الرأي بعد يومين من الاستخدام، ولا يُلحّ
 {const d=new Date().toISOString().slice(0,10);const U=store.get('udays',[]);if(!U.includes(d)){U.push(d);store.set('udays',U.slice(-30))}
- setTimeout(function ask(){if(!fbOn()||store.get('fbSent')||store.get('fbNever'))return;if(store.get('udays',[]).length<2)return;if(Date.now()-store.get('fbLater',0)<3*864e5)return;
+ // بعد خمسة أيام من الاستعمال تظهر نافذة الرأي مرة كل يومين حتى يُكتب الرأي، ولا تمنع من استعمال التطبيق
+ setTimeout(function ask(){if(!fbOn()||store.get('fbSent'))return;if(store.get('udays',[]).length<5)return;if(Date.now()-store.get('fbLater',0)<40*36e5)return;
   if($('.dlg.open')||S.running||document.documentElement.classList.contains('fullq')){setTimeout(ask,60000);return}fbOpen()},45000)}
 /* ---------- لوحة الترتيب المشتركة: نموذج Google للإرسال وجدوله للقراءة ---------- */
 const LB={form:'https://docs.google.com/forms/d/e/1FAIpQLSf9L71QjlFzkHpT01MiQCtUgK-wXS_ufkPrh6rziZi5aU8GAw/formResponse',e:{code:'entry.1830861006',name:'entry.495950428',pts:'entry.380249969',max:'entry.701787481',scope:'entry.372485845',day:'entry.1646045306'},sheet:'1kuCMJ7idM4dY4wLQmI9Y0STN4QVzjhwrajUkzdKu-jE'};
@@ -1851,10 +1870,25 @@ function cmpOpen(code){if(T.on){toast('أنهِ الاختبار أولًا');re
  pickBtns('#cmpN','n',cmpCfg.n,v=>cmpCfg.n=+v);pickBtns('#cmpL','l',cmpCfg.len,v=>cmpCfg.len=+v);
  const tab=t=>{$$('#cmpTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===t));$$('[data-cp]').forEach(p=>p.hidden=p.dataset.cp!==t)};$$('#cmpTabs button').forEach(b=>b.onclick=()=>tab(b.dataset.c));
  $('#cmpMe').value=store.get('meName','');if(code){$('#cmpCode').value=code;tab('code')}else tab('new');
- cmpDayUI();$('#cmpMsg').textContent='';open('cmpDlg')}
+ cmpDayUI();madeList();$('#cmpMade').hidden=true;$('#cmpHow').open=!store.get('cmpHowSeen');store.set('cmpHowSeen',1);$('#cmpMsg').textContent='';open('cmpDlg')}
 $('#cmpGo').onclick=()=>{if(!cmpPl.length){$('#cmpMsg').textContent='أضف متسابقًا واحدًا على الأقل.';return}store.set('players',cmpPl);store.set('cmpCfg',cmpCfg);
  const[a0,a1]=cmpScope();cmpRun({a0,a1,n:cmpCfg.n,ty:cmpCfg.ty,len:cmpCfg.len,seed:Math.floor(Math.random()*2e9)},cmpPl.slice())};
 $('#cmpCodeLb').onclick=()=>{const c=cmpDecode($('#cmpCode').value);if(!c){$('#cmpMsg').textContent='الرمز غير صحيح.';return}if(!lbOn()){toast('لوحة الترتيب تعمل من نسخة الموقع');return}const code=cmpEncode(c);lbShow('لوحة ترتيب التحدي',scopeLabel(c.a0,c.a1)+'، الرمز '+code,lbCodeWhere(code),store.get('meName',''))};
+$('#cmpMake').onclick=()=>{store.set('cmpCfg',cmpCfg);const[a0,a1]=cmpScope();const c={a0,a1,n:cmpCfg.n,ty:cmpCfg.ty,len:cmpCfg.len,seed:Math.floor(Math.random()*2e9)};const code=cmpEncode(c);
+ const url=location.origin+location.pathname+'?c='+code;const lab=scopeLabel(a0,a1);const M=store.get('madeCh',[]);M.unshift({code,lab,d:Date.now()});store.set('madeCh',M.slice(0,20));
+ const txt=`مسابقة حفظ في تطبيق «تعاهُد»: ${lab}، ${cmpCfg.n} ${cmpCfg.n<=10?'أسئلة':'سؤالًا'}. ادخل المسابقة من هذا الرابط، واكتب اسمك، ثم أرسل نتيجتك إلى لوحة الترتيب:\n${url}\nأو أدخل الرمز في «مسابقة الحفظ» ← «عندي رمز تحدٍّ»: ${code}`;
+ const box=$('#cmpMade');box.hidden=false;box.innerHTML=`<b>أُنشئ التحدي</b><div class="note">${H(lab)}، ${AR(cmpCfg.n)} ${cmpCfg.n<=10?'أسئلة':'سؤالًا'} لكل متسابق</div><div class="code">${code}</div>
+  <div class="row"><button class="btn sm pri" id="mkShare">أرسله</button><button class="btn sm" id="mkCopy">انسخ الرابط</button>${lbOn()?'<button class="btn sm" id="mkLb">لوحة ترتيبه</button>':''}<button class="btn sm" id="mkPlay">ادخله أنت أيضًا</button></div>
+  <p class="note" style="margin:8px 0 0">يجيب كل متسابق من جهازه، ويرسل نتيجته إلى لوحة الترتيب، وتتابع الترتيب من «لوحة ترتيبه». وتجد تحدياتك التي أنشأتها في «عندي رمز تحدٍّ».</p>`;
+ $('#mkShare').onclick=async()=>{try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt);toast('نُسخت رسالة التحدي، الصقها في المجموعة')}catch(e){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}};
+ $('#mkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('نُسخ الرابط')}catch(e){prompt('انسخ الرابط:',url)}};
+ $('#mkLb')&&($('#mkLb').onclick=()=>lbShow('لوحة ترتيب التحدي',lab+'، الرمز '+code,lbCodeWhere(code),''));
+ $('#mkPlay').onclick=()=>cmpRun(c,[store.get('meName','')||'أنت']);
+ madeList();box.scrollIntoView({block:'nearest',behavior:'smooth'})};
+// تحدياتي التي أنشأتها: في تبويب الرمز
+function madeList(){const M=store.get('madeCh',[]);let el=$('#madeL');if(!el){el=document.createElement('div');el.id='madeL';$('[data-cp=code]').append(el)}
+ el.innerHTML=M.length?'<p class="note" style="margin:12px 0 4px">تحديات أنشأتها:</p>'+M.slice(0,8).map(m=>`<div class="lbr"><span class="n">${H(m.lab)}<small style="display:block;color:var(--muted);direction:ltr;text-align:right">${m.code}</small></span><button class="btn sm" data-c="${m.code}">اللوحة</button></div>`).join(''):'';
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#cmpCode').value=b.dataset.c;$('#cmpCodeLb').click()})}
 $('#cmpJoin').onclick=()=>{const c=cmpDecode($('#cmpCode').value);if(!c){$('#cmpMsg').textContent='الرمز غير صحيح، تأكد من نسخه كاملًا.';return}const me=$('#cmpMe').value.trim()||'أنت';store.set('meName',me);cmpRun(c,[me])};
 function cmpRun(c,players,opt){if(!D)return;if(eng&&S.running)eng.stop();stopPlay();close('cmpDlg');close('cmpRes');
  const qs=cmpGen(c,players);const code=cmpEncode(c);
@@ -2265,7 +2299,7 @@ const HELP=[
 [null,'','القراءة نظرًا','اضغط «قراءة نظرًا» فوق الصفحة، فيظهر المقطع كاملًا. اقرأ منه وحدك، أو اضغط «ابدأ القراءة» ليتابعك التطبيق ويصحّح لك: خط ذهبي تحت الكلمة التي عليك، والمقروء بالأخضر، وصوت الخطأ إن خالفت المصحف. وتُحفظ القراءة في السجل مسبوقة بكلمة «نظرًا». ولا يتاح هذا الوضع أثناء الاختبار.'],
 [null,'','استدراك أم تذكير؟','يفرّق التطبيق بين نوعين: «استدركته»: أخطأت فنبّهك، فقرأت الكلمة صحيحة بنفسك. و«ذُكِّرت به»: لم تستحضره فأظهره لك التطبيق (بعد التنبيهات أو بزر «أظهر الكلمة»). يظهر كل نوع مستقلًا في التقرير والاختبار والسجل، وفي الصفحات السابقة: المذكَّر به بالأحمر، والمستدرَك بخط برتقالي متقطع.'],
 [null,'','الواجهة والقائمة','الواجهة للمصحف وحده: في الأعلى زر القائمة (☰) واسم المقطع، وتحت الصفحة شريط فيه زر التسميع وأزرار الإظهار السريع (كلمة، سطر، نصف، وجه)، وفي القراءة نظرًا زرّا الصفحة السابقة والتالية. وكل الأدوات الأخرى في القائمة الجانبية.'],
-[null,'','رأيك وآراء المستخدمين','بعد يومين من استعمالك التطبيق تظهر لك نافذة تسألك رأيك: تقييمك من عشرة، ورأيك، والناقص، وما تريده في الواجهة، واقتراحاتك، وهل تشجّع على نشره. ولك أن تؤجلها أو تطلب ألا تظهر مرة أخرى، وتجدها متى شئت في القائمة باسم «رأيك وتقييمك». وتُنشر الآراء في «آراء المستخدمين» ليراها الجميع، وقد يتأخر ظهور الرأي الجديد دقائق.'],
+[null,'','رأيك وآراء المستخدمين','بعد خمسة أيام من استعمالك التطبيق تظهر لك نافذة تسألك رأيك: تقييمك من عشرة، ورأيك، والناقص، وما تريده في الواجهة، واقتراحاتك، وهل تشجّع على نشره. ولك أن تؤجلها فتعود بعد يومين حتى تكتب رأيك، ولا تمنعك من استعمال التطبيق، وتجدها متى شئت في القائمة باسم «رأيك وتقييمك». وتُنشر الآراء في «آراء المستخدمين» ليراها الجميع، وقد يتأخر ظهور الرأي الجديد دقائق.'],
 [null,'','مسابقة الحفظ','من القائمة: «مسابقة الحفظ».، تحدّي اليوم: خمسة أسئلة تتجدد كل يوم، وهي نفسها عند كل من اختار المستوى نفسه (جزء عمّ أو تبارك أو قد سمع أو المصحف كله)، ويُحسب لك عدد أيامك المتتالية.، مسابقة جديدة: أضف المتسابقين (واحدًا إن كنت وحدك)، واختر النطاق (المقطع المختار أو جزءًا أو سورة)، وأنواع الأسئلة: «أكمل بصوتك» يُعرض أول المقطع فتكمل والتطبيق يتابعك، و«أين وردت الآية؟» تختار سورتها، و«بماذا خُتمت؟» تختار خاتمتها. ويتناوب المتسابقون على الجهاز، ولكل سؤال عشر نقاط.، في النهاية ترتيب المتسابقين ونقاطهم، ورمز تحدٍّ وزر «شارك التحدي»: من فتح الرابط أو أدخل الرمز في «عندي رمز تحدٍّ» ظهرت له الأسئلة نفسها، فتقارنان النتيجة، لوحة الترتيب المشتركة: بعد كل تحدٍّ زر «أرسل نتيجتك إلى لوحة الترتيب»، فتظهر نتيجتك مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى يتسابق فيها مستخدمو التطبيق في اليوم نفسه، ولا يُرسل شيء إلا إذا ضغطت الزر.'],
 [null,'','المدارسة','من القائمة: «المدارسة». اختر المقطع أولًا، ثم أضف أسماء المشاركين، واختر نصيب كل واحد في دوره: آية، أو ثلاث آيات، أو خمس، أو وجه. ثم اضغط زر التسميع، ويقرأ كل مشارك في دوره، فيظهر في الأعلى اسم من عليه الدور ويتنقل تلقائيًا. و«تخطَّ دوره» تنقل الدور إلى الذي بعده. وفي آخر المقطع أو عند «إنهاء المدارسة» تقرير لكل مشارك: ما قرأه، وما استدركه، وما ذُكِّر به، ونسبة إتقانه.'],
 [null,'','متشابهات الفواصل','من القائمة: «متشابهات الفواصل». اختر السورة فتظهر خواتيم آياتها المتكررة أو المتقاربة في مجموعات، والكلمة الملوّنة موضع الفرق، وتحت كل مجموعة: ترتيب الخواتيم في السورة، وربط الخاتمة بكلمة في الآية من مادتها إن وُجدت (كأن يرد «يعلم» فتُختم بـ«عليم»)، ومربع تكتب فيه ضابطك الخاص فيُحفظ. واضغط «تمرين الخواتيم» لتُعرض عليك آيات بلا خواتيمها فتختار الصحيحة، وما أخطأت فيه يُضاف إلى مراجعة الأخطاء. وإذا أخطأت في خاتمة آية أثناء التسميع ظهر زر «قارن خواتيم هذه الآية في السورة». وتجد في نافذة تفسير الآية زر «نظائر خاتمتها في السورة».'],
