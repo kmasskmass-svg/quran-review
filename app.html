@@ -472,7 +472,7 @@ header.top{grid-template-columns:auto 1fr auto auto}
  <button class="hamb fsb" id="fsBtn" aria-label="المصحف بملء الشاشة" title="المصحف بملء الشاشة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
  <button class="rtop" id="rngTop" aria-label="اختر المقطع"><span id="rngTopL">اختر المقطع</span></button>
 </header>
-<div class="bar2 tip" id="tipBar" hidden><span>جديد: اضغط <b>رقم أي آية</b> لترى معاني كلماتها وتفسيرها وسبب نزولها، واضغط زر <b>ملء الشاشة</b> بجوار اسم المقطع ليبقى المصحف وحده.</span><button class="btn sm pri" id="tipTry">جرّب التفسير</button><button class="btn sm" id="tipOk">فهمت</button></div>
+<div class="bar2 tip" id="tipBar" hidden><span id="tipTxt"></span><button class="btn sm pri" id="tipTry">جرّبها</button><button class="btn sm" id="tipOk">فهمت</button><button class="btn sm" id="tipOff" title="لا تعرض ميزة اليوم">لا تعرضها</button></div>
 <div class="upd" id="updBar" hidden><span>يتوفر إصدار جديد من التطبيق.</span><button class="btn sm pri" id="updOpen">تحديث</button><button class="btn sm" id="updLater">لاحقًا</button></div>
 <div class="tbar" id="testBar" hidden><span id="tbInfo"></span><span class="tbt" id="tbTime"></span><button class="btn sm" id="tbPause">إيقاف مؤقت</button><button class="btn sm" id="tbSkip">تخطّ السؤال</button><button class="btn sm" id="tbEnd">إنهاء الاختبار</button></div>
 <div class="hmbar" id="hmBar" hidden><span>وضع الشرح: اضغط أي زر أو خيار لتعرف عمله، دون أن يعمل.</span><button class="btn sm pri" id="hmEnd">إنهاء الشرح</button></div>
@@ -597,6 +597,7 @@ header.top{grid-template-columns:auto 1fr auto auto}
  <div class="row" style="padding:8px 0"><button class="btn" id="testSnd">جرّب صوت الخطأ</button></div>
  <label class="f">الاهتزاز عند الخطأ (الجوال) <input type="checkbox" id="oVib"></label>
  <label class="f">إظهار ما يسمعه التطبيق أثناء التسميع <input type="checkbox" id="oHcap"></label>
+ <label class="f">عرض «ميزة اليوم» عند فتح التطبيق <input type="checkbox" id="oTip"></label>
  <label class="f">علّم ما استدركته من أخطاء بخط متقطع <input type="checkbox" id="oMark"></label>
  <label class="f">عدد مرات التنبيه قبل إظهار الكلمة <select id="oBefore"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3">٣ مرات</option><option value="4">٤ مرات</option><option value="5">٥ مرات</option><option value="99">لا تُظهر تلقائيًا</option></select></label>
  <label class="f">عدد الكلمات التي تظهر <select id="oWords"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></label>
@@ -877,7 +878,9 @@ const FK=0.058;const ro=new ResizeObserver(()=>{if(D)fit()});ro.observe(pageEl);
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let pr=Array.from({length:n+1},(_,i)=>i);
  for(let i=1;i<=m;i++){const cu=[i];for(let j=1;j<=n;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu}return pr[n]}
 const ratio=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length);
-function match(t,k){if(!t||!k)return false;if(t===k)return true;const ts=skel(t),ks=skel(k);if(ts&&ts===ks)return true;
+function match(t,k){if(!t||!k)return false;if(t===k)return true;
+ // ما رُسم بالألف ويُنطق نونًا في الوصل، كـ«إذًا» تُكتب عند المتعرّف «إذن»، و«لنسفعًا» و«ليكونًا»
+ if(k.length>=3&&k.endsWith('ا')&&t===k.slice(0,-1)+'ن')return true;const ts=skel(t),ks=skel(k);if(ts&&ts===ks)return true;
  if(k.length<=2||t.length<=2)return false;const th=[.66,.75,.86][set.strict];return ratio(t,k)>=th||(ks.length>=3&&ratio(ts,ks)>=th+.04)}
 const LET={'الف':'ا','لام':'ل','ميم':'م','صاد':'ص','را':'ر','كاف':'ك','ها':'ه','يا':'ي','عين':'ع','طا':'ط','سين':'س','حا':'ح','قاف':'ق','نون':'ن'};
 const IGN=new Set(['اعوذ','بالله','من','الشيطان','الرجيم','بسم','الله','الرحمن','الرحيم','صدق','العظيم','اللهم']);
@@ -1055,6 +1058,7 @@ async function makeDictation(){try{const d=await claude.use('dictation');if(!d)r
 async function initEngine(){
  if(IN_ART){eng=await makeDictation();if(!eng){engNote.textContent='التعرف على الصوت غير متاح في هذا العرض. اضغط «ابدأ التسميع» لمعرفة الحل.';engNote.className='note warn'}else engNote.textContent='يستعمل التعرف على الصوت في Claude. للاستماع إلى القراء والتسجيل افتح نسخة الملف.'}
  else{eng=makeWebSpeech();if(!eng){const en=envInfo();engNote.textContent=en.short+' اضغط «ابدأ التسميع» لمعرفة الحل.';engNote.className='note warn'}else engNote.textContent=eng?'التعرف على الصوت يعمل عبر المتصفح (يُفضّل كروم أو إيدج).':'متصفحك لا يدعم التعرف على الكلام؛ افتح الصفحة في كروم أو إيدج، أو استعمل التسميع اليدوي.';if(!eng)engNote.className='note warn'}}
+{const o=$('#oTip');o.checked=!store.get('tipOff');o.onchange=()=>store.set('tipOff',o.checked?0:1)}
 {const o=$('#oHcap');o.checked=!store.get('hcapOff');o.onchange=()=>{store.set('hcapOff',o.checked?0:1);if(!o.checked)$('#hcap').hidden=true}}
 $('#hcap').onclick=()=>{store.set('hcapOff',1);$('#hcap').hidden=true;toast('أُخفي شريط ما يُسمع. تعيده من الإعدادات: «إظهار ما يسمعه التطبيق»');$('#oHcap').checked=false};
 micBtn.addEventListener('click',()=>{unlockAudio();if(HOLD.on)HOLD.mic=false;if(!eng){micHelp('unsupported');return}
@@ -1258,7 +1262,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=38,APP_LABEL='1.38',APP_NOTES=["شريط صغير فوق زر التسميع يعرض ما يسمعه التطبيق من تلاوتك، لتعرف هل يسمعك أم لا (يُخفى من الإعدادات)", "تقدّم أسرع في الكلمات الطويلة التي يكتبها المتعرّف برسم مختلف قليلًا", "لا يتوقف الاستماع إذا تعثر المتعرّف، بل يعيد المحاولة وينبّهك", "معالجة حالات كان يضيع فيها موضع القارئ إذا صحّح المتعرّف كلمات سابقة"];
+const APP_BUILD=40,APP_LABEL='1.40',APP_NOTES=["«ميزة اليوم»: في أول فتح كل يوم شريط يعرّفك بميزة من ميزات التطبيق مع زر «جرّبها»: تفسير الآية، ثم المتشابهات، ثم حفص وشعبة، وهكذا", "تُطفأ من الإعدادات إن لم تردها", "إصلاح: «إذًا» كان المتعرّف يكتبها «إذن» فيقف التطبيق عندها (كما في النجم ٢٢) ، ومثلها «لنسفعًا» و«ليكونًا»", "شريط صغير فوق زر التسميع يعرض ما يسمعه التطبيق من تلاوتك، لتعرف هل يسمعك أم لا (يُخفى من الإعدادات)"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -1756,9 +1760,30 @@ document.addEventListener('keydown',e=>{if(!document.documentElement.classList.c
  pageEl.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){(dx>0?$('#pNext'):$('#pPrev')).click()}},{passive:true})}
 /* شريط التنبيه على تفسير الآية وملء الشاشة */
-if(!store.get('tip1'))$('#tipBar').hidden=false;
-$('#tipOk').onclick=()=>{store.set('tip1',1);$('#tipBar').hidden=true};
-$('#tipTry').onclick=()=>{store.set('tip1',1);$('#tipBar').hidden=true;const v=S.view||1;const k=AY.findIndex(a=>a.p===v);ayOpen(k<0?0:k)};
+/* ميزة اليوم: كل يوم استعمال تُعرَّف بميزة، أولها تفسير الآية */
+const curK=()=>{const v=S.view||1;const k=AY.findIndex(a=>a.p===v);return k<0?0:k};
+const TIPS=[
+ ['تفسير الآية','اضغط <b>رقم أي آية</b> في المصحف لترى معاني كلماتها، وتفسيرها المختصر، وسبب نزولها إن صحّ.',()=>ayOpen(curK())],
+ ['المتشابهات','لكل آية متشابهاتها في المصحف كله: المكرر بلفظه، والعبارات المشتركة، وما يختلف قبلها وبعدها. تفتح من لسان «متشابهات» في الأعلى، أو من نافذة تفسير الآية.',()=>showMutDlg(curK())],
+ ['حفص وشعبة','تعرّف إلى الفروق بين روايتي حفص وشعبة عن عاصم، وفعّل «إظهار خلاف شعبة» لتُعلَّم مواضعها في المصحف، واستمع إليها بصوت قارئ.',()=>{open('statDlg');stShow('shu')}],
+ ['متشابهات الفواصل','خواتيم الآيات المتكررة والمتقاربة في السورة الواحدة، كـ«غفور رحيم» و«عزيز حكيم»، مع ترتيبها وتمرين عليها.',()=>fwOpen()],
+ ['دروس التجويد','أربعة عشر درسًا في أحكام التجويد، لكل درس أمثلة من المصحف وتمارين، وتطبيق على وجه تقرؤه.',()=>{open('lsDlg');lsList()}],
+ ['المصحف بملء الشاشة','زر <b>ملء الشاشة</b> بجوار اسم المقطع يُخفي كل شيء إلا المصحف، وتقلّب الصفحات بالسحب.',()=>fullQ(true)],
+ ['الاختبار','اختبر حفظك كما يختبرك الشيخ: جزءًا أو سورة أو صفحات، بأسئلة قصيرة أو طويلة، وبوقت أو دونه.',()=>openTest()],
+ ['أسباب النزول','ما صحّ من أسباب نزول آيات الوجه الذي أمامك، من «صحيح أسباب النزول».',()=>tafOpen('asb')],
+ ['تلوين التجويد','فعّل «تلوين أحكام التجويد» من الإعدادات لتظهر الغنة والإخفاء والقلقلة والمدود ملوّنة في المصحف.',()=>{set.tajweed=true;store.set('set',set);const o=$('#oTaj');if(o)o.checked=true;if(D)render();tjLegend();toast('فُعّل تلوين التجويد، وتطفئه من الإعدادات')}],
+ ['الإحصائيات','بنية المصحف، والسور الأكثر متشابهات، والفواصل، وأوائل الآيات، وحاسبة لخطة الحفظ.',()=>{open('statDlg');stShow('struct')}],
+ ['موضعي وختماتي','يحفظ التطبيق موضع توقفك، ولك ختمة حفظ وختمة قراءة، ومراجعة لمواضع أخطائك.',()=>{posFill();open('posDlg')}],
+ ['الاستماع إلى القرّاء','استمع إلى المقطع بصوت قارئ تختاره، أو ليلقّنك الآية ثم تسمّعها.',()=>{drawerOpen(true);setTimeout(()=>$('#listenCard').scrollIntoView({block:'start'}),350)}],
+ ['معاني الكلمات','معاني الكلمات الغريبة في الوجه الذي أمامك، من «الميسر في غريب القرآن الكريم».',()=>tafOpen('mean')],
+ ['شريط «يُسمع»','أثناء التسميع يعرض الشريط الصغير فوق زر التسميع ما التقطه التطبيق من تلاوتك، فإن توقف التطبيق عرفت السبب.',null],
+ ['رأيك وتقييمك','قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك.',()=>fbOpen(),()=>fbOn()]];
+function tipShow(){if(store.get('tipOff')||document.documentElement.classList.contains('fullq'))return;const d=new Date().toISOString().slice(0,10);if(store.get('tipDay')===d)return;
+ if(store.get('tipLast')!==d){store.set('tipN',store.get('tipLast')?store.get('tipN',0)+1:(store.get('tip1')?1:0));store.set('tipLast',d)}const n=store.get('tipN',0);let t;for(let x=0;x<TIPS.length;x++){t=TIPS[(n+x)%TIPS.length];if(!t[3]||t[3]())break}
+ $('#tipTxt').innerHTML=`<b style="color:var(--gold)">ميزة اليوم: ${t[0]}.</b> ${t[1]}`;$('#tipTry').hidden=!t[2];$('#tipTry').onclick=()=>{store.set('tipDay',d);$('#tipBar').hidden=true;t[2]()};$('#tipBar').hidden=false}
+$('#tipOk').onclick=()=>{store.set('tipDay',new Date().toISOString().slice(0,10));$('#tipBar').hidden=true};
+$('#tipOff').onclick=()=>{store.set('tipOff',1);$('#tipBar').hidden=true;toast('لن تُعرض ميزة اليوم، وتعيدها من الإعدادات')};
+setTimeout(()=>{if(!S.running)tipShow()},1500);
 /* ---------- تفسير الآية: بالضغط على رقمها ---------- */
 let ayK=0,ayTok=0;
 const qm2=t=>qmark(t).replace(/\{\s*([^{}]+?)\s*\}/g,'<span class="qw">﴿$1﴾</span>');
@@ -2010,6 +2035,8 @@ const HELP=[
 [null,'','الواجهة والقائمة','الواجهة للمصحف وحده: في الأعلى زر القائمة (☰) واسم المقطع، وتحت الصفحة شريط فيه زر التسميع وأزرار الإظهار السريع (كلمة، سطر، نصف، وجه)، وفي القراءة نظرًا زرّا الصفحة السابقة والتالية. وكل الأدوات الأخرى في القائمة الجانبية.'],
 [null,'','رأيك وآراء المستخدمين','بعد يومين من استعمالك التطبيق تظهر لك نافذة تسألك رأيك: تقييمك من عشرة، ورأيك، والناقص، وما تريده في الواجهة، واقتراحاتك، وهل تشجّع على نشره. ولك أن تؤجلها أو تطلب ألا تظهر مرة أخرى، وتجدها متى شئت في القائمة باسم «رأيك وتقييمك». وتُنشر الآراء في «آراء المستخدمين» ليراها الجميع، وقد يتأخر ظهور الرأي الجديد دقائق.'],
 [null,'','متشابهات الفواصل','من القائمة: «متشابهات الفواصل». اختر السورة فتظهر خواتيم آياتها المتكررة أو المتقاربة في مجموعات، والكلمة الملوّنة موضع الفرق، وتحت كل مجموعة: ترتيب الخواتيم في السورة، وربط الخاتمة بكلمة في الآية من مادتها إن وُجدت (كأن يرد «يعلم» فتُختم بـ«عليم»)، ومربع تكتب فيه ضابطك الخاص فيُحفظ. واضغط «تمرين الخواتيم» لتُعرض عليك آيات بلا خواتيمها فتختار الصحيحة، وما أخطأت فيه يُضاف إلى مراجعة الأخطاء. وإذا أخطأت في خاتمة آية أثناء التسميع ظهر زر «قارن خواتيم هذه الآية في السورة». وتجد في نافذة تفسير الآية زر «نظائر خاتمتها في السورة».'],
+[null,'','ميزة اليوم','في أول فتح للتطبيق كل يوم يظهر في الأعلى شريط يعرّفك بميزة من ميزات التطبيق، تبدأ بتفسير الآية، ثم المتشابهات، ثم حفص وشعبة، ثم متشابهات الفواصل، ودروس التجويد، وملء الشاشة، والاختبار، وغيرها. اضغط «جرّبها» لتفتح الميزة، أو «فهمت» ليختفي إلى الغد، أو «لا تعرضها» لإيقافه، وتعيده من الإعدادات.'],
+[null,'','شريط «يُسمع»: ما يلتقطه التطبيق من تلاوتك','أثناء التسميع أو القراءة يظهر فوق زر التسميع شريط صغير يبدأ بكلمة «يُسمع:»، فيه آخر ما التقطه التطبيق من تلاوتك كلمةً كلمة. تابعه إذا لم يتقدم التطبيق معك: فإن رأيت فيه ما قرأته فالتطبيق يسمعك، والتوقف سببه اختلاف في رسم الكلمة، فأبلغنا باسم الآية وما ظهر في الشريط. وإن لم يظهر فيه شيء وأنت تقرأ فالمتعرّف على الصوت لا يسمعك، فتأكد من الاتصال بالإنترنت ومن إذن المايكروفون، أو أعد الضغط على زر التسميع. وإذا ظهر فيه تنبيه بأن المتعرّف يتعثر فالغالب ضعف الاتصال. ولإخفائه اضغط عليه، وتعيده من الإعدادات: «إظهار ما يسمعه التطبيق أثناء التسميع».'],
 [null,'','سرعة المتابعة','يُظهر التطبيق الكلمة باهتةً فور سماعها، ثم يثبتها حين يتأكد منها المتعرّف على الصوت. وسرعة التعرّف تختلف باختلاف الجهاز والمتصفح والاتصال؛ فإن شعرت ببطء فاستعمل كروم بآخر إصدار، وتأكد من قوة الاتصال، واقرأ بصوت واضح وتمهّل يسيرًا في أول الجلسة، وجرّب «المطابقة» المتوسطة من الإعدادات.'],
 [null,'','دروس التجويد','من القائمة: «دروس التجويد». ابدأ بالمدخل ثم الدروس بالترتيب. في كل درس اضغط مثالًا لتراه في المصحف، ثم حلّ تمريني «اكتشف» و«ميّز»، فإذا بلغت ٨٠٪ عُلِّم الدرس بأنه أُتمّ. واختر نطاق الأمثلة: جزء عمّ، أو المصحف كله، أو المقطع الذي اخترته. وفي «طبّق في المصحف» يظهر شريط فيه: استمع للوجه، وصفحة أخرى، والرجوع إلى الدرس، وإنهاء التطبيق.'],
 [null,'','معاني الكلمات وأسباب النزول','من القائمة: «معاني الكلمات» تشرح غريب الوجه الذي أمامك من «الميسر في غريب القرآن الكريم» لمجمع الملك فهد، و«أسباب النزول» تذكر ما صحّ من أسباب نزول آياته من كتاب «صحيح أسباب النزول، دراسة حديثية» لإبراهيم محمد العلي.'],
@@ -2117,6 +2144,7 @@ const HELP=[
 ['#oMark','i','تعليم ما استدركته','إذا فعّلته وُضع خط متقطع أحمر تحت الكلمات التي أخطأت فيها ثم قرأتها صحيحة بنفسك، أثناء القراءة. أما ما ذُكِّرت به فيظهر بالبرتقالي دائمًا. وفي الحالتين يُسجَّل كل نوع في التقرير والسجل والصفحات السابقة.'],
 ['#oBefore','i','مرات التنبيه قبل الإظهار','كم مرة ينبّهك التطبيق عند الموضع نفسه قبل أن يُظهر لك الكلمة الصحيحة (الافتراضي ٣ مرات). اختر «لا تُظهر تلقائيًا» إن أردت أن تُظهرها بنفسك فقط.'],
 ['#oWords','i','عدد الكلمات التي تظهر','كم كلمة تظهر لك عند التلميح، تلقائيًا أو بزر «أظهر الكلمة».'],
+['#oTip','i','ميزة اليوم','في أول فتح للتطبيق كل يوم يظهر شريط في الأعلى يعرّفك بميزة من ميزاته: يومًا تفسير الآية، ويومًا المتشابهات، ويومًا حفص وشعبة، وهكذا، وفيه زر «جرّبها». أطفئ هذا الخيار إن لم ترده.'],
 ['#oHcap','i','إظهار ما يسمعه التطبيق','شريط صغير فوق زر التسميع يعرض آخر ما سمعه التطبيق من تلاوتك. فإن لم يتابعك التطبيق ورأيت ما قرأته في الشريط، فالمشكلة في المطابقة، وإن لم يظهر فيه شيء فالمايكروفون أو المتعرّف على الصوت لا يسمعك. واضغط الشريط لإخفائه.'],
 ['#oHes','i','التوقف الذي يُعد ترددًا','إذا سكتّ هذه المدة دون أن تتقدم عُدّ ذلك ترددًا، فينبّهك التطبيق ويُحسب ضمن مرات التنبيه. وإذا كنت تعيد ما قبل موضعك لتتذكر فلا يُحسب ذلك سكوتًا.'],
 ['#oStrict','i','دقة المطابقة','«صارمة» (الافتراضي) تحاسب على كل كلمة، ولو كانت حرفًا قصيرًا كالواو أو «مِن». و«متساهلة» تقبل الفروق الصغيرة في النطق والتعرّف على الصوت. اجعلها متساهلة إن كثرت التنبيهات على كلمات صحيحة.'],
