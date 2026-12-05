@@ -459,6 +459,7 @@ header.top{grid-template-columns:auto 1fr auto auto}
 .rvi .rt{color:var(--gold);font-weight:700}
 .rvi p{margin:4px 0;line-height:1.8}.rvi p i{font-style:normal;color:var(--muted);font-size:13px}
 .qbar .mic.on{animation:micp 1.6s ease-in-out infinite}@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--err) 55%,transparent)}50%{box-shadow:0 0 0 7px transparent}}@media (prefers-reduced-motion:reduce){.qbar .mic.on{animation:none}}
+.mdr:not(.open) .mdr-tab{top:calc(100% + var(--hh,64px));font-size:13px;min-height:34px;padding:3px 14px 5px;opacity:.96}
 </style>
 </head>
 <body>
@@ -903,7 +904,6 @@ function advance(p0,ts,commit){
   {const i2=replay(p,ts,i);if(i2>i){i=i2;continue}} // إعادة ما سبق للتذكّر لا تُعدّ خطأً
   if(!commit){ // partial: only safe progress
    if(IGN.has(t)){i++;continue}
-   if(i+1<ts.length&&match(ts[i+1],W.k)&&GW[p+1]&&!match(ts[i+1],GW[p+1].k)){i++;continue} // كلمة دخيلة في النتيجة المؤقتة
    break}
   const atStart=p===S.g0||GW[p-1]&&GW[p-1].ay!==W.ay&&AY[W.ay].a===1;
   if(IGN.has(t)&&(atStart||p===S.g0)){i++;continue}
@@ -939,8 +939,8 @@ function bestAlt(r){if(!r||r.length<2||!S.st)return r[0].transcript;let best=r[0
 const TN=new Set();function tnClear(){for(const g of TN){const el=wEl[g];if(el)el.classList.remove('tn')}TN.clear()}
 // تثبيت مبكر: بعض المتصفحات (سفاري في آيفون خاصة) تتأخر كثيرًا في إعلان النتيجة النهائية،
 // فيُثبَّت من النتيجة المؤقتة ما استقر منها (لم يتغير بين نتيجتين، وليس من آخر ثلاث كلمات)
-const PF={n:0,prev:null,eg:-1,et:0};
-function pfReset(){PF.n=0;PF.prev=null}
+const PF={n:0,prev:null,eg:-1,et:0,st:0};
+function pfReset(){PF.n=0;PF.prev=null;PF.st=Date.now()}
 function commitToks(ts){if(!ts.length)return;const r=advance(S.uttBase,ts,true);S.jumped=false;apply(r.ops);const p=S.jumped?r.p:Math.max(r.p,S.pos);
  for(let g=S.uttBase;g<p;g++)paint(g);S.uttBase=p;setPos(p);
  if(r.errAt>=0&&r.errAt>=S.pos-1&&!S.done){const g=Math.max(r.errAt,S.pos),now=Date.now();
@@ -949,13 +949,20 @@ function commitToks(ts){if(!ts.length)return;const r=advance(S.uttBase,ts,true);
 function onPartial(text){if(!text||S.done||HOLD.on)return;let ts=toks(text);heard(text,true);if(!ts.length)return;
  if(ts.length<PF.n)pfReset(); // بدأت جملة جديدة
  if(PF.prev){let st=PF.n;const lim=ts.length-3;while(st<lim&&st<PF.prev.length&&PF.prev[st]===ts[st])st++;
-  if(st-PF.n>=2){const c=ts.slice(PF.n,st);PF.n=st;tnClear();commitToks(c);if(S.done)return}}
+  if(st-PF.n>=2){const c=ts.slice(PF.n,st);
+   // يُثبَّت من المستقر ما طابق المصحف فقط، ويبقى الحكم بالخطأ للنتيجة النهائية لأنها أدق
+   const r=advance(S.uttBase,c,false);if(r.i>0){apply(r.ops.filter(o=>o[1]===2));const p=Math.max(r.p,S.pos);for(let g=S.uttBase;g<p;g++)paint(g);S.uttBase=p;PF.n+=r.i;PF.st=Date.now();setPos(p);if(S.done)return}
+   // فإن بقيت كلمات مستقرة لا تطابق أكثر من ثانيتين ونصف ولم تأتِ نتيجة نهائية (كما في سفاري) حُكم عليها
+   else if(Date.now()-PF.st>2500){PF.n=st;PF.st=Date.now();tnClear();commitToks(c);if(S.done)return}}}
  PF.prev=ts;ts=ts.slice(PF.n);if(!ts.length)return;
  const r=advance(S.uttBase,ts,false);apply(r.ops.filter(o=>o[1]===2));setPos(r.p);tnClear();
  // ما بقي من الكلمات المسموعة يُطابَق مطابقة أيسر ويظهر باهتًا إلى أن تثبته النتيجة النهائية
  if(set.strict>0&&r.i<ts.length&&!S.done){const sv=set.strict;set.strict=0;let x;try{x=advance(r.p,ts.slice(r.i),false)}finally{set.strict=sv}
   for(let g=r.p;g<Math.min(x.p,r.p+4);g++)if(S.st[g]===1&&wEl[g]){wEl[g].classList.add('tn');TN.add(g)}}}
-function onFinal(text){tnClear();const n=PF.n;pfReset();if(S.done||HOLD.on)return;const ts=toks(text);heard(text,false);if(!ts.length)return;
+function onFinal(text,alts){tnClear();const n=PF.n;pfReset();if(S.done||HOLD.on)return;
+ // أفضل البدائل بعد ما ثُبِّت من أول الجملة
+ if(alts&&alts.length>1&&S.st){let bs=-1;for(let j=0;j<alts.length;j++){const t=alts[j].transcript;const x=toks(t).slice(n);if(!x.length)continue;const a=advance(S.uttBase,x,true);const sc=(a.p-S.uttBase)*2-(a.errAt>=0?1:0)-j*.01;if(sc>bs){bs=sc;text=t}}}
+ const ts=toks(text);heard(text,false);if(!ts.length)return;
  commitToks(ts.slice(Math.min(n,ts.length)))}
 function errorEvent(g,h,kind){if(g>S.g1)return;if(kind==='err')fwAfterErr(g);
  S.errHere=S.errPos===g?S.errHere+1:1;S.errPos=g;
@@ -1024,7 +1031,7 @@ function makeWebSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechR
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let t0=0;function mk(){t0=Date.now();rec=new SR();fin=new Set();pfReset();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=isIOS?1:5;
    // تُعالج كل نتيجة نهائية مرة واحدة، فسفاري قد يعيد إرسال النتائج السابقة
-   rec.onresult=e=>{fails=0;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){if(fin.has(i))continue;fin.add(i);onFinal(PF.n?r[0].transcript:bestAlt(r))}else it+=r[0].transcript+' '}onPartial(it)};
+   rec.onresult=e=>{fails=0;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){if(fin.has(i))continue;fin.add(i);onFinal(r[0].transcript,r)}else it+=r[0].transcript+' '}onPartial(it)};
    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;setTimeout(()=>micHelp(e.error==='not-allowed'?'denied':'service'),50);engNote.textContent='لم يُسمح باستخدام المايكروفون. اسمح به من إعدادات المتصفح، أو استعمل التسميع اليدوي.';engNote.className='note warn'}};
    // عند انقطاع الاستماع يُعاد بنسخة جديدة (أثبت في سفاري)، فإن تكرر الفشل نُبّه القارئ
    rec.onend=()=>{if(!want){micUI(false);return}if(Date.now()-t0>1500)fails=0;if(++fails>4){want=false;micUI(false);engNote.textContent='توقف الاستماع. اضغط زر التسميع للمتابعة.';engNote.className='note warn';toast('توقف الاستماع، اضغط زر التسميع للمتابعة');return}
@@ -1241,7 +1248,7 @@ if(!standalone()&&!IN_ART&&/iPhone|iPad|iPod/i.test(navigator.userAgent))$('#ins
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=36,APP_LABEL='1.36',APP_NOTES=["متابعة أسرع في آيفون وسفاري: يُثبَّت ما استقر من التلاوة أولًا بأول دون انتظار سكوت القارئ", "إذا انقطع الاستماع في سفاري أُعيد تلقائيًا، فإن تعذّر نُبّه القارئ ليضغط زر التسميع", "لا يتكرر التنبيه على الموضع نفسه في لحظات متتابعة"];
+const APP_BUILD=37,APP_LABEL='1.37',APP_NOTES=["ضبط الاستماع أدق: لا يُحكم بالخطأ إلا من النتيجة النهائية للمتعرّف على الصوت، مع اختيار أقرب البدائل إلى المصحف، ويبقى التقدم سريعًا", "لسان المتشابهات صار تحت الشريط العلوي فلا يغطي العنوان واسم المقطع", "زر التسميع أثناء الاستماع: «إيقاف التسميع» وينبض باللون الأحمر"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -1940,6 +1947,8 @@ function renderMut(ai,box){box.replaceChildren();if(ai==null||ai<0){return}const
   box.append(g)}}
 function curAya(){return GW[Math.min(S.pos,S.g1)].ay}
 const mdr=$('#mutDrawer'),mTab=$('#mutTab');
+// لسان المتشابهات يتدلّى تحت الشريط العلوي لا فوقه
+{const hh=()=>{const h=$('header.top');document.documentElement.style.setProperty('--hh',(h?h.getBoundingClientRect().height:64)+'px')};hh();addEventListener('resize',hh)}
 function mdrOpen(on){mdr.classList.toggle('open',on);mdr.setAttribute('aria-hidden',!on);mTab.setAttribute('aria-expanded',on)}
 function mdrReset(){mdrOpen(false);mTab.hidden=true;$('#mdrBody').replaceChildren()}
 function showMutDlg(ai){renderMut(ai,$('#mdrBody'));$('#mdrT').textContent='متشابهات '+refTxt(ai);mTab.textContent='▾ متشابهات '+refTxt(ai);mTab.hidden=false;mdrOpen(true)}
