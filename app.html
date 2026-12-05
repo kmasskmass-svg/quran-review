@@ -458,6 +458,7 @@ header.top{grid-template-columns:auto 1fr auto auto}
 .rvi .rh{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-bottom:4px}.rvi .rh b{color:var(--ink)}
 .rvi .rt{color:var(--gold);font-weight:700}
 .rvi p{margin:4px 0;line-height:1.8}.rvi p i{font-style:normal;color:var(--muted);font-size:13px}
+.qbar .mic.on{animation:micp 1.6s ease-in-out infinite}@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--err) 55%,transparent)}50%{box-shadow:0 0 0 7px transparent}}@media (prefers-reduced-motion:reduce){.qbar .mic.on{animation:none}}
 </style>
 </head>
 <body>
@@ -1017,7 +1018,7 @@ function heard(t,partial){if(!t&&!partial){finals='';heardEl.textContent='ما �
 /* ---------- speech engines ---------- */
 const micBtn=$('#micBtn'),micLbl=$('#micLbl'),engNote=$('#engNote');
 let eng=null;
-function micUI(on){S.running=on;micBtn.classList.toggle('on',on);micLbl.textContent=on?'يستمع… اضغط للإيقاف':(set.mode==='nazar'&&!T.on?'ابدأ القراءة':'ابدأ التسميع');if(on){S.lastProg=Date.now();wake(true)}else{wake(false);saveSess()}}
+function micUI(on){S.running=on;micBtn.classList.toggle('on',on);micLbl.textContent=on?(set.mode==='nazar'&&!T.on?'إيقاف القراءة':'إيقاف التسميع'):(set.mode==='nazar'&&!T.on?'ابدأ القراءة':'ابدأ التسميع');if(on){S.lastProg=Date.now();wake(true)}else{wake(false);saveSess()}}
 function makeWebSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
  let rec=null,want=false,fin=new Set(),fails=0;
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
