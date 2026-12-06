@@ -203,6 +203,18 @@ footer{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 40px;display:gr
 .tbar{position:sticky;top:0;z-index:14;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--green2);color:var(--ink);border-bottom:2px solid var(--gold);padding:8px 12px;font-weight:500}
 .tbar .tbt{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold);min-width:64px;text-align:center}
 .tbar .btn{flex:0 0 auto;min-height:38px}
+.tbar .tbs{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}.tbar .tbs:empty{display:none}
+.stars{color:#f2b705;letter-spacing:2px;font-size:1.15em;text-shadow:0 1px 0 rgba(0,0,0,.15)}.stars i{font-style:normal;color:color-mix(in srgb,var(--muted) 45%,transparent)}
+.big .stars{display:block;font-size:34px;margin-top:4px}
+#fxL{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#fxL .p{position:absolute;left:0;top:0;font-size:22px;line-height:1;will-change:transform,opacity}
+#fxL .ch{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);background:var(--card,#fff);color:var(--ink);border:3px solid #f2b705;border-radius:22px;padding:14px 22px;text-align:center;font-weight:800;font-size:24px;box-shadow:0 12px 40px rgba(0,0,0,.28);max-width:86vw}
+#fxL .ch .stars{display:block;font-size:40px;margin-bottom:4px}#fxL .ch small{display:block;font-size:17px;color:#c46a00;margin-top:4px}
+#fxL .mini{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);background:#f2b705;color:#2a1d00;font-weight:800;border-radius:99px;padding:6px 16px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+.trch{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f2b705 14%,transparent);border:1px solid color-mix(in srgb,#f2b705 45%,transparent);font-weight:600;line-height:1.8}
+.trch.rec{font-size:18px}
+.rank .st{font-size:13px;color:#c99400;display:block;font-weight:700}
+.rank.first{animation:none}@media (prefers-reduced-motion:no-preference){.rank.first{animation:rkpop .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes rkpop{from{transform:scale(.6);opacity:0}}}
 .pov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:color-mix(in srgb,var(--paper) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:6px;text-align:center;padding:20px}
 .pov b{display:block;font-size:22px;margin-bottom:12px}
 .ttab{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
@@ -553,7 +565,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 </header>
 <div class="bar2 tip" id="tipBar" hidden><span id="tipTxt"></span><button class="btn sm pri" id="tipTry">جرّبها</button><button class="btn sm" id="tipOk">فهمت</button><button class="btn sm" id="tipOff" title="لا تعرض ميزة اليوم">لا تعرضها</button></div>
 <div class="upd" id="updBar" hidden><span>يتوفر إصدار جديد من التطبيق.</span><button class="btn sm pri" id="updOpen">تحديث</button><button class="btn sm" id="updLater">لاحقًا</button></div>
-<div class="tbar" id="testBar" hidden><span id="tbInfo"></span><span class="tbt" id="tbTime"></span><button class="btn sm" id="tbPause">إيقاف مؤقت</button><button class="btn sm" id="tbSkip">تخطّ السؤال</button><button class="btn sm" id="tbEnd">إنهاء الاختبار</button></div>
+<div class="tbar" id="testBar" hidden><span id="tbInfo"></span><span class="tbs" id="tbStars" aria-live="off"></span><span class="tbt" id="tbTime"></span><button class="btn sm" id="tbPause">إيقاف مؤقت</button><button class="btn sm" id="tbSkip">تخطّ السؤال</button><button class="btn sm" id="tbEnd">إنهاء الاختبار</button></div>
 <div class="hmbar" id="hmBar" hidden><span>وضع الشرح: اضغط أي زر أو خيار لتعرف عمله، دون أن يعمل.</span><button class="btn sm pri" id="hmEnd">إنهاء الشرح</button></div>
 <div class="bar2" id="resBar" hidden><span id="resTxt"></span><button class="btn sm pri" id="resGo">تابع من هنا</button><button class="btn sm" id="resX" aria-label="إخفاء">×</button></div>
 <div class="bar2 vb" id="vBar" hidden><span id="vTxt"></span><span class="lg"><span><i class="lc"></i> استدركته</span><span><i class="lr"></i> ذُكِّرت به</span></span><button class="btn sm" id="vPrev">› السابقة</button><button class="btn sm" id="vNext">التالية ‹</button><button class="btn sm pri" id="vBack">عودة إلى موضعي</button></div>
@@ -699,6 +711,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <label class="f">مدة صوت الخطأ <select id="oBlen"><option value="1">قصيرة (نصف ثانية)</option><option value="2">متوسطة (ثانية)</option><option value="3">طويلة (ثانيتان تقريبًا)</option></select></label>
  <div class="row" style="padding:8px 0"><button class="btn" id="testSnd">جرّب صوت الخطأ</button></div>
  <label class="f">الاهتزاز عند الخطأ (الجوال) <input type="checkbox" id="oVib"></label>
+ <label class="f">النجوم والتشجيع في الاختبار والمسابقة <input type="checkbox" id="oCheer"></label>
  <label class="f">إظهار ما يسمعه التطبيق أثناء التسميع <input type="checkbox" id="oHcap"></label>
  <label class="f">عرض «ميزة اليوم» عند فتح التطبيق <input type="checkbox" id="oTip"></label>
  <label class="f">علّم ما استدركته من أخطاء بخط متقطع <input type="checkbox" id="oMark"></label>
@@ -796,8 +809,8 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 </div></div>
 <div class="dlg" id="trDlg" role="dialog" aria-modal="true" aria-labelledby="trT"><div class="box">
  <h3 id="trT">نتيجة الاختبار</h3>
- <div class="big" id="trScore"></div><p style="margin:2px 0 0;font-size:20px;font-weight:700" id="trGrade"></p><p class="note" id="trSub"></p>
- <div class="scroll"><table class="ttab"><thead><tr><th>السؤال</th><th>الموضع</th><th>استدركها</th><th>ذُكِّر بها</th><th>النتيجة</th></tr></thead><tbody id="trRows"></tbody></table></div>
+ <div class="big" id="trScore"></div><p style="margin:2px 0 0;font-size:20px;font-weight:700" id="trGrade"></p><div class="trch" id="trCheer" hidden></div><p class="note" id="trSub"></p>
+ <div class="scroll"><table class="ttab"><thead><tr><th>السؤال</th><th>الموضع</th><th>استدركها</th><th>ذُكِّر بها</th><th>النتيجة</th><th>النجوم</th></tr></thead><tbody id="trRows"></tbody></table></div>
  <div class="row" style="margin-top:14px"><button class="btn pri" id="trAgain">اختبار جديد بالإعدادات نفسها</button><button class="btn" id="trWeak">راجع أضعف سؤال</button><button class="btn" data-close>إغلاق</button></div>
 </div></div>
 <div class="dlg" id="posDlg" role="dialog" aria-modal="true" aria-labelledby="posT"><div class="box">
@@ -1116,14 +1129,14 @@ const toastEl=$('#toast');let tT;function toast(m,...a){try{say(String(m))}catch
 function toast0(m,ms){toastEl.textContent=m;toastEl.style.width=m.length>80?'min(92vw,380px)':'';toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),ms||2600)}
 
 /* ---------- settings ---------- */
-const DEF={tajweed:false,shuba:false,snd:'wood',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
+const DEF={tajweed:false,shuba:false,snd:'wood',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,cheer:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
 const set=Object.assign({},DEF,store.get('set',{}));
 if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2}
 if(store.get('sv',0)<4){set.vol=3;set.blen=3}
 if(store.get('sv',0)<5){set.snd='uhoh';store.set('sv',5);store.set('set',set)}
 const SND_KEYS=['wood','drop','tick'];
 if(store.get('sv',0)<7){if(!SND_KEYS.includes(set.snd))set.snd='wood';store.set('sv',7);store.set('set',set)}
-const binds={oTaj:'tajweed',oShu:'shuba',oSnd:'snd',oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
+const binds={oTaj:'tajweed',oShu:'shuba',oSnd:'snd',oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oCheer:'cheer',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
 
 /* ---------- data ---------- */
 let D,AY=[],GW=[],ayaAt={},pageLines={};
@@ -1411,7 +1424,7 @@ function peek(mode){if(!D)return;const cur=GW[Math.min(S.pos,S.g1)];if(S.view!==
 function clearPeek(){clearTimeout(peekT);for(const el of pageEl.querySelectorAll('.pk'))el.classList.remove('pk');for(const g in wEl)paint(+g)}
 
 /* ---------- stats / UI ---------- */
-function updStats(){try{if(MD.on)mdBar()}catch(e){}try{sbUpd()}catch(e){}
+function updStats(){try{if(MD.on)mdBar()}catch(e){}try{sbUpd()}catch(e){}try{fxRun()}catch(e){}
 const tot=S.g1-S.g0+1,done=Math.max(0,Math.min(tot,S.pos-S.g0));
  $('#progTxt').textContent=AR(done)+' / '+AR(tot)+' كلمة';$('#progBar').style.width=(tot?done/tot*100:0)+'%';
  const A=AY[GW[Math.min(S.pos,S.g1)].ay];$('#curAya').textContent=clean(D.suras[A.s-1][0])+'، الآية '+AR(A.a);
@@ -1615,24 +1628,24 @@ $$('#tPre button').forEach(b=>b.onclick=()=>{tset.pre=b.dataset.pre;if(PRE[tset.
 for(const[i,k]of Object.entries({tJ:'j',tH:'h',tS:'s',tP1:'p1',tP2:'p2',tAS:'as',tA1:'a1',tA2:'a2',tQ:'q',tL:'len',tT:'time',tK:'k'}))$('#'+i).addEventListener('change',()=>{tset[k]=+$('#'+i).value;if(['q','len','time'].includes(k))tset.pre='custom';if(k==='as'){tset.a1=1;tset.a2=D.suras[tset.as-1][1]}tSync()});
 const tElapsed=()=>Date.now()-T.t0-T.pausedMs-(T.paused?Date.now()-T.pauseAt:0);
 function tBar(){const bar=$('#testBar');bar.hidden=!T.on;if(!T.on)return;$('#tbInfo').textContent=(T.cmp?'مسابقة'+(T.cmp.players.length>1?'، دور '+T.cmp.players[T.qs[T.qi].pl]:''):'اختبار '+T.label)+'، السؤال '+AR(T.qi+1)+' من '+AR(T.qs.length);
- const el=tElapsed();$('#tbTime').textContent=T.limit?'⏱ '+fmt(Math.max(0,T.limit-el)):'⏱ '+fmt(el);$('#tbPause').textContent=T.paused?'استئناف':'إيقاف مؤقت'}
+ const el=tElapsed();$('#tbTime').textContent=T.limit?'⏱ '+fmt(Math.max(0,T.limit-el)):'⏱ '+fmt(el);{const mp=T.cmp&&T.cmp.players.length>1,pl=mp&&T.qs[T.qi]?T.qs[T.qi].pl:0,st=mp?T.qs.reduce((a,q,i)=>a+(q.pl===pl&&T.res[i]?qStars(T.res[i]):0),0):(T.stars||0),sk=(T.stk||{})[pl]||0;$('#tbStars').textContent=set.cheer&&(st||T.qi)?'⭐ '+AR(st)+(sk>=2?'  🔥 '+AR(sk):''):''}$('#tbPause').textContent=T.paused?'استئناف':'إيقاف مؤقت'}
 function startQ(i,mic){T.qi=i;const q=T.qs[i];if(T.micMcq){mic=true;T.micMcq=false}setRange(q.g0,q.g1,(T.cmp&&T.cmp.players.length>1?T.cmp.players[q.pl]+' — ':'')+'السؤال '+AR(i+1)+': '+q.label);
  const k=Math.min(T.cmp?3:+tset.k,q.g1-q.g0);q.k=k;for(let g=q.g0;g<q.g0+k;g++)S.st[g]=2;S.uttBase=q.g0+k;S.pos=q.g0+k;S.t0=Date.now();q.t0=Date.now();
- render();updStats();tBar();if(mic&&eng&&!S.running){S.uttBase=S.pos;eng.start()}}
+ T.run={from:S.pos,e:S.nErr+S.nHint,m:0};render();updStats();tBar();if(mic&&eng&&!S.running){S.uttBase=S.pos;eng.start()}}
 function qResult(q){let ok=0,err=0,hn=0,tot=0;for(let g=q.g0+(q.k||0);g<=q.g1;g++){tot++;const st=S.st[g];if(st===2&&!(S.fl[g]&1))ok++;if(st===2&&(S.fl[g]&1))err++;if(st===3)hn++}
  return{tot,ok,err,hint:hn,peek:S.nPeek,score:tot?Math.round(ok/tot*100):0,done:S.pos>q.g1,dur:Date.now()-(q.t0||Date.now())}}
 function testStart(){const{a0,a1,lab}=testScope();if(!(a0>=0&&a1>=a0)){toast('النطاق غير صحيح');return}
  store.set('tset',tset);if(eng&&S.running)eng.stop();stopPlay();
- Object.assign(T,{on:true,qs:genQs(a0,a1,+tset.q,+tset.len),qi:0,res:[],t0:Date.now(),pausedMs:0,paused:false,limit:(+tset.time)*60000,label:lab,scope:[a0,a1]});
+ Object.assign(T,{on:true,qs:genQs(a0,a1,+tset.q,+tset.len),qi:0,res:[],t0:Date.now(),pausedMs:0,paused:false,limit:(+tset.time)*60000,label:lab,scope:[a0,a1],stars:0,streak:0,stk:{},run:null,cmp:null});
  close('testDlg');mdrReset();startQ(0,true)}
 $('#tGo').onclick=testStart;
-function testQDone(wasRun){const q=T.qs[T.qi];T.res[T.qi]=qResult(q);T.micWas=wasRun;
+function testQDone(wasRun){const q=T.qs[T.qi];T.res[T.qi]=qResult(q);T.micWas=wasRun;const nSt=fxQ(T.res[T.qi]);
  if(T.cmp){const r=T.res[T.qi];if(T.qi>=T.qs.length-1){testEnd('done');return}const P=T.cmp.players;
-  $('#tqT').textContent=(P.length>1?P[q.pl]+': ':'')+'السؤال '+AR(T.qi+1)+' من '+AR(T.qs.length);$('#tqScore').textContent=AR(cmpPts(r))+' / ١٠';
+  $('#tqT').textContent=(P.length>1?P[q.pl]+': ':'')+'السؤال '+AR(T.qi+1)+' من '+AR(T.qs.length);$('#tqScore').innerHTML=AR(cmpPts(r))+' / ١٠'+(set.cheer?starsH(nSt):'');
   $('#tqSub').textContent='قرأت '+AR(r.ok)+' من '+AR(r.tot)+' '+(r.tot>=3&&r.tot<=10?'كلمات':'كلمة')+' دون خطأ، واستدركت '+AR(r.err)+'، وذُكِّرت بـ'+AR(r.hint)+'.'+(P.length>1?' الدور التالي: '+P[T.qs[T.qi+1].pl]+'.':'');
   $('#tqNext').textContent='التالي';open('tqDlg');return}
  if(T.qi>=T.qs.length-1){testEnd('done');return}
- const r=T.res[T.qi];$('#tqT').textContent='السؤال '+AR(T.qi+1)+' من '+AR(T.qs.length)+' — '+q.label;$('#tqScore').textContent=AR(r.score)+'٪';
+ const r=T.res[T.qi];$('#tqT').textContent='السؤال '+AR(T.qi+1)+' من '+AR(T.qs.length)+' — '+q.label;$('#tqScore').innerHTML=AR(r.score)+'٪'+(set.cheer?starsH(nSt):'');
  $('#tqSub').textContent='استدركت '+AR(r.err)+'، وذُكِّرت بـ'+AR(r.hint)+'، ونظرت '+AR(r.peek)+' مرة';open('tqDlg')}
 $('#tqNext').onclick=()=>{close('tqDlg');if(T.cmp){if(eng&&S.running)eng.stop();cmpTurn(T.qi+1);return}startQ(T.qi+1,T.micWas!==false)};
 $('#tqEnd').onclick=()=>{close('tqDlg');testEnd('user')};
@@ -1651,7 +1664,8 @@ function testEnd(why){if(!T.on)return;if(eng&&S.running)eng.stop();if(T.paused){
  $('#trScore').textContent=AR(sc)+'٪';$('#trGrade').textContent=grade(sc);
  $('#trSub').textContent='اختبار '+T.label+'، أُجيب '+AR(asked.length)+' من '+AR(T.qs.length)+'، في '+fmt(dur)+(why==='time'?'، وانتهى الوقت':'')+(un?'، ولم يُسأل '+AR(un):'')+'.';
  const tb=$('#trRows');tb.replaceChildren();T.qs.forEach((q,i)=>{const r=T.res[i];const tr=document.createElement('tr');
-  [AR(i+1),q.label,r?AR(r.err):'—',r?AR(r.hint):'—',r?AR(r.score)+'٪'+(r.done?'':' (لم يكتمل)'):'لم يُسأل'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});tb.append(tr)});
+  [AR(i+1),q.label,r?AR(r.err):'—',r?AR(r.hint):'—',r?AR(r.score)+'٪'+(r.done?'':' (لم يكتمل)'):'لم يُسأل'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});{const td=document.createElement('td');td.innerHTML=r?starsH(qStars(r)):'—';tr.append(td)}tb.append(tr)});
+ trFx(sc,asked,T.qs.length,un);
  const hist=store.get('hist',[]);hist.unshift({id:Date.now(),d:Date.now(),label:'اختبار: '+T.label,test:true,g0:T.qs[0].g0,g1:T.qs[T.qs.length-1].g1,n:tot,tot,acc:sc,err,hint:hn,peek:pk,dur,full:!un});store.set('hist',hist.slice(0,300));
  T.weak=asked.length?T.qs[T.res.reduce((b,r,i)=>r&&(b<0||r.score<T.res[b].score)?i:b,-1)]:null;
  open('trDlg')}
@@ -1684,7 +1698,7 @@ if(!standalone()&&!IN_ART)$('#instBtn').hidden=false;// يظهر لكل من ل�
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.then(c=>{if(c&&c.outcome==='accepted')$('#instBtn').hidden=true}).finally(()=>{instEvt=null})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=67,APP_LABEL='1.67',APP_NOTES=["همزة الوصل بعد الفاء والواو: «فامنن» تُسمع «فمن» أو «فممن» أو «فمنن»، و«فاجمعوا» «فجمعوا»، فتُقبل", "الأعداد: إذا كتبها المتعرّف أرقامًا (تسع وتسعون ← ٩٩) طابقها التطبيق بألفاظها، في الأعداد المركّبة والمئات والألوف", "دقة السماع: «ال» الشمسية في الوصل كـ«ذي الذكر» تُسمع «للذكر»، والكلمتان إذا قسمهما المتعرّف في غير موضعهما كـ«ولات حين» تُسمع «ولا تحين»", "دقة السماع عند الوصل: «صالِ الجحيم» و«نجزي المحسنين» و«لمن المرسلين» و«لهم المنصورون» تُقبل كما تُنطق موصولة، والتنوين المنطوق نونًا كـ«مليمٌ فلولا»، والضاد في «المدحضين»", "إصلاح: لا يُظهر التطبيق الكلمة التالية قبل أن تتمّ قراءتها؛ فالكلمة التي بدأتها ولم تُتمّها تنتظر حتى تُتمّها", "الضاد: صار التطبيق يقبلها إذا التقطها المتعرّف ظاءً أو طاءً أو دالًا (مثل «ولقد ضل» تُسمع «طل»)، في كل كلمات القرآن", "«أخطأ التطبيق في سماعي»: تعدّل بنفسك الصورة التي يقبلها التطبيق، وتراجع ما قبلته وتحذفه", "تنبيه: «تعاهُد» نسخة تجريبية، فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة", "جديد: «أخطأ التطبيق في سماعي»: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، فترى ما سمعه منك، وتلغي احتسابها، ويقبلها جهازك مستقبلًا، وتبلّغ المطوّر ليصلحه للجميع", "إصلاح: كلمات الإدغام مثل «كِدتَّ» و«عَبَدتُّم» و«أَحَطتُ» لم تعد تُعدّ خطأً حين يلتقطها المتعرّف كما تُنطق", "تنبيه دائم أعلى المصحف إذا كان «التلقين» أو «وضع المكفوفين» مفعّلًا، مع زر لإطفائه بضغطة، وتأكيد قبل تفعيل وضع المكفوفين من الإعدادات", "تعريف بصوت بدء الاستماع وانتهائه في أندرويد: يصدر من المتصفح لا من التطبيق، وليس تنبيهًا على خطأ (يظهر مرة واحدة، وفي الدليل)", "إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم ومطويته في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
+const APP_BUILD=69,APP_LABEL='1.69',APP_NOTES=["تهنئة الكلمات المتتالية لا تظهر عند انتهاء السؤال، حتى لا تزاحم بطاقة النجوم", "الاختبار والمسابقة صارا أكثر حماسًا: نجوم لكل سؤال (من ١ إلى ٣)، وتشجيع ونجوم متطايرة ونغمة فرح، و🔥 للإجابات المتتالية، وتهنئة أثناء التسميع على الكلمات المتتالية بلا خطأ، ومطر نجوم وعدّاد ورقم قياسي في النتيجة، ونجوم كل متسابق في الترتيب", "همزة الوصل بعد الفاء والواو: «فامنن» تُسمع «فمن» أو «فممن» أو «فمنن»، و«فاجمعوا» «فجمعوا»، فتُقبل", "الأعداد: إذا كتبها المتعرّف أرقامًا (تسع وتسعون ← ٩٩) طابقها التطبيق بألفاظها، في الأعداد المركّبة والمئات والألوف", "دقة السماع: «ال» الشمسية في الوصل كـ«ذي الذكر» تُسمع «للذكر»، والكلمتان إذا قسمهما المتعرّف في غير موضعهما كـ«ولات حين» تُسمع «ولا تحين»", "دقة السماع عند الوصل: «صالِ الجحيم» و«نجزي المحسنين» و«لمن المرسلين» و«لهم المنصورون» تُقبل كما تُنطق موصولة، والتنوين المنطوق نونًا كـ«مليمٌ فلولا»، والضاد في «المدحضين»", "إصلاح: لا يُظهر التطبيق الكلمة التالية قبل أن تتمّ قراءتها؛ فالكلمة التي بدأتها ولم تُتمّها تنتظر حتى تُتمّها", "الضاد: صار التطبيق يقبلها إذا التقطها المتعرّف ظاءً أو طاءً أو دالًا (مثل «ولقد ضل» تُسمع «طل»)، في كل كلمات القرآن", "«أخطأ التطبيق في سماعي»: تعدّل بنفسك الصورة التي يقبلها التطبيق، وتراجع ما قبلته وتحذفه", "تنبيه: «تعاهُد» نسخة تجريبية، فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة", "جديد: «أخطأ التطبيق في سماعي»: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، فترى ما سمعه منك، وتلغي احتسابها، ويقبلها جهازك مستقبلًا، وتبلّغ المطوّر ليصلحه للجميع", "إصلاح: كلمات الإدغام مثل «كِدتَّ» و«عَبَدتُّم» و«أَحَطتُ» لم تعد تُعدّ خطأً حين يلتقطها المتعرّف كما تُنطق", "تنبيه دائم أعلى المصحف إذا كان «التلقين» أو «وضع المكفوفين» مفعّلًا، مع زر لإطفائه بضغطة، وتأكيد قبل تفعيل وضع المكفوفين من الإعدادات", "تعريف بصوت بدء الاستماع وانتهائه في أندرويد: يصدر من المتصفح لا من التطبيق، وليس تنبيهًا على خطأ (يظهر مرة واحدة، وفي الدليل)", "إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم ومطويته في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -2500,6 +2514,53 @@ function lkCheck(){// يُستدعى بعد تقدّم الموضع؛ يعيد t
  let k=null,kg=1e9;for(const c of LK.cand){const sp=lkSpan(c);if(sp.g1>=0&&sp.g1<S.pos&&sp.g0<kg){k=c;kg=sp.g0}}if(k===null)return false;
  LK.cand.delete(k);LK.done.add(k);LK.cur={k,count:0,err:false};const up=S.pos;lkRoll(k,up);lkBar();toast((typeof k==='number'?'أخطأت في هذه الآية، فكرّرها ':'أخطأت في هذا الوجه، فكرّره كاملًا ')+LK.n+' مرة قبل ما بعده');return true}
 $('#lkSkip').onclick=()=>{if(!LK.cur)return;const k=LK.cur.k,sp=lkSpan(k);LK.cur=null;lkBar();for(let g=sp.g0;g<=sp.g1;g++){if(S.st[g]===1)S.st[g]=3;paint(g)}setPos(sp.g1+1)};
+
+/* ---------- الحماس: نجوم وتشجيع في الاختبار والمسابقة ---------- */
+const CHEER={3:['ما شاء الله!','تبارك الله!','أحسنت إحسانًا!','حفظ متين!','بارك الله في حفظك!'],2:['أحسنت!','جميل جدًا!','قريب من الإتقان، واصل','أداء طيب!'],1:['جيد، واصل','خطوة طيبة، ثبّتها بالمراجعة'],0:['لا بأس، راجعها وستتقنها بإذن الله','كل حافظ مرّ بهذا، واصل']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function qStars(r){if(!r)return 0;const s=r.score;if(s>=95&&!r.hint&&r.done)return 3;if(s>=80)return 2;if(s>=50)return 1;return 0}
+const starsH=(n,m=3)=>`<span class="stars" role="img" aria-label="${AR(n)} من ${AR(m)} نجوم">${'★'.repeat(n)}<i>${'★'.repeat(m-n)}</i></span>`;
+function fxL(){let L=$('#fxL');if(!L){L=document.createElement('div');L.id='fxL';L.setAttribute('aria-hidden','true');document.body.append(L)}return L}
+const FXS=['⭐','🌟','✨','★'];
+function burst(n,x,y){if(RM()||!set.cheer)return;const L=fxL();x=x??innerWidth/2;y=y??innerHeight*.3;
+ for(let i=0;i<n;i++){const e=document.createElement('span');e.className='p';e.textContent=pick(FXS);e.style.fontSize=(14+Math.random()*22)+'px';if(e.textContent==='★')e.style.color='#f2b705';L.append(e);
+  const a=Math.random()*Math.PI*2,d=80+Math.random()*Math.min(innerWidth,innerHeight)*.42,dx=Math.cos(a)*d,dy=Math.sin(a)*d+60;
+  const an=e.animate([{transform:`translate(${x}px,${y}px) scale(.3) rotate(0)`,opacity:1},{transform:`translate(${x+dx*.7}px,${y+dy*.6}px) scale(1.1) rotate(${(Math.random()-.5)*300}deg)`,opacity:1,offset:.6},{transform:`translate(${x+dx}px,${y+dy+90}px) scale(.8) rotate(${(Math.random()-.5)*500}deg)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'});an.onfinish=()=>e.remove()}}
+function rain(n){if(RM()||!set.cheer)return;const L=fxL();for(let i=0;i<n;i++){const e=document.createElement('span');e.className='p';e.textContent=pick(FXS);e.style.fontSize=(14+Math.random()*20)+'px';if(e.textContent==='★')e.style.color='#f2b705';L.append(e);
+ const x=Math.random()*innerWidth,dl=Math.random()*1400,sw=(Math.random()-.5)*120;
+ const an=e.animate([{transform:`translate(${x}px,-40px) rotate(0)`,opacity:1},{transform:`translate(${x+sw}px,${innerHeight+40}px) rotate(${(Math.random()-.5)*720}deg)`,opacity:.9}],{duration:2200+Math.random()*1500,delay:dl,easing:'ease-in'});an.onfinish=()=>e.remove()}}
+function chime(n){if(!set.cheer||n<1)return;const c=ac();if(!c)return;const v=Math.min(.22,.05+(+set.vol||3)*.025);const notes=n>=4?[523,659,784,1047,784,1047]:n===3?[523,659,784,1047]:n===2?[659,880]:[784];
+ notes.forEach((f,i)=>{const t=c.currentTime+i*(n>=4?.14:.11),o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.5)})}
+let chT;function cheer(txt,n,ms,sub){if(!set.cheer)return;try{say(txt)}catch(e){}const L=fxL();L.querySelectorAll('.ch').forEach(x=>x.remove());const e=document.createElement('div');e.className='ch';e.innerHTML=(n!=null?starsH(n):'')+H(txt)+(sub?'<small>'+H(sub)+'</small>':'');L.append(e);
+ if(!RM())e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-50%) scale(1.12)',opacity:1,offset:.55},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
+ setTimeout(()=>{const f=RM()?null:e.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-60%)'}],{duration:350,fill:'forwards'});if(f)f.onfinish=()=>e.remove();else e.remove()},ms||1700)}
+function mini(txt){if(!set.cheer)return;try{say(txt)}catch(e){}const L=fxL();L.querySelectorAll('.mini').forEach(x=>x.remove());const e=document.createElement('div');e.className='mini';e.textContent=txt;L.append(e);
+ if(!RM()){e.animate([{transform:'translate(-50%,20px)',opacity:0},{transform:'translate(-50%,0)',opacity:1}],{duration:300,easing:'ease-out'});const r=e.getBoundingClientRect();burst(8,r.left+r.width/2,r.top+r.height/2)}
+ setTimeout(()=>e.remove(),2200)}
+// نتيجة سؤال: نجوم، وسلسلة متتالية، واحتفال
+function fxQ(r){const n=qStars(r);T.stars=(T.stars||0)+n;const pk=T.cmp?T.qs[T.qi].pl:0;T.stk=T.stk||{};T.stk[pk]=n>=2?(T.stk[pk]||0)+1:0;T.streak=T.stk[pk];if(!set.cheer)return n;
+ const t=pick(CHEER[n]),sub=T.streak>=3?'🔥 '+AR(T.streak)+' على التوالي':'';
+ cheer(t,n,null,sub);if(n===3)burst(T.streak>=3?40:28);else if(n===2)burst(14);chime(n);if(n===3&&set.vib&&navigator.vibrate)try{navigator.vibrate([40,40,40])}catch(e){}
+ tBar();return n}
+// تشجيع أثناء التسميع: كلمات متتالية بلا خطأ ولا تذكير
+const MIL=[10,20,35,50,75,100,150,200];
+function fxRun(){if(!T.on||!set.cheer||T.paused||!T.run)return;const q=T.qs[T.qi];if(!q||q.mcq||S.pos>q.g1)return;const e=S.nErr+S.nHint;
+ if(e!==T.run.e){T.run={from:S.pos,e,m:0};return}const n=S.pos-T.run.from;if(T.run.m<MIL.length&&n>=MIL[T.run.m]){const k=MIL[T.run.m];T.run.m++;mini('⭐ '+AR(k)+' '+(k<=10?'كلمات':'كلمة')+' متتالية بلا خطأ، ما شاء الله')}}
+// شاشة نتيجة الاختبار
+function trFx(sc,asked,nq,un){const el=$('#trCheer');const tot=T.stars||0,mx=asked.length*3;
+ const B=store.get('tBest',{});const key=T.label;const prev=B[key];const full=!un;const rec=full&&asked.length&&(prev==null||sc>prev);if(rec){B[key]=sc;store.set('tBest',B)}
+ if(!set.cheer){el.hidden=true;return}
+ const ov=sc>=95?3:sc>=80?2:sc>=50?1:0;
+ let m=sc>=90?'ما شاء الله، حفظ متقن! قال ﷺ: «خيركم من تعلّم القرآن وعلّمه» (رواه البخاري).':sc>=70?'أحسنت، بقي القليل على الإتقان، فراجع أضعف سؤال ثم أعد الاختبار.':sc>=50?'بداية طيبة، والمراجعة تصنع الفرق.':'لا تحزن، قال ﷺ: «الماهر بالقرآن مع السفرة الكرام البررة، والذي يقرأ القرآن ويتتعتع فيه وهو عليه شاق له أجران» (رواه مسلم).';
+ el.className='trch'+(rec&&prev!=null?' rec':'');el.innerHTML=`${starsH(ov)}<div>نجومك في الأسئلة: <b>${AR(tot)}</b> من ${AR(mx)}${T.streakMax>=3?'':''}</div>${rec&&prev!=null?`<div>🏆 <b>رقم قياسي جديد</b> في «${H(key)}»! السابق ${AR(prev)}٪</div>`:!rec&&prev!=null&&full?`<div class="note" style="margin:0">رقمك القياسي هنا: ${AR(prev)}٪</div>`:''}<div>${H(m)}</div>`;el.hidden=false;
+ // عدّاد النتيجة
+ const sEl=$('#trScore');if(!RM()&&sc>0){const t0=performance.now(),D_=900;const step=t=>{const k=Math.min(1,(t-t0)/D_);sEl.textContent=AR(Math.round(sc*(1-Math.pow(1-k,3))))+'٪';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+ setTimeout(()=>{if(sc>=90||(rec&&prev!=null)){rain(70);chime(4)}else if(sc>=70){burst(30);chime(3)}else if(sc>=50)chime(2);
+  if(rec&&prev!=null)cheer('رقم قياسي جديد! 🏆',null,1800)},250)}
+// شاشة نتيجة المسابقة
+function cmpFx(P,rk,rec){if(!set.cheer)return;setTimeout(()=>{if(P.length>1){if(rk[0].pts>0){rain(80);chime(4);cheer(rk[1]&&rk[0].pts===rk[1].pts?'تعادل في الصدارة! 🤝':'🏆 '+rk[0].n+' في الصدارة!',null,2000)}}
+ else{const r=P[0].max?P[0].pts/P[0].max:0;if(rec||r>=.9){rain(70);chime(4);if(rec)cheer('رقم قياسي جديد! 🏆',null,1800)}else if(r>=.7){burst(30);chime(3)}else if(r>=.5)chime(2)}},250)}
 /* ---------- مسابقة الحفظ ---------- */
 // مولّد أرقام عشوائية ثابت البذرة، لتتطابق أسئلة التحدي عند كل من يدخل رمزه
 function rng32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -2574,13 +2635,13 @@ function madeList(){const M=store.get('madeCh',[]);let el=$('#madeL');if(!el){el
 $('#cmpJoin').onclick=()=>{const c=cmpDecode($('#cmpCode').value);if(!c){$('#cmpMsg').textContent='الرمز غير صحيح، تأكد من نسخه كاملًا.';return}const me=$('#cmpMe').value.trim()||'أنت';store.set('meName',me);cmpRun(c,[me])};
 function cmpRun(c,players,opt){if(!D)return;if(eng&&S.running)eng.stop();stopPlay();close('cmpDlg');close('cmpRes');
  const qs=cmpGen(c,players);const code=cmpEncode(c);
- Object.assign(T,{on:true,qs,qi:0,res:[],t0:Date.now(),pausedMs:0,paused:false,limit:0,label:scopeLabel(c.a0,c.a1),scope:[c.a0,c.a1],cmp:{players,code,c,daily:opt&&opt.daily}});
+ Object.assign(T,{on:true,qs,qi:0,res:[],t0:Date.now(),pausedMs:0,paused:false,limit:0,label:scopeLabel(c.a0,c.a1),scope:[c.a0,c.a1],stars:0,streak:0,stk:{},run:null,cmp:{players,code,c,daily:opt&&opt.daily}});
  mdReset0();cmpTurn(0)}
 function mdReset0(){try{mdrReset()}catch(e){}}
 function cmpTurn(i){const q=T.qs[i],P=T.cmp.players;const multi=P.length>1;
  const go=()=>{close('cmpTurn');if(q.mcq){T.qi=i;tBar();cmpMcq(q)}else startQ(i,true)};
  if(!multi&&i>0){go();return}
- $('#cmpTS').textContent='السؤال '+AR(i+1)+' من '+AR(T.qs.length);$('#cmpTT').textContent=multi?'الدور على: '+P[q.pl]:(q.mcq?q.label:'أكمل بصوتك');
+ $('#cmpTS').textContent='السؤال '+AR(i+1)+' من '+AR(T.qs.length)+(multi&&i>0&&set.cheer?' — '+P.map((n,pi)=>n+' ⭐'+AR(T.qs.reduce((a,qq,qi)=>a+(qq.pl===pi?qStars(T.res[qi]):0),0))).join('، '):'');$('#cmpTT').textContent=multi?'الدور على: '+P[q.pl]:(q.mcq?q.label:'أكمل بصوتك');
  $('#cmpTP').textContent=q.mcq?'سؤال اختيار.':'يُعرض لك أول المقطع، فأكمل من حفظك والتطبيق يتابعك. اضغط «تخطَّ» في الشريط العلوي إذا انتهيت أو عجزت.';
  $('#cmpTGo').onclick=go;open('cmpTurn')}
 function cmpMcq(q){if(eng&&S.running){T.micMcq=true;eng.stop()}const P=T.cmp.players;$('#cmpQT').textContent=(P.length>1?P[q.pl]+': ':'')+q.label;$('#cmpQI').textContent=AR(T.qi+1)+' / '+AR(T.qs.length);
@@ -2593,16 +2654,16 @@ function cmpMcq(q){if(eng&&S.running){T.micMcq=true;eng.stop()}const P=T.cmp.pla
  $$('#cmpQO button').forEach(b=>b.onclick=()=>{if($('#cmpQO').dataset.done==='1')return;$('#cmpQO').dataset.done='1';const o=q.opts[+b.dataset.i];const good=q.mcq==='where'?o===q.ans:o===q.e;
   b.classList.add(good?'ok':'no');$$('#cmpQO button').forEach(x=>{const ox=q.opts[+x.dataset.i];if(q.mcq==='where'?ox===q.ans:ox===q.e)x.classList.add('ok')});
   $('#cmpQF').innerHTML=good?'<b style="color:var(--tg)">صحيح، عشر نقاط.</b>':'<b style="color:var(--err)">لم تُصب.</b> '+(q.mcq==='where'?'هي في سورة '+H(clean(D.suras[q.ans-1][0]))+' ('+AR(A.a)+').':'');
-  T.res[T.qi]={tot:1,ok:good?1:0,err:0,hint:0,peek:0,score:good?100:0,done:true,dur:Date.now()-q.t0};
+  T.res[T.qi]={tot:1,ok:good?1:0,err:0,hint:0,peek:0,score:good?100:0,done:true,dur:Date.now()-q.t0};{const n=fxQ(T.res[T.qi]);if(set.cheer)$('#cmpQF').insertAdjacentHTML('afterbegin',starsH(n)+' ')}
   const nx=$('#cmpQN');nx.hidden=false;nx.textContent=T.qi<T.qs.length-1?'التالي':'النتيجة';nx.onclick=()=>{close('cmpQ');cmpNext()};nx.focus()});
  $('#cmpQO').dataset.done='0';open('cmpQ')}
 function cmpNext(){if(T.qi>=T.qs.length-1){testEnd('done');return}cmpTurn(T.qi+1)}
 const cmpPts=r=>r?Math.round(r.score/10):0;
-function cmpEnd(){const C=T.cmp;T.cmp=null;const P=C.players.map((n,i)=>({n,i,pts:0,max:0,q:0}));
- T.qs.forEach((q,i)=>{const p=P[q.pl];p.max+=10;const r=T.res[i];if(r){p.pts+=cmpPts(r);p.q++}});
+function cmpEnd(){const C=T.cmp;T.cmp=null;const P=C.players.map((n,i)=>({n,i,pts:0,max:0,q:0,st:0}));
+ T.qs.forEach((q,i)=>{const p=P[q.pl];p.max+=10;const r=T.res[i];if(r){p.pts+=cmpPts(r);p.q++;p.st+=qStars(r)}});
  const rk=P.slice().sort((a,b)=>b.pts-a.pts);
  let h=`<p class="note" style="margin-top:0">${C.daily!=null?'تحدّي اليوم، ':''}${H(T.label)}، ${AR(T.qs.length)} ${T.qs.length<=10?'أسئلة':'سؤالًا'}.</p>`;
- h+=rk.map((p,i)=>`<div class="rank${i===0&&P.length>1?' first':''}"><span class="m">${P.length>1?(['🥇','🥈','🥉'][i]||AR(i+1)):'⭐'}</span><span class="n">${H(p.n)}<small>أجاب ${AR(p.q)} من ${AR(p.max/10)}</small></span><span class="p">${AR(p.pts)}<small style="display:inline;font-size:14px"> / ${AR(p.max)}</small></span></div>`).join('');
+ h+=rk.map((p,i)=>`<div class="rank${i===0&&P.length>1?' first':''}"><span class="m">${P.length>1?(['🥇','🥈','🥉'][i]||AR(i+1)):'⭐'}</span><span class="n">${H(p.n)}<small>أجاب ${AR(p.q)} من ${AR(p.max/10)}</small>${set.cheer?`<span class="st">⭐ ${AR(p.st)} من ${AR(p.max/10*3)}</span>`:''}</span><span class="p">${AR(p.pts)}<small style="display:inline;font-size:14px"> / ${AR(p.max)}</small></span></div>`).join('');
  if(P.length>1&&rk[0].pts===rk[1].pts)h+='<p style="text-align:center;font-weight:700">تعادل في الصدارة، بارك الله فيكم.</p>';
  else if(P.length>1)h+=`<p style="text-align:center;font-weight:700">الفائز: ${H(rk[0].n)}، بارك الله فيكم جميعًا.</p>`;
  if(P.length===1){const B=store.get('cmpBest',{});const prev=B[C.code];if(prev==null||P[0].pts>prev){B[C.code]=P[0].pts;store.set('cmpBest',B)}
@@ -2621,7 +2682,7 @@ function cmpEnd(){const C=T.cmp;T.cmp=null;const P=C.players.map((n,i)=>({n,i,pt
   try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('نُسخ التحدي، الصقه في رسالة')}catch(e){extOpen('https://wa.me/?text='+encodeURIComponent(txt))}};
  $('#cmpAgain').onclick=()=>{close('cmpRes');cmpOpen()};
- open('cmpRes')}
+ open('cmpRes');cmpFx(P,rk,h.includes('رقم قياسي جديد'))}
 $('#cmpBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;cmpOpen()});
 // فتح التحدي من رابط مشاركة: ?c=الرمز
 {const c=new URLSearchParams(location.search).get('c');if(c){const t=setInterval(()=>{if(D&&AY.length){clearInterval(t);cmpOpen(c)}},300)}}
@@ -3019,6 +3080,7 @@ const HELP=[
 [null,'','إذا توقفت','إذا سكتّ ٨ ثوانٍ دون أن تتقدم عُدّ ذلك ترددًا، فيُسمع التنبيه ويُحسب ضمن الثلاث. ويمكنك قبل ذلك أن تضغط «أظهر الكلمة»، أو تنظر إلى السطر أو نصف الوجه أو الوجه.'],
 [null,'','إذا لم يعمل المايكروفون','عند ضغط «ابدأ التسميع» في متصفح لا يدعم الصوت تظهر نافذة من التطبيق تبيّن السبب والحل. أشهر الأسباب فتح الرابط من داخل واتساب أو تيليجرام، والحل فتحه في كروم (أندرويد) أو سفاري (آيفون). وإلى ذلك الحين راجع بأزرار «تسميع يدوي».'],
 [null,'','الاختبار','اضغط «اختبار» في أعلى الصفحة، واختر النطاق ونوع الاختبار، ثم «ابدأ الاختبار». يظهر لك أول كلمات السؤال فتكمل من حفظك حتى يكتمل، ثم تظهر نتيجته وتنتقل إلى التالي. وفي أعلى الصفحة شريط فيه رقم السؤال والوقت، وأزرار الإيقاف المؤقت والتخطي والإنهاء.'],
+[null,'','النجوم والتشجيع','في الاختبار والمسابقة تنال على كل سؤال من نجمة إلى ثلاث: ثلاث إذا أتممته بلا تذكير ونتيجتك ٩٥٪ فأكثر، واثنتان من ٨٠٪، وواحدة من ٥٠٪. ويظهر مع كل سؤال تشجيع ونجوم متطايرة ونغمة قصيرة، وإذا تتابعت إجاباتك الجيدة ظهرت 🔥 بعددها. وأثناء التسميع يهنئك التطبيق كلما قرأت ١٠ و٢٠ و٣٥ و٥٠ كلمة متتالية بلا خطأ. وفي النتيجة: عدّاد، ومطر نجوم إذا تفوقت، ورقمك القياسي في كل نطاق، وترتيب المتسابقين بنجومهم. ولإيقاف ذلك كله: الإعدادات ← «النجوم والتشجيع في الاختبار والمسابقة».'],
 [null,'','تثبيت التطبيق على الشاشة الرئيسية','ليصير التطبيق بأيقونته بين تطبيقات جوالك ويُفتح بشاشة كاملة: اضغط «ثبّت التطبيق» في القائمة (يظهر ما دام التطبيق غير مثبّت): فإن سمح متصفحك ثبّته بضغطة، وإلا فتح لك الشرح وفيه طريقة جهازك أولًا. باختصار: في أندرويد (كروم) ⋮ ثم «تثبيت التطبيق». وفي متصفح سامسونج ☰ ثم «إضافة صفحة إلى» ثم «الشاشة الرئيسية». وفي آيفون (سفاري أو كروم) زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي هواوي وشاومي من قائمة المتصفح «إضافة إلى الشاشة الرئيسية» أو «إضافة اختصار». وفي فايرفوكس ⋮ ثم «تثبيت». وفي الحاسب رمز التثبيت في شريط العنوان في كروم أو إيدج. وافتح الرابط في المتصفح نفسه لا من داخل واتساب أو تيليجرام. والتطبيق المثبّت يتحدث وحده كما يتحدث الموقع.'],
 [null,'','الإحصائيات','من زر «إحصائيات»: إحصائياتك الشخصية تبين أضعف صفحاتك وسورك، ونوع أخطائك (بداية الآية، أو الفاصلة، أو عبارة متشابهة، أو وسط الآية) مع نصيحة بما تراجعه. وإحصائيات المصحف للتخطيط: صفحات كل سورة وجزء بالأسطر، ومتوسط الآيات في الصفحة، وأطول الآيات، وحاسبة تبيّن متى تختم بعدد صفحات معين في اليوم ومتى تتم الحفظ. وللضبط: الآيات المكررة، والآيات التي تختلف في كلمة مع إبرازها، والفواصل الأكثر تكرارًا وسورها، ومواضع ذكر الأنبياء. وللتدبر: أكثر الكلمات تكرارًا وما تغطيه من النص، والكلمات التي وردت مرة واحدة في كل سورة. وللاختبار: أوائل الأرباع مع زر «سمّع»، وأوائل الصفحات، والآيات بحسب حرفها الأول. اضغط أي موضع لتراه في المصحف.'],
 [null,'','أحكام التجويد','فعّل «لوّن أحكام التجويد» من الإعدادات، فتتلوّن الأحكام في كل كلمة ظاهرة، وفي القراءة نظرًا خاصة، ويظهر تحت الصفحة دليل الألوان. اضغط حرفًا ملوّنًا لترى حكمه. والأحكام مستخرجة من علامات الضبط في مصحف المدينة. أما تجويدك أنت فلا يحكم عليه التطبيق، لأن التعرّف على الصوت يلتقط الحروف وحدها.'],
@@ -3121,6 +3183,7 @@ const HELP=[
 ['#oBlen','i','مدة صوت الخطأ','«طويلة» (الافتراضي): يتكرر الصوت فيطول نحو ثانيتين. «متوسطة»: نحو ثانية. «قصيرة»: نصف ثانية تقريبًا. وعند ظهور الكلمة الصحيحة بعد آخر تنبيه يُسمع رنين صاعد قصير مختلف.'],
 ['#testSnd','c','جرّب صوت الخطأ','يُسمعك صوت الخطأ بالقوة والمدة المختارتين، ثم رنين ظهور الكلمة.'],
 ['#oVib','i','الاهتزاز','يهتز الجوال عند الخطأ، في الأجهزة التي تدعم ذلك.'],
+['#oCheer','i','النجوم والتشجيع','في الاختبار والمسابقة: نجوم لكل سؤال، وعبارات تشجيع، ونجوم متطايرة، ونغمة فرح قصيرة، وتهنئة على الكلمات المتتالية بلا خطأ، ورقمك القياسي. أطفئه إن أردت اختبارًا هادئًا.'],
 ['#oMark','i','تعليم ما استدركته','إذا فعّلته وُضع خط متقطع أحمر تحت الكلمات التي أخطأت فيها ثم قرأتها صحيحة بنفسك، أثناء القراءة. أما ما ذُكِّرت به فيظهر بالبرتقالي دائمًا. وفي الحالتين يُسجَّل كل نوع في التقرير والسجل والصفحات السابقة.'],
 ['#oBefore','i','مرات التنبيه قبل الإظهار','كم مرة ينبّهك التطبيق عند الموضع نفسه قبل أن يُظهر لك الكلمة الصحيحة (الافتراضي ٣ مرات). اختر «لا تُظهر تلقائيًا» إن أردت أن تُظهرها بنفسك فقط.'],
 ['#oWords','i','عدد الكلمات التي تظهر','كم كلمة تظهر لك عند التلميح، تلقائيًا أو بزر «أظهر الكلمة».'],
