@@ -62,6 +62,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:18p
 .tsstop{background:#c0392b;color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;min-height:42px}
 :root.recing .mic{background:#c0392b!important;color:#fff!important}
 #tsPrev{position:fixed;inset-inline-start:10px;top:calc(var(--hh,64px) + 10px);width:96px;height:128px;object-fit:cover;border-radius:14px;border:2px solid var(--gold);z-index:17;transform:scaleX(-1);box-shadow:0 8px 20px -8px #0008}
+.betal{background:color-mix(in srgb,var(--gold) 30%,transparent);border-radius:999px;padding:0 8px;font-weight:700;cursor:pointer}
+.misb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:31;border:2px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 8px 20px -8px #0008}.misb[hidden]{display:none}
+.misit{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}.misit input{margin-top:6px;width:20px;height:20px;flex:0 0 auto}.misit .w{font-family:var(--qf,inherit);font-size:1.25em}.misit .h{color:var(--muted);font-size:13.5px}.mishow summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .tswarn{background:color-mix(in srgb,#c0392b 9%,transparent);border:1px solid color-mix(in srgb,#c0392b 30%,transparent);border-radius:12px;padding:8px 12px;line-height:1.85;font-size:.95em}#tsBar #tsTxt b{color:#c0392b}
 .hmtab{margin-bottom:10px}.hmsrc{background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:12px;padding:10px 12px;line-height:1.9;font-size:.95em;margin-bottom:10px}.hmsrc a{color:var(--gold)}#hmDlg details{border-bottom:1px dashed color-mix(in srgb,var(--gold) 30%,transparent);padding:6px 0}#hmDlg summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--accent,inherit)}.hml{line-height:1.9;padding-inline-start:1.3em;margin:.3em 0}
 .vpst{margin:.4em 0;padding-inline-start:1.3em;line-height:1.9}.vpbar{height:12px;border-radius:8px;background:color-mix(in srgb,var(--gold) 18%,transparent);overflow:hidden;margin:10px 0 4px}.vpbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .1s}
@@ -332,6 +335,7 @@ header.top{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:a
 .rtop{max-width:46vw;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold2) 60%,transparent);background:rgba(0,0,0,.15);color:#f6f1e3;padding:6px 14px;min-height:40px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtop:hover{background:rgba(255,255,255,.1)}
 main{grid-template-columns:minmax(0,1fr);max-width:760px;padding:14px max(3vw,10px) 20px}
+.mchips{display:flex;flex:0 0 auto;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:640px;margin:2px 0}.mchips[hidden]{display:none}.mkchip{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 14%,var(--card));color:var(--ink);border-radius:999px;padding:4px 6px 4px 12px;font:inherit;font-size:13px}.mkchip b{font-weight:700}.mkchip .x{border:0;background:var(--gold);color:#fff;border-radius:999px;padding:2px 9px;font:inherit;font-size:12px;cursor:pointer}
 .sbar{display:flex;align-items:center;gap:10px;width:100%;max-width:min(640px,max(340px,calc((100svh - 190px)/1.5)));font-size:13.5px;color:var(--muted);padding:2px 4px}
 .sbar #sbA{font-weight:600;color:var(--green);white-space:nowrap}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sbar #sbA{color:var(--gold)}}
@@ -564,6 +568,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 <div class="bar2" id="shBar" hidden><span id="shTxt"></span><button class="btn sm" id="shRep">أعد</button><button class="btn sm pri" id="shStopB">إيقاف</button></div>
 <main>
  <section class="stage">
+  <div class="mchips" id="mchips" hidden></div>
   <div class="sbar" id="sbar"><span id="sbA">—</span><span class="sbp"><i id="sbP"></i></span><span id="sbS"></span></div>
   <div class="msw" id="modeSw" role="group" aria-label="نوع المراجعة"><button data-m="hifz">تسميع من الحفظ</button><button data-m="nazar">قراءة نظرًا</button></div>
   <div class="pnav"><button id="pPrev" aria-label="الصفحة السابقة">›</button><span id="pInfo">—</span><button id="pNext" aria-label="الصفحة التالية">‹</button></div>
@@ -572,7 +577,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  </section>
  <div class="scrim" id="scrim" hidden></div>
  <aside id="drawer" aria-hidden="true">
- <div class="dh"><div><b>تعاهُد</b><small>القائمة</small></div><button class="dclose" id="drClose" aria-label="إغلاق القائمة">×</button></div>
+ <div class="dh"><div><b>تعاهُد</b><small>القائمة · <span class="betal">نسخة تجريبية</span></small></div><button class="dclose" id="drClose" aria-label="إغلاق القائمة">×</button></div>
  <nav class="dnav" aria-label="القائمة">
   <button class="dnb" id="rngBtn"><span id="rngLbl">اختر المقطع</span></button><button class="dnb" id="setBtn">الإعدادات</button><button class="dnb" id="histBtn">السجل</button><button class="dnb" id="posBtn">موضعي وختماتي</button><button class="dnb" id="testBtn">اختبار</button><button class="dnb" id="statBtn">إحصائيات</button><button class="dnb" id="guideBtn">الدليل</button><button class="dnb" id="instBtn" hidden>ثبّت التطبيق</button>
   <button class="dnb" id="fsBtn2">المصحف بملء الشاشة</button>
@@ -585,6 +590,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
   <button class="dnb" id="cmpBtn">مسابقة الحفظ</button>
   <button class="dnb" id="mdBtn">المدارسة</button>
   <button class="dnb" id="fwBtn">متشابهات الفواصل</button>
+  <button class="dnb" id="misBtn">أخطأ التطبيق في سماعي</button>
   <button class="dnb" id="fbBtn">رأيك وتقييمك</button>
   <button class="dnb" id="rvBtn">آراء المستخدمين</button>
   <button class="dnb" id="lsBtn">دروس التجويد</button>
@@ -865,6 +871,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <div class="row"><button class="btn pri" id="rvAdd">أضف رأيك</button></div>
 </div></div>
 <div class="hcap" id="hcap" hidden title="ما يسمعه التطبيق الآن، اضغط لإخفائه"></div>
+<button class="misb" id="misB" hidden>قرأتُها صحيحة؟</button>
 <div class="dlg" id="mdDlg" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="box sbox2" style="max-width:560px">
  <div class="sth"><h3 id="mdT">المدارسة</h3><button class="btn sm" data-close>إغلاق</button></div>
  <p class="note" style="margin-top:0">يقرأ المشاركون بالتناوب على هذا الجهاز، ويتابع التطبيق كل واحد في دوره، وفي آخرها تقرير لكل مشارك. المقطع هو المختار الآن: <b id="mdRange"></b>.</p>
@@ -947,6 +954,28 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
   <div class="fbq"><label for="coMax">أقصى عدد للقراءات في الآية الواحدة (الافتراضي ٣)</label><div class="numin"><button type="button" class="btn sm" data-step="-1" data-for="coMax" aria-label="أنقص">−</button><input type="number" id="coMax" min="1" max="999" inputmode="numeric" value="3"><button type="button" class="btn sm" data-step="1" data-for="coMax" aria-label="زد">+</button></div></div>
   <div class="row"><button class="btn pri" id="coTeachGo">ابدأ التعلم</button></div></section>
  <p class="note" id="coMsg"></p>
+</div></div>
+<div class="dlg" id="betaDlg" role="dialog" aria-modal="true" aria-labelledby="betaT"><div class="box sbox2" style="max-width:520px">
+ <div class="sth"><h3 id="betaT">نسخة تجريبية، فساهم معنا</h3><button class="btn sm" data-close>إغلاق</button></div>
+ <p style="line-height:1.95">«تعاهُد» ما زال تحت التجربة، ولا بد أن تقع فيه أخطاء: في السماع، أو في الحساب، أو في الواجهة. فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، وإذا وجدت خللًا أو خطرت لك ميزة فأخبرنا. جزاك الله خيرًا.</p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn pri" id="betaMis">أبلغ عن خطأ في السماع</button><button class="btn" id="betaFb">أخبرنا بخلل أو ميزة</button><button class="btn" id="betaWa">راسل المطوّر</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="betaOk">حسنًا، ابدأ</button></div>
+</div></div>
+<div class="dlg" id="misDlg" role="dialog" aria-modal="true" aria-labelledby="misT"><div class="box sbox2" style="max-width:600px">
+ <div class="sth"><h3 id="misT">أخطأ التطبيق في سماعي</h3><button class="btn sm" data-close>إغلاق</button></div>
+ <p class="note" style="margin-top:0">بلاغك يحسّن التطبيق لك ولغيرك. هذه آخر الكلمات التي نبّهك عليها التطبيق، ومع كل كلمة ما سمعه منك. اختر ما كانت قراءتك فيه صحيحة.</p>
+ <details class="mishow"><summary>كيف أعرف أن التطبيق أخطأ في سماعي؟</summary><ol class="hml">
+  <li>انظر إلى شريط «يُسمع» فوق زر التسميع: فيه ما التقطه المتعرّف من قراءتك.</li>
+  <li>إن كان فيه <b>كلمة غير التي قرأتها</b> (مثل «كت» وأنت قرأت «كِدتَّ») فالمتعرّف أخطأ السماع، وهذا يكثر في الإدغام والإخفاء وأواخر الآيات.</li>
+  <li>وإن كان فيه <b>الكلمة الصحيحة</b> ومع ذلك نبّهك التطبيق، فالخطأ في مقارنة التطبيق، وهذا أهم ما نحتاج إلى معرفته.</li>
+  <li>وإن لم يظهر فيه شيء أثناء قراءتك، فالمايكروفون لم يسمعك: قرّب الجهاز، وتأكد من الاتصال.</li></ol></details>
+ <div id="misList"></div>
+ <div class="row" style="flex-wrap:wrap"><button class="btn pri" id="misAcc">اقبل المحدَّد على جهازي من الآن</button></div>
+ <p class="note" style="margin:4px 0 8px">يتعلّم التطبيق على جهازك: الكلمة التي تحددها يقبلها مستقبلًا إذا سمعها منك بالصورة المكتوبة بجانبها، ولك أن تعدّلها. وتجد ما قبلته في «الكلمات التي قبلتها على جهازك»، فتحذف منه ما شئت.</p>
+ <details id="misAli"><summary>الكلمات التي قبلتها على جهازك (<span id="misAliN">٠</span>)</summary><div id="misAliL"></div></details>
+ <h4 style="margin:10px 0 4px">وأرسل البلاغ للمطوّر ليصلحه للجميع</h4>
+ <div class="row" style="flex-wrap:wrap"><button class="btn" id="misWa">واتساب</button><button class="btn" id="misTg">تيليجرام</button><button class="btn" id="misFb">ضمن تقييمي للتطبيق</button><button class="btn" id="misCp">انسخ البلاغ</button></div>
+ <p class="note" id="misMsg"></p>
 </div></div>
 <div class="dlg" id="tsDlg" role="dialog" aria-modal="true" aria-labelledby="tsT"><div class="box sbox2" style="max-width:560px">
  <div class="sth"><h3 id="tsT">اقرأ وأرسل للتصحيح</h3><button class="btn sm" data-close>إغلاق</button></div>
@@ -1189,11 +1218,19 @@ function conjDiff(t,k){for(const c of['و','ف']){const a=k[0]===c,b=t[0]===c;if
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let pr=Array.from({length:n+1},(_,i)=>i);
  for(let i=1;i<=m;i++){const cu=[i];for(let j=1;j<=n;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu}return pr[n]}
 const ratio=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length);
-function match(t,k){if(!t||!k)return false;if(t===k)return true;
+const IDG=[[/دت/g,'ت'],[/طت/g,'ط'],[/طت/g,'ت'],[/ثت/g,'ت'],[/ذت/g,'ت'],[/تط/g,'ط'],[/دط/g,'ط'],[/ذظ/g,'ظ'],[/ثذ/g,'ذ'],[/بم/g,'م'],[/لر/g,'ر']],IDGC=new Map();
+function idgV(k){let v=IDGC.get(k);if(v)return v;v=[];if(k.length>=3)for(const[r,x]of IDG){r.lastIndex=0;if(r.test(k)){r.lastIndex=0;const y=k.replace(r,x);if(y!==k&&y.length>=2&&!v.includes(y))v.push(y)}}IDGC.set(k,v);return v}
+// الضاد: يكتبها المتعرّف كثيرًا ظاءً أو طاءً أو دالًا أو ذالًا («ضل» ← «ظل/طل/دل»)، والتطبيق يراجع الحفظ لا مخارج الحروف، فتُقبل
+const DADC=new Map();function dadV(k){let v=DADC.get(k);if(v)return v;v=[];if(/[ضظ]/.test(k))for(const c of['ض','ظ','ط','د','ذ','ز']){const y=k.replace(/[ضظ]/g,c);if(y!==k)v.push(y)}DADC.set(k,v);return v}
+function exactish(t,k){if(t===k)return true;if(t.length<2)return false;if(skel(t)===skel(k)&&t.length>=k.length-1)return true;if(typeof ALI!=='undefined'&&aliasOk(t,k))return true;const tz=t.replace(/[ضظ]/g,'ض');return dadV(k).some(v=>v===t||v.replace(/[ضظ]/g,'ض')===tz)||idgV(k).includes(t)||(k.endsWith('ا')&&t===k.slice(0,-1)+'ن')}
+function match(t,k){if(!t||!k)return false;if(t===k)return true;if(typeof ALI!=='undefined'&&aliasOk(t,k))return true;
+ {const dv=dadV(k);if(dv.length){const tz=t.replace(/[ضظ]/g,'ض');for(const v of dv){if(t===v||tz===v.replace(/[ضظ]/g,'ض'))return true;if(v.length>=4&&ratio(t,v)>=.8)return true}}}
  // واو العطف وفاؤه: إسقاطهما أو زيادتهما خطأ، فلا تُقبل الكلمة إذا اختلفت فيهما فقط
  if(conjDiff(t,k))return false;
  // ما رُسم بالألف ويُنطق نونًا في الوصل، كـ«إذًا» تُكتب عند المتعرّف «إذن»، و«لنسفعًا» و«ليكونًا»
  if(k.length>=3&&k.endsWith('ا')&&t===k.slice(0,-1)+'ن')return true;const ts=skel(t),ks=skel(k);if(ts&&ts===ks)return true;
+ // الإدغام داخل الكلمة يغيّر ما يسمعه المتعرّف: «كِدتَّ» تُنطق «كِتَّ»، و«عَبَدتُّم» «عَبَتُّم»، و«أَحَطتُ» «أَحَطُّ»، و«بَسَطتَ»، و«لَبِثتُ»؛ فتُقبل صورتها المنطوقة
+ for(const v of idgV(k)){if(t===v||t===v+'ا'||(v.length>=3&&ratio(t,v)>=.8))return true}
  if(k.length<=2||t.length<=2)return false;const th=[.66,.75,.86][set.strict];return ratio(t,k)>=th||(ks.length>=3&&ratio(ts,ks)>=th+.04)}
 const LET={'الف':'ا','لام':'ل','ميم':'م','صاد':'ص','را':'ر','كاف':'ك','ها':'ه','يا':'ي','عين':'ع','طا':'ط','سين':'س','حا':'ح','قاف':'ق','نون':'ن'};
 const IGN=new Set(['اعوذ','بالله','من','الشيطان','الرجيم','بسم','الله','الرحمن','الرحيم','صدق','العظيم','اللهم']);
@@ -1282,16 +1319,18 @@ function onPartial(text){if(!text||S.done||HOLD.on||coMute())return;let ts=toks(
    // فإن بقيت كلمات مستقرة لا تطابق أكثر من ثانيتين ونصف ولم تأتِ نتيجة نهائية (كما في سفاري) حُكم عليها
    else if(Date.now()-PF.st>2500){PF.n=st;PF.st=Date.now();tnClear();commitToks(c);if(S.done)return}}}
  PF.prev=ts;ts=ts.slice(Math.max(0,PF.n-2));if(!ts.length)return; // تداخل كلمتين احتياطًا لتصحيح المتعرّف ما قبلها
- const r=advLoose(S.uttBase,ts);apply(r.ops.filter(o=>o[1]===2));setPos(r.p);tnClear();
+ // آخر كلمة في النتيجة المؤقتة قد تكون بدايةَ كلمة لم يُتمّها القارئ، فلا تُظهَر إلا إذا طابقت كلمة المصحف تمامًا، حتى لا يسبقه التطبيق
+ let r=advLoose(S.uttBase,ts);if(r.i===ts.length&&ts.length&&r.p>S.uttBase){const lt=ts[ts.length-1],kw=GW[r.p-1]&&GW[r.p-1].k;if(kw&&!exactish(lt,kw)){const r2=advLoose(S.uttBase,ts.slice(0,-1));if(r2.p<r.p)r=r2}}
+ apply(r.ops.filter(o=>o[1]===2));setPos(r.p);tnClear();
  // ما بقي من الكلمات المسموعة يُطابَق مطابقة أيسر ويظهر باهتًا إلى أن تثبته النتيجة النهائية
- if(set.strict>0&&r.i<ts.length&&!S.done){const sv=set.strict;set.strict=0;let x;try{x=advance(r.p,ts.slice(r.i),false)}finally{set.strict=sv}
+ if(set.strict>0&&r.i<ts.length&&!S.done){const sv=set.strict;set.strict=0;let x;try{x=advance(r.p,ts.slice(r.i,-1),false)}finally{set.strict=sv}
   for(let g=r.p;g<Math.min(x.p,r.p+4);g++)if(S.st[g]===1&&wEl[g]){wEl[g].classList.add('tn');TN.add(g)}}}
 function onFinal(text,alts){tnClear();const n=PF.n;pfReset();if(S.done||HOLD.on||coMute())return;
  // أفضل البدائل بعد ما ثُبِّت من أول الجملة
  if(alts&&alts.length>1&&S.st){let bs=-1;for(let j=0;j<alts.length;j++){const t=alts[j].transcript;const x=toks(t).slice(Math.max(0,n-2));if(!x.length)continue;const a=advance(S.uttBase,x,true);const sc=(a.p-S.uttBase)*2-(a.errAt>=0?1:0)-j*.01;if(sc>bs){bs=sc;text=t}}}
  const ts=toks(text);heard(text,false);if(!ts.length)return;
  commitToks(ts.slice(Math.max(0,Math.min(n,ts.length)-2)))}
-function errorEvent(g,h,kind){if(g>S.g1||coMute())return;try{lkMark(g)}catch(e){}try{if(UI.blind&&S.errHere+1<+set.before)say(kind==='err'?'خطأ، أعد الكلمة':'توقفت، تذكّر',true)}catch(e){}if(kind==='err')fwAfterErr(g);
+function errorEvent(g,h,kind){if(g>S.g1||coMute())return;if(kind==='err')misNote(g);try{lkMark(g)}catch(e){}try{if(UI.blind&&S.errHere+1<+set.before)say(kind==='err'?'خطأ، أعد الكلمة':'توقفت، تذكّر',true)}catch(e){}if(kind==='err')fwAfterErr(g);
  S.errHere=S.errPos===g?S.errHere+1:1;S.errPos=g;
  if(kind==='err'){if(!(S.fl[g]&1)){S.nErr++;S.errs.push({g,h});addWeak(g)}S.fl[g]|=1}else S.nStuck++;
  fx(g);
@@ -1346,13 +1385,21 @@ const tot=S.g1-S.g0+1,done=Math.max(0,Math.min(tot,S.pos-S.g0));
  $('#sErr').textContent=AR(S.nErr);$('#sHint').textContent=AR(S.nHint);$('#sPeek').textContent=AR(S.nPeek)}
 const heardEl=$('#heard');let finals='';
 let hcapT=0;function hcapSet(txt,warn){const c=$('#hcap');if(!c||store.get('hcapOff'))return;if(!S.running){c.hidden=true;return}c.hidden=false;c.classList.toggle('w',!!warn);c.textContent=txt;clearTimeout(hcapT);hcapT=setTimeout(()=>c.hidden=true,6000)}
-function heard(t,partial){if(t)hcapSet('يُسمع: '+String(t).trim().split(/\s+/).slice(-7).join(' '));if(!t&&!partial){finals='';heardEl.textContent='ما يُسمع من تلاوتك يظهر هنا.';return}
+function heard(t,partial){if(t)HEARD.t=String(t).trim();if(t)hcapSet('يُسمع: '+String(t).trim().split(/\s+/).slice(-7).join(' '));if(!t&&!partial){finals='';heardEl.textContent='ما يُسمع من تلاوتك يظهر هنا.';return}
  if(!partial){finals=(finals+' '+t).trim().split(/\s+/).slice(-18).join(' ');heardEl.textContent=finals}
  else{heardEl.textContent='';const b=document.createElement('b');b.textContent=finals+' ';heardEl.append(b,document.createTextNode(t))}}
 
 /* ---------- speech engines ---------- */
 const micBtn=$('#micBtn'),micLbl=$('#micLbl'),engNote=$('#engNote');
 let eng=null;
+// تنبيه دائم بالأوضاع التي تغيّر سلوك المايكروفون، حتى لا تُفعَّل خطأً فيُظن التطبيق معطّلًا
+function mchips(){const el=$('#mchips');if(!el)return;const L=[];
+ if($('#talqin')&&$('#talqin').checked)L.push(['tq','التلقين مفعّل','يتوقف المايكروفون بعد كل آية ليقرأ الشيخ التالية']);
+ if(typeof UI!=='undefined'&&UI.blind)L.push(['bl','وضع المكفوفين مفعّل','يتوقف المايكروفون لحظة بعد كل آية للإعلان']);
+ el.innerHTML=L.map(([k,t,d])=>`<span class="mkchip" title="${d}"><b>${t}</b><button class="x" data-mc="${k}" aria-label="أطفئ ${t.replace(' مفعّل','')}">أطفئه</button></span>`).join('');el.hidden=!L.length;
+ el.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>{if(b.dataset.mc==='tq'){$('#talqin').checked=false;toast('أُطفئ التلقين، ويمكنك تفعيله من «الاستماع» في القائمة')}else{$('#oBlind').checked=false;$('#oBlind').onchange();toast('أُطفئ وضع المكفوفين، ويمكنك تفعيله من الإعدادات')}mchips()})}
+let mcWarned=false;function mcWarn(){if(mcWarned)return;const t=$('#talqin')&&$('#talqin').checked,b=typeof UI!=='undefined'&&UI.blind;if(!t&&!b)return;mcWarned=true;
+ setTimeout(()=>toast0((t?'التلقين مفعّل: ':'وضع المكفوفين مفعّل: ')+'سيتوقف المايكروفون بعد كل آية ثم يعود. إن لم تقصد ذلك فاضغط «أطفئه» في أعلى المصحف.',7000),900)}
 // صوت بدء الاستماع وانتهائه يصدره المتصفح في أندرويد ولا يمكن إيقافه، فنعرّف به المستخدم مرة واحدة
 function beepTip(){if(!/Android/i.test(navigator.userAgent)||store.get('beepTip',0))return;store.set('beepTip',1);
  const m='الصوت القصير الذي تسمعه عند بدء الاستماع وانتهائه من المتصفح نفسه، ومعناه أن المايكروفون يعمل أو توقف، وليس تنبيهًا على خطأ. أما تنبيه الخطأ فهو النبرة التي اخترتها في الإعدادات.';setTimeout(()=>{toast0(m,9000);try{if(UI.blind)say(m)}catch(e){}},700)}
@@ -1384,7 +1431,7 @@ async function initEngine(){
 {const o=$('#oHcap');o.checked=!store.get('hcapOff');o.onchange=()=>{store.set('hcapOff',o.checked?0:1);if(!o.checked)$('#hcap').hidden=true}}
 $('#hcap').onclick=()=>{store.set('hcapOff',1);$('#hcap').hidden=true;toast('أُخفي شريط ما يُسمع. تعيده من الإعدادات: «إظهار ما يسمعه التطبيق»');$('#oHcap').checked=false};
 micBtn.addEventListener('click',()=>{unlockAudio();if(HOLD.on)HOLD.mic=false;if(!eng){micHelp('unsupported');return}
- if(S.done)restart();if(S.running){eng.stop();micUI(false)}else{S.uttBase=S.pos;engNote.className='note';eng.start()}});
+ if(S.done)restart();if(S.running){eng.stop();micUI(false)}else{S.uttBase=S.pos;engNote.className='note';eng.start();mcWarn()}});
 let wl;async function wake(on){try{if(on&&navigator.wakeLock&&!wl)wl=await navigator.wakeLock.request('screen');if(!on&&wl){wl.release();wl=null}}catch(e){}}
 
 /* ---------- recording ---------- */
@@ -1415,6 +1462,7 @@ aud.addEventListener('ended',()=>{if(!PQ)return;PQ.left--;if(PQ.left>0){aud.curr
  if(AY[k].g1>=S.g1){stopPlay();return}playFrom(k+1)});
 function stopPlay(){PQ=null;aud.pause();showPlaying(null);for(const g in wEl)paint(+g);micHold(false)}
 function onProgress(){if(PQ&&PQ.wait!=null&&S.pos>AY[PQ.wait].g1){const k=PQ.wait;PQ.wait=null;if(eng&&S.running)eng.stop();if(AY[k].g1<S.g1)setTimeout(()=>playFrom(k+1),500);else PQ=null}}
+$('#talqin').addEventListener('change',()=>{mchips();if($('#talqin').checked)toast0('التلقين: يقرأ الشيخ الآية، ثم يُفتح المايكروفون لتعيدها من حفظك، ثم يتوقف ليقرأ الشيخ التي بعدها. ويظهر تنبيه «التلقين مفعّل» أعلى المصحف ما دام مفعّلًا.',7000)});
 $('#playBtn').addEventListener('click',()=>{if(!D)return;if($('#talqin').checked&&!eng){toast('التلقين يحتاج التعرف على الصوت')}playFrom(GW[Math.min(S.pos,S.g1)].ay)});
 $('#stopPlay').addEventListener('click',stopPlay);
 
@@ -1603,7 +1651,7 @@ if(!standalone()&&!IN_ART)$('#instBtn').hidden=false;// يظهر لكل من ل�
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.then(c=>{if(c&&c.outcome==='accepted')$('#instBtn').hidden=true}).finally(()=>{instEvt=null})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=57,APP_LABEL='1.57',APP_NOTES=["تعريف بصوت بدء الاستماع وانتهائه في أندرويد: يصدر من المتصفح لا من التطبيق، وليس تنبيهًا على خطأ (يظهر مرة واحدة، وفي الدليل)", "إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم ومطويته في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
+const APP_BUILD=63,APP_LABEL='1.63',APP_NOTES=["إصلاح: لا يُظهر التطبيق الكلمة التالية قبل أن تتمّ قراءتها؛ فالكلمة التي بدأتها ولم تُتمّها تنتظر حتى تُتمّها", "الضاد: صار التطبيق يقبلها إذا التقطها المتعرّف ظاءً أو طاءً أو دالًا (مثل «ولقد ضل» تُسمع «طل»)، في كل كلمات القرآن", "«أخطأ التطبيق في سماعي»: تعدّل بنفسك الصورة التي يقبلها التطبيق، وتراجع ما قبلته وتحذفه", "تنبيه: «تعاهُد» نسخة تجريبية، فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة", "جديد: «أخطأ التطبيق في سماعي»: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، فترى ما سمعه منك، وتلغي احتسابها، ويقبلها جهازك مستقبلًا، وتبلّغ المطوّر ليصلحه للجميع", "إصلاح: كلمات الإدغام مثل «كِدتَّ» و«عَبَدتُّم» و«أَحَطتُ» لم تعد تُعدّ خطأً حين يلتقطها المتعرّف كما تُنطق", "تنبيه دائم أعلى المصحف إذا كان «التلقين» أو «وضع المكفوفين» مفعّلًا، مع زر لإطفائه بضغطة، وتأكيد قبل تفعيل وضع المكفوفين من الإعدادات", "تعريف بصوت بدء الاستماع وانتهائه في أندرويد: يصدر من المتصفح لا من التطبيق، وليس تنبيهًا على خطأ (يظهر مرة واحدة، وفي الدليل)", "إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم ومطويته في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -2161,10 +2209,10 @@ function uiApply(){const r=document.documentElement;r.dataset.skin=UI.skin;if(UI
 function uiSave(){store.set('ui',UI);uiApply()}
 [['oSkin','skin'],['oLay','lay'],['oFs','fs']].forEach(([id,k])=>{const el=$('#'+id);el.value=UI[k];el.onchange=()=>{UI[k]=el.value;uiSave()}});
 $('#skipBlind').onclick=()=>{if(!UI.blind){$('#oBlind').checked=true;$('#oBlind').onchange()}else say('وضع المكفوفين مفعّل. اضغط علامة الاستفهام لسماع الاختصارات، وحرف W لمعرفة موضعك');$('#skipBlind').textContent=UI.blind?'وضع المكفوفين مفعّل. علامة الاستفهام: الاختصارات، وW: موضعك':''};if(UI.blind)$('#skipBlind').textContent='وضع المكفوفين مفعّل. علامة الاستفهام: الاختصارات، وW: موضعك';
-$('#oBlind').checked=UI.blind;$('#oBlind').onchange=()=>{UI.blind=$('#oBlind').checked;if(UI.blind){set.alert=true;store.set('set',set)}uiSave();say(UI.blind?'فُعّل وضع المكفوفين: تُعلَن المواضع والأخطاء، وزر «كلمة» يُسمعك الكلمة بصوت القارئ.':'أُطفئ وضع المكفوفين')};
+$('#oBlind').checked=UI.blind;$('#oBlind').onchange=e=>{if(e&&e.isTrusted&&$('#oBlind').checked&&!confirm('وضع المكفوفين مخصّص لمن يستعمل قارئ الشاشة (TalkBack أو VoiceOver).\n\nفيه يُعلَن موضعك وأخطاؤك بالصوت، ويتوقف المايكروفون لحظةً بعد كل آية حتى لا يلتقط صوت الإعلان، ثم يعود.\n\nهل تريد تفعيله؟')){$('#oBlind').checked=false;return}UI.blind=$('#oBlind').checked;mchips();if(UI.blind){set.alert=true;store.set('set',set)}uiSave();say(UI.blind?'فُعّل وضع المكفوفين: تُعلَن المواضع والأخطاء، وزر «كلمة» يُسمعك الكلمة بصوت القارئ.':'أُطفئ وضع المكفوفين')};
 $('#oCalm').checked=UI.calm;$('#oCalm').onchange=()=>{UI.calm=$('#oCalm').checked;uiSave()};
 $('#kbHelp').onclick=()=>{close('setDlg');open('kbDlg')};
-uiApply();
+uiApply();setTimeout(mchips,0);
 /* ---------- سهولة الوصول: الإعلانات الصوتية، وإسماع الكلمة، واختصارات لوحة المفاتيح ---------- */
 let sayT=0;function say(t,urgent){const el=urgent?$('#srAlert'):$('#srLive');el.textContent='';setTimeout(()=>el.textContent=t,30);
  // في وضع المكفوفين يُوقف الاستماع لحظة حتى لا يلتقط المايكروفون صوت قارئ الشاشة
@@ -2255,6 +2303,40 @@ $('#coEnd').onclick=coEnd;
 $('#coSkip').onclick=()=>{if(!CO.on)return;coAud.pause();if(eng&&S.running)eng.stop();CO.inCum=false;coNext()};
 $('#coAgain').onclick=()=>{if(!CO.on)return;coAud.pause();if(eng&&S.running)eng.stop();if(CO.mode==='teach'||coSet.way!=='self'){CO.lc=0;coListen()}else coRecite()};
 
+/* ---------- أخطأ التطبيق في سماعي: بلاغ وتعلّم على الجهاز ---------- */
+const HEARD={t:''};let MIS=[];
+const misBest=(h,k)=>{let b='',bs=-1;for(const x of toks(h||'')){const r=ratio(x,k);if(r>bs){bs=r;b=x}}return b};
+function misNote(g){const W=GW[g];if(!W)return;const A=AY[W.ay];const h=HEARD.t;MIS=MIS.filter(x=>x.g!==g);MIS.unshift({g,s:A.s,a:A.a,w:W.t,k:W.k,h,tok:misBest(h,W.k),d:Date.now()});MIS=MIS.slice(0,10);
+ const b=$('#misB');if(!b)return;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,8000)}
+// كلمات قبلها المستخدم على جهازه: «سورة:آية:مفتاح» ← صور سُمعت
+const ALI=store.get('alias',{});
+function aliasOk(t,k){const L=ALI[k];return !!(L&&L.includes(t))}
+function misAliShow(){const L=Object.entries(ALI).flatMap(([k,a])=>a.map(t=>[k,t]));$('#misAliN').textContent=AR(L.length);
+ $('#misAliL').innerHTML=L.length?L.map(([k,t])=>`<div class="row" style="justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0"><span>«${H(k)}» يقبلها إذا سمع «${H(t)}»</span><button class="btn sm" data-ak="${H(k)}" data-at="${H(t)}">احذف</button></div>`).join(''):'<p class="note">لا شيء بعد.</p>';
+ $$('#misAliL [data-ak]').forEach(b=>b.onclick=()=>{const k=b.dataset.ak;ALI[k]=(ALI[k]||[]).filter(x=>x!==b.dataset.at);if(!ALI[k].length)delete ALI[k];store.set('alias',ALI);misAliShow();toast('حُذفت، فصار التطبيق ينبّه عليها كما كان')})}
+function misOpen(){drawerOpen(false);misAliShow();$('#misB').hidden=true;const L=$('#misList');
+ if(!MIS.length){L.innerHTML='<p class="note">لم ينبّهك التطبيق على كلمة في هذه الجلسة. إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟» الذي يظهر بعدها مباشرة، أو افتح هذه النافذة من القائمة.</p>';$('#misAcc').disabled=true}
+ else{$('#misAcc').disabled=false;L.innerHTML=MIS.map((x,i)=>`<label class="misit"><input type="checkbox" data-i="${i}" ${i===0?'checked':''}><span><span class="w">${x.w}</span> <small class="note">(${H(clean(D.suras[x.s-1][0]))} ${AR(x.a)})</small><br><span class="h">سمع التطبيق: «${H(x.h||'لا شيء')}»</span><br><span class="h">يقبلها إذا سمعها: <input class="mistok" data-i="${i}" value="${H(x.tok||'')}" aria-label="الصورة التي يقبلها التطبيق لهذه الكلمة" style="width:7em;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit"></span></span></label>`).join('')}
+ $('#misMsg').textContent='';open('misDlg')}
+const misSel=()=>$$('#misList input:checked').map(c=>MIS[+c.dataset.i]).filter(Boolean);
+function misText(){const L=misSel();if(!L.length)return ''; return 'بلاغ من «تعاهُد»: أخطأ التطبيق في سماعي\n'+L.map(x=>`- ${clean(D.suras[x.s-1][0])} ${x.a}: الكلمة «${x.w}»، سمع التطبيق: «${x.h||'لا شيء'}»`).join('\n')+`\nالمتصفح: ${/SamsungBrowser/.test(navigator.userAgent)?'سامسونج':/CriOS|Chrome/.test(navigator.userAgent)?'كروم':/Safari/.test(navigator.userAgent)?'سفاري':'آخر'} — ${/Android/.test(navigator.userAgent)?'أندرويد':/iPhone|iPad/.test(navigator.userAgent)?'آيفون':'حاسب'}${' — الإصدار '+APP_LABEL}`}
+$('#misAcc').onclick=()=>{const L=misSel();if(!L.length){toast('حدّد كلمة أولًا');return}let n=0;
+ for(const x of L){const ed=$('.mistok[data-i="'+MIS.indexOf(x)+'"]');const t=ed?toks(ed.value).join(''):x.tok;if(t&&t!==x.k&&t.length>=2){(ALI[x.k]=ALI[x.k]||[]);if(!ALI[x.k].includes(t)){ALI[x.k].push(t);n++}}
+  if(S.st&&x.g>=S.g0&&x.g<=S.g1&&(S.fl[x.g]&1)){S.fl[x.g]&=~1;S.nErr=Math.max(0,S.nErr-1);S.errs=S.errs.filter(e=>e.g!==x.g);if(S.st[x.g]===3)S.st[x.g]=2;paint(x.g);if(S.pos===x.g){S.st[x.g]=2;S.pos=x.g+1;S.uttBase=S.pos;paint(x.g)}}}
+ store.set('alias',ALI);misAliShow();updStats();toast(n?'سيقبل التطبيق هذه الكلمات على جهازك من الآن، وأُلغي احتسابها خطأً':'أُلغي احتسابها خطأً');$('#misMsg').textContent='وأرسل البلاغ للمطوّر ليصلحه للجميع، فما تقبله هنا يبقى على جهازك وحده.'};
+const misSend=async u=>{const t=misText();if(!t){toast('حدّد كلمة أولًا');return}try{await navigator.clipboard.writeText(t)}catch(e){}extOpen(u(t))};
+$('#misWa').onclick=()=>misSend(t=>'https://wa.me/'+TSC.wa+'?text='+encodeURIComponent(t));
+$('#misTg').onclick=()=>misSend(t=>'https://t.me/'+TSC.tg+'?text='+encodeURIComponent(t));
+$('#misCp').onclick=async()=>{const t=misText();if(!t){toast('حدّد كلمة أولًا');return}try{await navigator.clipboard.writeText(t);toast('نُسخ البلاغ')}catch(e){$('#misMsg').textContent=t}};
+$('#misFb').onclick=()=>{const t=misText();if(!t){toast('حدّد كلمة أولًا');return}close('misDlg');if(!fbOn()){toast('صفحة الآراء غير متاحة هنا، فأرسل البلاغ بواتساب أو تيليجرام');return}const f=$('#fbSug');f.value=(f.value?f.value+'\n\n':'')+t;fbOpen();setTimeout(()=>f.scrollIntoView({block:'center'}),200)};
+$('#misB').onclick=misOpen;$('#misBtn').onclick=misOpen;
+// تنبيه النسخة التجريبية: يظهر أول مرة، ثم مرة كل أسبوعين، ومتى ضغط «نسخة تجريبية» في القائمة
+function betaOpen(){drawerOpen(false);store.set('betaT',Date.now());open('betaDlg')}
+$('#betaOk').onclick=()=>close('betaDlg');$('#betaMis').onclick=()=>{close('betaDlg');misOpen()};
+$('#betaFb').onclick=()=>{close('betaDlg');if(fbOn())fbOpen();else extOpen('https://wa.me/'+TSC.wa+'?text='+encodeURIComponent('ملاحظة على تطبيق «تعاهُد»: '))};
+$('#betaWa').onclick=()=>{close('betaDlg');extOpen('https://wa.me/'+TSC.wa+'?text='+encodeURIComponent('السلام عليكم، ملاحظة على تطبيق «تعاهُد» (الإصدار '+APP_LABEL+'): '))};
+$$('.betal').forEach(e=>{e.setAttribute('role','button');e.tabIndex=0;e.onclick=betaOpen});
+setTimeout(()=>{const t=store.get('betaT',0);if(IN_ART||S.running||$('.dlg.open'))return;if(!t||Date.now()-t>14*864e5)betaOpen()},2600);
 /* ---------- اقرأ وأرسل للتصحيح ---------- */
 // الدالة open() في التطبيق تحجب window.open، فنفتح الروابط الخارجية برابط مؤقت
 function extOpen(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
@@ -2613,6 +2695,7 @@ const TIPS=[
  ['علّمني القراءة','يقرأ الشيخ الآية ثم تقرؤها أنت، ويبيّن لك التطبيق الكلمة التي أخطأت فيها.',()=>coOpen('coSecTeach')],
  ['الثيمات والكرات العائمة','غيّر شكل التطبيق من الإعدادات: ستة ثيمات، وكرات عائمة للأدوات بدل القائمة.',()=>{open('setDlg');setTimeout(()=>$('#oSkin').focus(),60)}],
  ['مسابقة الحفظ','تحدّي اليوم: خمسة أسئلة جديدة كل يوم، وسابق نفسك أو أهلك وأصحابك، وأرسل رمز التحدي لغيرك ليجيب عن الأسئلة نفسها.',()=>cmpOpen()],
+ ['أخطأ التطبيق في سماعي؟','إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»: ترى ما سمعه منك، وتلغيه، وتبلّغ المطوّر ليصلحه للجميع.',()=>misOpen()],
  ['اقرأ وأرسل للتصحيح','سجّل قراءتك لمقطع وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بتصحيح أخطائك ونصائحه.',()=>tsOpen()],
  ['أسهل طريقة للحفظ','مختصر كتاب «أسهل طريقة لحفظ القرآن الكريم» للشيخ د. عبدالمحسن القاسم: احفظ الآية عشرين مرة، واربطها بما قبلها عشرًا.',()=>hmOpen()],
  ['بصمة الصوت','اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه.',()=>vpOpen()],
@@ -2893,8 +2976,11 @@ const HELP=[
 [null,'','موضع التوقف والختمات','من زر «موضعي وختماتي»: تابع من حيث وقفت، أو راجع الصفحات السابقة بأخطائها، أو راجع مواضع أخطائك مكررًا كل آية العدد الذي تختاره.'],
 [null,'','الختمات المتعددة ومقارنة الإنجاز','من «موضعي وختماتي» ← «ختمة جديدة»: اختر النوع: حفظ (تسميع من حفظك)، أو قراءة نظرًا، أو تعلّم مع الشيخ (يقرأ الآية ثم تقرؤها). ثم الاسم، ولون العلامة، ومن أي سورة إلى أي سورة (فتكون ختمة للمصحف كله أو لجزء عمّ مثلًا)، وتاريخ البداية، وتاريخ الهدف أو مدة جاهزة (أسبوع، شهر، شهران...)، فيحسب لك الوِرد اليومي بالصفحات. لك ما شئت من الختمات معًا، ولكل واحدة علامة بلونها في المصحف. وفي بطاقة كل ختمة: شريط الإنجاز وعليه خط يبيّن موضعك حسب الخطة، ونسبتك والمتوقع اليوم، وهل أنت متقدّم أو متأخر وبكم صفحة، والمطلوب يوميًا لتختم في موعدك، وتاريخ الختم المتوقع بمعدلك. و«الرسم والمقارنة» يرسم إنجازك يومًا بيوم مقابل الخطة. و«مقارنة الإنجاز» يقارن كل ختماتك في جدول. والمكتملة تُحفظ مع تاريخ ختمها ومدتها، وهل خُتمت قبل الموعد أو بعده. وختماتك السابقة نُقلت كما هي.'],
 [null,'','المتشابهات من الأعلى','بعد كل آية ينزل من أعلى الشاشة لسان أخضر فيه عدد متشابهاتها. اضغطه فتنسحب لوحة المتشابهات إلى الأسفل، واضغط «طيّ» أو اللسان مرة أخرى فترجع.'],
+[null,'','المايكروفون يتوقف بعد كل آية؟','إذا رأيت المايكروفون يتوقف بعد كل آية ثم يعود فانظر أعلى المصحف: إن ظهر «التلقين مفعّل» أو «وضع المكفوفين مفعّل» فهذا سببه، فالتلقين يوقفه ليقرأ الشيخ الآية التالية، ووضع المكفوفين يوقفه لحظة ليُعلن إتمام الآية. اضغط «أطفئه» بجانبه إن لم تقصده. وإن لم يظهر شيء منهما فهو المتصفح نفسه في أندرويد: يُغلق المايكروفون إذا سكتَّ بين الآيتين، ويعيده التطبيق فورًا فلا يضيع شيء من قراءتك.'],
+[null,'','نسخة تجريبية، فساهم معنا','«تعاهُد» ما زال تحت التجربة، ولا بد أن تقع فيه أخطاء: في السماع، أو في الحساب، أو في الواجهة. فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، وإذا وجدت خللًا أو خطرت لك ميزة فأخبرنا. جزاك الله خيرًا. ومن القائمة اضغط «نسخة تجريبية» بجانب اسم التطبيق لتصل إلى البلاغ والمراسلة.'],
+[null,'','أخطأ التطبيق في سماعي','إذا نبّهك التطبيق على كلمة قرأتها صحيحة، يظهر بعدها زر «قرأتُها صحيحة؟» بضع ثوانٍ، أو افتح «أخطأ التطبيق في سماعي» من القائمة. فيها آخر الكلمات التي نُبّهت عليها، ومع كل كلمة ما سمعه التطبيق منك. وكيف تعرف أن التطبيق أخطأ؟ انظر إلى شريط «يُسمع» فوق زر التسميع: إن كان فيه كلمة غير التي قرأتها فالمتعرّف أخطأ السماع (ويكثر في الإدغام والإخفاء)، وإن كان فيه الكلمة الصحيحة ومع ذلك نبّهك فالخطأ في مقارنة التطبيق، وإن لم يظهر شيء فالمايكروفون لم يسمعك. حدّد الكلمات التي قرأتها صحيحة ثم: «اقبل المحدَّد على جهازي» فيلغي احتسابها خطأً ويقبلها مستقبلًا بالصورة نفسها، وأرسل البلاغ للمطوّر بواتساب أو تيليجرام أو ضمن تقييمك للتطبيق، ليصلحه للجميع. فبلاغك يحسّن التطبيق لك ولغيرك.'],
 [null,'','صوت بدء الاستماع وانتهائه','في أندرويد يُصدر المتصفح صوتًا قصيرًا كلما بدأ المايكروفون الاستماع أو توقف. هذا الصوت من المتصفح نفسه (كروم أو سامسونج)، يصدر في كل موقع يستعمل التعرّف على الصوت، ومعناه أن المايكروفون يعمل أو توقف، وليس تنبيهًا على خطأ في قراءتك؛ فتنبيه الخطأ هو النبرة التي تختارها في الإعدادات. ولا يمكن إيقافه من التطبيق ولا من إعدادات الجوال، وخفض صوت الوسائط يُخفي معه صوت الشيخ. ويتكرر إذا سكتَّ طويلًا أثناء التسميع، لأن المتصفح يُغلق المايكروفون بعد الصمت فيعيد التطبيق تشغيله؛ فاقرأ متصلًا ما استطعت يقلَّ تكراره. وفي «علّمني القراءة» و«ساعدني في الحفظ» يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ، فلا يتداخل الصوت مع تلاوته.'],
-[null,'','دقة التعرّف','يطلب التطبيق من المتصفح عدة احتمالات لكل جملة تقرؤها، ثم يختار أقربها إلى آيتك، فتقل التنبيهات على كلمات قرأتها صحيحة. ويتسامح التطبيق في الفروق الصغيرة في النطق، إلا واو العطف وفاءه: فإسقاطهما أو زيادتهما (كأن تقرأ «لقد» مكان «ولقد») خطأ يُنبَّه عليه، في أول الآية أو أثنائها. وفي القراءة نظرًا إن انتقلت إلى موضع آخر في المقطع وقرأت منه ثلاث كلمات متتالية، تابعك التطبيق إليه.'],
+[null,'','دقة التعرّف','يقبل التطبيق الضاد إذا كتبها المتعرّف ظاءً أو طاءً أو دالًا أو ذالًا («ضل» تُسمع «ظل» أو «طل»)، لأن التطبيق يراجع الحفظ لا مخارج الحروف؛ ومخارج الحروف تُصحَّح بـ«اقرأ وأرسل للتصحيح». ويطلب التطبيق من المتصفح عدة احتمالات لكل جملة تقرؤها، ثم يختار أقربها إلى آيتك، فتقل التنبيهات على كلمات قرأتها صحيحة. ويقبل التطبيق الكلمة كما تُنطق بالإدغام، كـ«كِدتَّ» تُنطق «كِتَّ»، و«عَبَدتُّم» «عَبَتُّم»، و«أَحَطتُ» «أَحَطُّ»، فلا تُعدّ خطأً إذا التقطها المتعرّف كما سمعها. ويتسامح التطبيق في الفروق الصغيرة في النطق، إلا واو العطف وفاءه: فإسقاطهما أو زيادتهما (كأن تقرأ «لقد» مكان «ولقد») خطأ يُنبَّه عليه، في أول الآية أو أثنائها. وفي القراءة نظرًا إن انتقلت إلى موضع آخر في المقطع وقرأت منه ثلاث كلمات متتالية، تابعك التطبيق إليه.'],
 [null,'','ماذا يحدث عند الخطأ؟','إذا قرأت كلمة خطأً أو تجاوزت كلمات لم يُكشف شيء ولم يتقدم موضعك، بل يُسمع صوت الخطأ (تختار نوعه من الإعدادات) ويهتز الجوال. فإن تكرر الخطأ في الموضع نفسه ٣ مرات ظهرت لك الكلمة الصحيحة باللون البرتقالي مع رنين قصير صاعد، فتكمل منها. وتُسجَّل الأخطاء في التقرير والسجل دون أن تُلوَّن الصفحة بالأحمر. كل ذلك قابل للتغيير من الإعدادات.'],
 [null,'','الإعادة للتذكّر والبدء من قبل المقطع','إذا توقفت عند كلمة فأعد ما قبلها لتتذكر: كلمة أو كلمتين أو من أول الآية، ولا يُعدّ ذلك خطأً، ولا يُحسب وقته سكوتًا. ويمكنك أن تبدأ التسميع من أول الآية أو من الآية التي قبل المقطع إذا قبح البدء من موضعه أو عسر، فيتابعك التطبيق حتى تبلغ المقطع ثم يبدأ العدّ. وإنما يُعدّ خطأً ما خالف المصحف عند موضعك.'],
 [null,'','إذا توقفت','إذا سكتّ ٨ ثوانٍ دون أن تتقدم عُدّ ذلك ترددًا، فيُسمع التنبيه ويُحسب ضمن الثلاث. ويمكنك قبل ذلك أن تضغط «أظهر الكلمة»، أو تنظر إلى السطر أو نصف الوجه أو الوجه.'],
@@ -2922,6 +3008,7 @@ const HELP=[
 ['#coFixBtn','c','ثبّت حفظي','إذا أخطأت في آية أو ذُكِّرت فيها أثناء التسميع، لم تنتقل إلى ما بعدها حتى تكرر الآية أو الوجه كاملًا العدد الذي تكتبه (والمنصوح به عشرون)، ويظهر في الأعلى عدّاد التكرار.'],
 ['#coTeachBtn','c','علّمني القراءة','يقرأ الشيخ الآية، ثم تقرؤها أنت من المصحف، فيقارن التطبيق قراءتك بنص الآية ويبيّن الكلمة التي أخطأت فيها، ويعيد الشيخ الآية حتى تصح قراءتك.'],
 ['#cmpBtn','c','مسابقة الحفظ','سابق نفسك أو غيرك: «تحدّي اليوم» خمسة أسئلة جديدة كل يوم، ومسابقة تختار نطاقها وأنواع أسئلتها (أكمل بصوتك، أين وردت الآية، بماذا خُتمت) وعدد أسئلتها، لمتسابق واحد أو أكثر يتناوبون على الجهاز، وفي آخرها ترتيب ونقاط ورمز تحدٍّ ترسله لغيرك ليجيب عن الأسئلة نفسها.'],
+['#misBtn','c','أخطأ التطبيق في سماعي','إذا نبّهك التطبيق على كلمة قرأتها صحيحة: ترى ما سمعه منك، وتلغي احتسابها خطأً، ويقبلها جهازك مستقبلًا، وترسل بلاغًا للمطوّر ليصلحه للجميع.'],
 ['#tsBtn','c','اقرأ وأرسل للتصحيح','تسجّل قراءتك للمقطع المختار صوتًا أو فيديو (خمس دقائق على الأكثر)، وترسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح. للرجال والصبيان والبنات دون سبع سنوات حاليًا.'],
 ['#hmBtn','c','أسهل طريقة للحفظ','مختصر كتاب الشيخ د. عبدالمحسن القاسم في طريقة الحفظ والمراجعة والإتقان، مع بيانات الكتاب، وزر يطبّق الطريقة في «ساعدني في الحفظ».'],
 ['#vpBtn','c','بصمة الصوت','يسجّل صوتك وأنت تقرأ، ويقترح عليك أقرب القرّاء إلى طبقة صوتك لتتدرب معه، ويجعله شيخك بضغطة.'],
