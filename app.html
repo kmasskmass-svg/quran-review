@@ -1355,18 +1355,20 @@ const micBtn=$('#micBtn'),micLbl=$('#micLbl'),engNote=$('#engNote');
 let eng=null;
 function micUI(on){S.running=on;micBtn.classList.toggle('on',on);micLbl.textContent=on?(set.mode==='nazar'&&!T.on?'إيقاف القراءة':'إيقاف التسميع'):(set.mode==='nazar'&&!T.on?'ابدأ القراءة':'ابدأ التسميع');if(on){S.lastProg=Date.now();wake(true)}else{wake(false);saveSess()}}
 function makeWebSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
- let rec=null,want=false,fin=new Set(),fails=0;
+ let rec=null,want=false,fin=new Set(),fails=0,live=false,endWait=[];
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let t0=0;function mk(){t0=Date.now();rec=new SR();fin=new Set();pfReset();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=isIOS?1:5;
    // تُعالج كل نتيجة نهائية مرة واحدة، فسفاري قد يعيد إرسال النتائج السابقة
    rec.onresult=e=>{fails=0;let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){if(fin.has(i))continue;fin.add(i);onFinal(r[0].transcript,r)}else it+=r[0].transcript+' '}onPartial(it)};
    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;setTimeout(()=>micHelp(e.error==='not-allowed'?'denied':'service'),50);engNote.textContent='لم يُسمح باستخدام المايكروفون. اسمح به من إعدادات المتصفح، أو استعمل التسميع اليدوي.';engNote.className='note warn'}};
    // عند انقطاع الاستماع يُعاد بنسخة جديدة (أثبت في سفاري)، فإن تكرر الفشل نُبّه القارئ
-   rec.onend=()=>{if(!want){micUI(false);return}if(Date.now()-t0>1500)fails=0;if(++fails===6){hcapSet('⚠ المتعرّف على الصوت يتعثر، تأكد من الاتصال بالإنترنت',true)}
-    setTimeout(()=>{if(!want)return;try{mk();rec.start()}catch(e){}},isIOS?120:0)};}
+   rec.onend=()=>{live=false;const ws=endWait;endWait=[];ws.forEach(f=>f());if(!want){micUI(false);return}if(Date.now()-t0>1500)fails=0;if(++fails===6){hcapSet('⚠ المتعرّف على الصوت يتعثر، تأكد من الاتصال بالإنترنت',true)}
+    setTimeout(()=>{if(!want)return;try{mk();rec.start();live=true}catch(e){}},isIOS?120:0)};}
  const E={kind:'web',start(){want=true;fails=0;mk();
-   try{rec.start();micUI(true);recStart()}catch(e){micUI(false)}},
-  stop(){want=false;try{rec&&rec.stop()}catch(e){}micUI(false);recStop()}};
+   try{rec.start();live=true;micUI(true);recStart()}catch(e){micUI(false)}},
+  stop(hard){want=false;try{rec&&(hard?rec.abort():rec.stop())}catch(e){}micUI(false);recStop()},
+  // يُنتظر انغلاق المايكروفون فعلًا قبل تشغيل الشيخ؛ فأندرويد يخفض صوت التلاوة ما دام المتعرّف يعمل
+  idle(){return new Promise(r=>{if(!live)return r();endWait.push(r);setTimeout(r,1500)})}};
  return E}
 async function makeDictation(){try{const d=await claude.use('dictation');if(!d)return null;
  d.onPartial(({text})=>onPartial(text));d.onFinal(({text})=>onFinal(text));
@@ -1598,7 +1600,7 @@ if(!standalone()&&!IN_ART)$('#instBtn').hidden=false;// يظهر لكل من ل�
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.then(c=>{if(c&&c.outcome==='accepted')$('#instBtn').hidden=true}).finally(()=>{instEvt=null})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=55,APP_LABEL='1.55',APP_NOTES=["إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم ومطويته في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
+const APP_BUILD=56,APP_LABEL='1.56',APP_NOTES=["إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم ومطويته في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -2205,15 +2207,25 @@ function coBar(t){$('#coTxt').innerHTML=t;$('#coBar').hidden=!CO.on;if(UI.blind)
 function coShow(g0,g1,visible,label){setRange(g0,g1,label);if(visible){for(let g=g0;g<=g1;g++)S.st[g]=2;S.pos=g0;S.uttBase=g0;render()}}
 function coAya(k){if(!CO.on)return;CO.k=k;if(CO.kh)khTrack(CO.kh,AY[k].g0);CO.lc=0;CO.rc=0;CO.tries=0;CO.inCum=false;CO.log[k]=CO.log[k]||{reps:0,err:0,listen:0};
  if(CO.mode==='teach'||coSet.way!=='self')coListen();else coRecite()}
-function coListen(){const k=CO.k,A=AY[k];CO.phase='listen';clearTimeout(CO.rt);if(eng&&S.running)eng.stop();setMode(CO.mode==='teach'?'nazar':'hifz');
+// نهاية الصوت الفعلية في ملف الآية (بعض الملفات كالحصري المعلّم فيها سكتة طويلة بعد الآية)
+const VEND={};
+function coVend(url){if(url in VEND)return;VEND[url]=0;fetch(url).then(r=>r.arrayBuffer()).then(b=>{const A=window.AudioContext||window.webkitAudioContext;const c=new A();return c.decodeAudioData(b).then(ab=>{try{c.close()}catch(e){}return ab})}).then(ab=>{const x=ab.getChannelData(0),sr=ab.sampleRate,W=Math.round(sr*.05);let pk=0;for(let i=0;i<x.length;i+=8)pk=Math.max(pk,Math.abs(x[i]));const th=Math.max(.012,pk*.06);let last=0;
+ for(let i=0;i+W<=x.length;i+=W){let e=0;for(let j=i;j<i+W;j+=4)e+=x[j]*x[j];if(Math.sqrt(e/(W/4))>th)last=(i+W)/sr}VEND[url]=last>0.5?last:0}).catch(()=>{})}
+const coUrl=k=>{const A=AY[k];return `https://everyayah.com/data/${set.reciter}/${String(A.s).padStart(3,'0')}${String(A.a).padStart(3,'0')}.mp3`};
+function coListen(){const k=CO.k,A=AY[k];CO.phase='listen';clearTimeout(CO.rt);const tok=CO.tok=(CO.tok||0)+1;if(eng&&S.running)eng.stop(true);
+ setMode(CO.mode==='teach'?'nazar':'hifz');
  coShow(A.g0,A.g1,true,(CO.mode==='teach'?'علّمني القراءة: ':'الحفظ: ')+coRef(k));
  const L=CO.mode==='teach'?1:coSet.L;CO.lc++;CO.log[k].listen++;
  coBar(`${CO.mode==='teach'?'علّمني القراءة':'ساعدني في الحفظ'} — <b>${coRef(k)}</b>: استمع إلى الشيخ${L>1?' ('+AR(CO.lc)+' من '+AR(L)+')':''}`);
  for(let g=A.g0;g<=A.g1;g++)wEl[g]&&wEl[g].classList.add('pl');
- coAud.src=`https://everyayah.com/data/${set.reciter}/${String(A.s).padStart(3,'0')}${String(A.a).padStart(3,'0')}.mp3`;coAud.playbackRate=+set.rate;
- coAud.onended=()=>{if(!CO.on)return;if(CO.mode!=='teach'&&CO.lc<coSet.L){setTimeout(coListen,400);return}
-  if(CO.mode!=='teach'&&coSet.way==='sheikh'){coNext();return}setTimeout(coRecite,500)};
- coAud.play().catch(()=>{toast('تعذر تشغيل صوت الشيخ؛ تحقق من الاتصال');coBar('تعذر تشغيل صوت الشيخ. اضغط «أعد» للمحاولة، أو «التالي».')})}
+ const url=coUrl(k);coVend(url);if(k<CO.a1)coVend(coUrl(k+1));
+ let done=false;const fin=()=>{if(done||tok!==CO.tok||!CO.on||CO.phase!=='listen')return;done=true;coAud.ontimeupdate=null;
+  if(CO.mode!=='teach'&&CO.lc<coSet.L){setTimeout(coListen,400);return}
+  if(CO.mode!=='teach'&&coSet.way==='sheikh'){coNext();return}setTimeout(coRecite,300)};
+ coAud.onended=fin;coAud.ontimeupdate=()=>{const ve=VEND[url];if(ve&&coAud.currentTime>=ve+.35){coAud.pause();fin()}};
+ const go=()=>{if(tok!==CO.tok||!CO.on)return;coAud.src=url;coAud.playbackRate=+set.rate;
+  coAud.play().catch(()=>{toast('تعذر تشغيل صوت الشيخ؛ تحقق من الاتصال');coBar('تعذر تشغيل صوت الشيخ. اضغط «أعد» للمحاولة، أو «التالي».')})};
+ (eng&&eng.idle?eng.idle():Promise.resolve()).then(()=>setTimeout(go,250))}
 function coRecite(range){const k=CO.k;const g0=range?AY[CO.a0].g0:AY[k].g0,g1=AY[k].g1;coAud.pause();CO.phase='wait';
  setMode(CO.mode==='teach'?'nazar':'hifz');coShow(g0,g1,false,(CO.mode==='teach'?'اقرأ: ':range?'اربط: ':'سمّع: ')+(range?coRef(CO.a0)+' – '+coRef(k):coRef(k)));
  const R_=CO.mode==='teach'?1:coSet.R;
@@ -2221,7 +2233,7 @@ function coRecite(range){const k=CO.k;const g0=range?AY[CO.a0].g0:AY[k].g0,g1=AY
  clearTimeout(CO.rt);CO.rt=setTimeout(()=>{if(!CO.on||CO.phase!=='wait')return;CO.phase='recite';S.lastProg=Date.now();S.reAct=Date.now();if(eng&&!S.running){S.uttBase=S.pos;try{eng.start()}catch(e){}}},350);// مهلة قصيرة بعد صوت الشيخ حتى لا يلتقطه المايكروفون
  if(!eng)toast('التعرف على الصوت غير متاح، فاضغط «التالي» إذا انتهيت')}
 function coDone(){// انتهى تسميع أو قراءة
- CO.phase='wait';if(eng&&S.running)eng.stop();
+ CO.phase='wait';if(eng&&S.running)eng.stop(true);
  const k=CO.k;let err=0;const bad=[];for(let g=S.g0;g<=S.g1;g++)if((S.fl[g]&1)||S.st[g]===3){err++;if(GW[g].ay===k)bad.push(GW[g].t)}
  if(CO.inCum){CO.inCum=false;coNext();return}
  CO.log[k].reps++;CO.log[k].err+=err;
@@ -2231,7 +2243,7 @@ function coDone(){// انتهى تسميع أو قراءة
  if(coSet.cum&&k>CO.a0){CO.inCum=true;toast('اربطها بما قبلها');setTimeout(()=>coRecite(true),700);return}
  setTimeout(coNext,600)}
 function coNext(){if(!CO.on)return;if(CO.k>=CO.a1){if(CO.kh){const id=CO.kh;CO.kh=null;khDone(id)}coEnd();return}coAya(CO.k+1)}
-function coEnd(){if(!CO.on)return;CO.on=false;CO.phase='';clearTimeout(CO.rt);CO.kh=null;coAud.pause();if(eng&&S.running)eng.stop();$('#coBar').hidden=true;
+function coEnd(){if(!CO.on)return;CO.on=false;CO.phase='';clearTimeout(CO.rt);coAud.ontimeupdate=null;CO.tok=(CO.tok||0)+1;CO.kh=null;coAud.pause();if(eng&&S.running)eng.stop();$('#coBar').hidden=true;
  const ks=Object.keys(CO.log).map(Number).sort((a,b)=>a-b);const tot=ks.reduce((a,k)=>a+CO.log[k].reps,0);
  $('#coRT').textContent=CO.mode==='teach'?'انتهى درس القراءة':'انتهت جلسة الحفظ';
  $('#coResB').innerHTML=`<p>${H(CO.label||'')}: ${AR(ks.length)} ${ks.length>2&&ks.length<11?'آيات':'آية'}${CO.mode==='mem'?'، و'+AR(tot)+(tot>=3&&tot<=10?' تسميعات':' تسميعًا'):''}.</p><table class="cotbl"><tr><th>الآية</th><th>${CO.mode==='teach'?'القراءات':'التسميع'}</th><th>الأخطاء والتذكير</th></tr>${ks.map(k=>`<tr><td>${H(coRef(k))}</td><td>${AR(CO.log[k].reps)}</td><td>${AR(CO.log[k].err)}</td></tr>`).join('')}</table><p class="note">الآيات التي كثرت فيها الأخطاء أعد حفظها أو قراءتها، أو فعّل «ثبّت حفظي».</p>`;
