@@ -154,6 +154,13 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 .nshow{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 26px}.nf{margin:0;text-align:center}.nf img{display:block;border-radius:16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);border:2px solid rgba(240,207,122,.55);height:auto}.nf.p img{width:min(200px,40vw)}.nf.l img{width:min(420px,86vw)}.nf figcaption{margin-top:8px;font-size:14px;opacity:.9}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:1000px;margin:0 auto 22px}.nc{background:rgba(255,255,255,.08);border:1px solid rgba(240,207,122,.35);border-radius:14px;padding:14px}.nc b{color:#f0cf7a;font-size:17px}.nc p{margin:6px 0 0;line-height:1.8;font-size:15px}
 .btn.ghost2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.stepsec{padding:48px 0;background:var(--tint)}.stepsec h2{text-align:center;font-size:clamp(24px,4vw,34px);margin:0 0 8px}.stepsec .lead{text-align:center;max-width:720px;margin:0 auto 22px;line-height:1.9;font-size:17px}
+.stps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;counter-reset:s}
+.stp{margin:0;position:relative;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:12px;box-shadow:0 10px 24px -16px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.stp img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(0,0,0,.08);aspect-ratio:432/935;object-fit:cover;object-position:top}
+.stp .sn{position:absolute;top:-10px;inset-inline-start:-6px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:1}
+.stp h3{margin:10px 0 4px;font-size:18px;color:#0b3b2f}.stp p{margin:0;line-height:1.8;font-size:15px}
+@media (max-width:560px){.stps{grid-template-columns:1fr 1fr;gap:12px}.stp{padding:8px}.stp h3{font-size:16px}.stp p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -193,7 +200,28 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
    <div class="nc"><b>🎙️ ختمتي بصوتي</b><p>سجّل القرآن آية آية حتى تكتمل لك ختمة كاملة بصوتك الحقيقي، واجعل صوتك هو الشيخ في الحفظ والتلقين.</p></div>
    <div class="nc"><b>📏 الحجم بين يديك</b><p>يقدّر لك التطبيق مدة المقطع وحجمه قبل صنعه: نحو ٤ ميغابايت للدقيقة بالصوت، ونحو ١٢ ميغابايت بالكاميرا، فتختار نطاقًا يناسب واتساب.</p></div>
   </div>
-  <div class="cta" style="justify-content:center"><a class="btn gold" href="app.html">جرّبها الآن</a><a class="btn ghost2" href="#t-video">شرحها بالصور</a></div>
+  <div class="cta" style="justify-content:center"><a class="btn gold" href="app.html">جرّبها الآن</a><a class="btn ghost2" href="#steps">الخطوات بالصور</a></div>
+ </div>
+</section>
+
+<section class="stepsec" id="steps" aria-labelledby="stepsH">
+ <div class="wrap">
+  <h2 id="stepsH">ختمتي بصوتي ومقطع الفيديو: خطوة خطوة</h2>
+  <p class="lead">من فتح الميزة إلى إرسال المقطع، في إحدى عشرة خطوة بالصور. والتسجيل يعمل في رابط التطبيق في المتصفح على الجوال والحاسب.</p>
+  <div class="stps">
+   <figure class="stp"><span class="sn">١</span><img src="st01.webp" alt="الخطوة ١: افتح «ختمتي بصوتي»" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>افتح «ختمتي بصوتي»</h3><p>من القائمة، فهي أول زر فيها بعلامة «جديد». أو من الكرة العائمة 🎙️، أو من «موضعي وختماتي».</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٢</span><img src="st02.webp" alt="الخطوة ٢: اقرأ «كيف تعمل؟»" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>اقرأ «كيف تعمل؟»</h3><p>في أعلى النافذة شرح كامل خطوة خطوة، يُفتح وحده أول مرة: التسجيل، والاستماع، والمقطع، والحجم.</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٣</span><img src="st03.webp" alt="الخطوة ٣: اختر النطاق والخيارات" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>اختر النطاق والخيارات</h3><p>الكل أو جزء أو حزب أو سورة أو وجه أو آيات. وفعّل إن شئت الانتقال التلقائي ومدة السكوت، أو التسجيل بالكاميرا. ثم «ابدأ التسجيل».</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٤</span><img src="st04.webp" alt="الخطوة ٤: سجّل آية آية" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>سجّل آية آية</h3><p>تظهر الصفحة والآية التي تسجّلها بارزة، وفي الأعلى شريط أحمر بالوقت. اقرأها ثم «حفظتها، التالية»، أو «أعد الآية»، أو «السابقة»، أو «إنهاء».</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٥</span><img src="st05.webp" alt="الخطوة ٥: أو دعه ينتقل وحده" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>أو دعه ينتقل وحده</h3><p>بزر «تلقائي»: اقرأ الآية ثم اسكت، فيعدّ لك «تنتقل بعد…» ثم يحفظها ويبدأ التالية دون ضغط.</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٦</span><img src="st06.webp" alt="الخطوة ٦: أو سجّل بالكاميرا" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>أو سجّل بالكاميرا</h3><p>تظهر صورتك في زاوية الشاشة وأنت تقرأ، وتُحفظ كل آية فيديو. حجمه نحو ٥ ميغابايت للدقيقة، فاجعله للسور القصيرة.</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٧</span><img src="st07.webp" alt="الخطوة ٧: استمع بصوتك" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>استمع بصوتك</h3><p>«استمع بصوتي» يشغّل ما سجّلته متتابعًا والآية بارزة. وفعّل «اجعل صوتي هو الشيخ» ليُسمع صوتك في الحفظ والتلقين.</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٨</span><img src="st08.webp" alt="الخطوة ٨: اصنع مقطعًا: اختر شكله" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>اصنع مقطعًا: اختر شكله</h3><p>«اصنع مقطعًا من هذا النطاق»: المقاس والخلفية واسم السورة والبسملة واسم القارئ، مع معاينة فورية وتقدير المدة والحجم.</p></figcaption></figure>
+   <figure class="stp"><span class="sn">٩</span><img src="st09.webp" alt="الخطوة ٩: يُصنع بمدة التلاوة" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>يُصنع بمدة التلاوة</h3><p>تظهر كل آية بخط المصحف في أثناء تلاوتها، وتسمعها. أبقِ الشاشة مفتوحة حتى ينتهي.</p></figcaption></figure>
+   <figure class="stp"><span class="sn">١٠</span><img src="st10.webp" alt="الخطوة ١٠: شاركه أو احفظه" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>شاركه أو احفظه</h3><p>شاهده، ثم «شارك المقطع» إلى واتساب وغيره، أو «احفظه في جهازي».</p></figcaption></figure>
+   <figure class="stp"><span class="sn">١١</span><img src="st11.webp" alt="الخطوة ١١: أكمل كل يوم" width="432" height="935" loading="lazy" decoding="async"><figcaption><h3>أكمل كل يوم</h3><p>كلما فتحت التطبيق رأيت فوق المصحف نسبتك من المصحف، وزر «أكمل» يبدأ التسجيل من حيث توقفت بضغطة واحدة.</p></figcaption></figure>
+  </div>
+  <div class="cta" style="justify-content:center;margin-top:18px"><a class="btn gold" href="app.html">ابدأ ختمتك بصوتك</a></div>
  </div>
 </section>
 
