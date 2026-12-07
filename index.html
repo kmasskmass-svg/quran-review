@@ -147,6 +147,13 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 .tr.rev .ph2{transform:rotate(4deg)}
 @media(max-width:820px){.tr,.tr.rev{grid-template-columns:minmax(0,1fr);padding:40px 0}.tr.rev .tx{order:1}.tr.rev .shots{order:2}.ph{width:min(270px,58vw)}.ph2{width:min(220px,44vw);margin-inline-start:-14vw;margin-top:50px}}
 .newtag{display:inline-block;background:#c0392b;color:#fff;font-size:.72em;border-radius:99px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+.hnew{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 14px 6px 6px;text-decoration:none;font-weight:600;margin-bottom:10px;animation:hn 2.4s ease-in-out infinite}.hnew span{background:#e53935;color:#fff;border-radius:99px;padding:2px 10px;font-size:.85em}@keyframes hn{50%{box-shadow:0 0 0 6px rgba(229,57,53,.18)}}@media (prefers-reduced-motion:reduce){.hnew{animation:none}}
+.newsec{background:linear-gradient(160deg,#0b3b2f,#145c48 55%,#3a2a10);color:#fbf3df;padding:54px 0;position:relative;overflow:hidden}
+.newsec .nhead{text-align:center;max-width:760px;margin:0 auto 26px}.newsec h2{font-size:clamp(26px,4.5vw,40px);margin:8px 0;color:#fff}.newsec .nhead p{font-size:18px;line-height:1.9;opacity:.95}
+.nbadge{display:inline-block;background:#e53935;color:#fff;border-radius:99px;padding:3px 16px;font-weight:700;letter-spacing:.5px}
+.nshow{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0 26px}.nf{margin:0;text-align:center}.nf img{display:block;border-radius:16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);border:2px solid rgba(240,207,122,.55);height:auto}.nf.p img{width:min(200px,40vw)}.nf.l img{width:min(420px,86vw)}.nf figcaption{margin-top:8px;font-size:14px;opacity:.9}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:1000px;margin:0 auto 22px}.nc{background:rgba(255,255,255,.08);border:1px solid rgba(240,207,122,.35);border-radius:14px;padding:14px}.nc b{color:#f0cf7a;font-size:17px}.nc p{margin:6px 0 0;line-height:1.8;font-size:15px}
+.btn.ghost2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -156,6 +163,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
  <div class="wrap">
   <div>
    <div class="brand"><svg class="star" style="color:var(--goldL)"><use href="#st"/></svg>تطبيق ويب مجاني لحفّاظ القرآن الكريم</div>
+   <a class="hnew" href="#new"><span>جديد</span> اصنع من تلاوتك مقطع فيديو ←</a>
    <h1>تعاهُد</h1>
    <p class="tag2">حفظ وتسميع وقراءة ومتشابهات بخط المصحف</p>
    <p class="sub">اقرأ من حفظك، فيظهر لك المصحف كلمةً كلمة كلما قرأت، وينبّهك إذا أخطأت أو توقفت. واقرأ نظرًا، واختبر نفسك، وراجع المتشابهات.</p>
@@ -170,6 +178,24 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
    <div class="tag t2"><i></i>تلميح بالكلمة التالية</div></div>
  </div>
 </header>
+
+<section class="newsec" id="new" aria-labelledby="newH">
+ <div class="wrap">
+  <div class="nhead"><span class="nbadge">جديد</span><h2 id="newH">اصنع من تلاوتك مقطع فيديو</h2><p>سجّل القرآن بصوتك في «ختمتي بصوتي»، ثم اصنع بضغطة مقطعًا تظهر فيه الآيات بخط المصحف مع صوتك، وأرسله في واتساب أو انشره.</p></div>
+  <div class="nshow">
+   <figure class="nf p"><img src="vxf1.webp" alt="إطار من مقطع طولي: سورة الإخلاص بخط المصحف على خلفية خضراء" width="405" height="720" loading="lazy"><figcaption>طولي للجوال والحالات</figcaption></figure>
+   <figure class="nf l"><img src="vxf2.webp" alt="إطار من مقطع عرضي: الآية الثانية من سورة الملك على خلفية ليلية" width="720" height="405" loading="lazy"><figcaption>عرضي ليوتيوب والحاسب</figcaption></figure>
+   <figure class="nf p"><img src="vxf3.webp" alt="إطار من مقطع طولي بخلفية ورقية: سورة العصر" width="405" height="720" loading="lazy"><figcaption>خمس خلفيات تختار منها</figcaption></figure>
+  </div>
+  <div class="ngrid">
+   <div class="nc"><b>🎬 مقطع من صوتك</b><p>كل آية تظهر في أثناء تلاوتها، والآية الطويلة تتقلب صفحاتها مع التلاوة. مع اسم السورة والبسملة واسم القارئ إن شئت، ويُختم بـ«صدق الله العظيم».</p></div>
+   <div class="nc"><b>📹 أو بالكاميرا</b><p>سجّل آياتك بالفيديو، فتظهر صورتك في المقطع والآية مكتوبة فوقها. حجمه أكبر، فاجعله للسور القصيرة.</p></div>
+   <div class="nc"><b>🎙️ ختمتي بصوتي</b><p>سجّل القرآن آية آية حتى تكتمل لك ختمة كاملة بصوتك الحقيقي، واجعل صوتك هو الشيخ في الحفظ والتلقين.</p></div>
+   <div class="nc"><b>📏 الحجم بين يديك</b><p>يقدّر لك التطبيق مدة المقطع وحجمه قبل صنعه: نحو ٤ ميغابايت للدقيقة بالصوت، ونحو ١٢ ميغابايت بالكاميرا، فتختار نطاقًا يناسب واتساب.</p></div>
+  </div>
+  <div class="cta" style="justify-content:center"><a class="btn gold" href="app.html">جرّبها الآن</a><a class="btn ghost2" href="#t-video">شرحها بالصور</a></div>
+ </div>
+</section>
 
 <section id="how">
  <div class="wrap">
@@ -188,7 +214,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
  <div class="wrap">
   <h2>جولة في التطبيق</h2>
   <p class="lead">لقطات حقيقية من التطبيق على الجوال، لكل ميزة لقطتها.</p>
-  <nav class="tnav" id="tnav" aria-label="الميزات"><a href="#t-tasmee">التسميع</a><a href="#t-report">التقرير</a><a href="#t-nazar">القراءة نظرًا</a><a href="#t-full">ملء الشاشة</a><a href="#t-tafsir">تفسير الآية</a><a href="#t-mut">المتشابهات</a><a href="#t-fawasil">متشابهات الفواصل</a><a href="#t-lessons">دروس التجويد</a><a href="#t-tajweed">تلوين التجويد</a><a href="#t-shuba">حفص وشعبة</a><a href="#t-test">الاختبار</a><a href="#t-myvoice">ختمتي بصوتي</a><a href="#t-kgharib">ختمة الغريب</a><a href="#t-ktafsir">ختمة التفسير</a><a href="#t-khatma">الختمات</a><a href="#t-coach">ساعدني في الحفظ</a><a href="#t-lock">ثبّت حفظي</a><a href="#t-teach">علّمني القراءة</a><a href="#t-tashih">اقرأ وأرسل للتصحيح</a><a href="#t-voice">بصمة الصوت</a><a href="#t-hm">أسهل طريقة للحفظ</a><a href="#t-cmp">مسابقة الحفظ</a><a href="#t-stars">النجوم والتشجيع</a><a href="#t-md">المدارسة</a><a href="#t-themes">الثيمات والكرات العائمة</a><a href="#t-a11y">للمكفوفين وذوي الاحتياجات</a><a href="#t-weak">مراجعة مواضع الأخطاء</a><a href="#t-hist">سجل المراجعة</a><a href="#t-listen">الاستماع والتلقين</a><a href="#t-hcap">يُسمع، ونبرة الخطأ</a><a href="#t-meanings">معاني الكلمات</a><a href="#t-tip">ميزة اليوم وشرح الأزرار</a><a href="#t-install">ثبّته على جوالك</a><a href="#t-stats">الإحصائيات</a><a href="#t-menu">القائمة والإعدادات</a></nav>
+  <nav class="tnav" id="tnav" aria-label="الميزات"><a href="#t-tasmee">التسميع</a><a href="#t-report">التقرير</a><a href="#t-nazar">القراءة نظرًا</a><a href="#t-full">ملء الشاشة</a><a href="#t-tafsir">تفسير الآية</a><a href="#t-mut">المتشابهات</a><a href="#t-fawasil">متشابهات الفواصل</a><a href="#t-lessons">دروس التجويد</a><a href="#t-tajweed">تلوين التجويد</a><a href="#t-shuba">حفص وشعبة</a><a href="#t-test">الاختبار</a><a href="#t-video">مقطع فيديو</a><a href="#t-myvoice">ختمتي بصوتي</a><a href="#t-kgharib">ختمة الغريب</a><a href="#t-ktafsir">ختمة التفسير</a><a href="#t-khatma">الختمات</a><a href="#t-coach">ساعدني في الحفظ</a><a href="#t-lock">ثبّت حفظي</a><a href="#t-teach">علّمني القراءة</a><a href="#t-tashih">اقرأ وأرسل للتصحيح</a><a href="#t-voice">بصمة الصوت</a><a href="#t-hm">أسهل طريقة للحفظ</a><a href="#t-cmp">مسابقة الحفظ</a><a href="#t-stars">النجوم والتشجيع</a><a href="#t-md">المدارسة</a><a href="#t-themes">الثيمات والكرات العائمة</a><a href="#t-a11y">للمكفوفين وذوي الاحتياجات</a><a href="#t-weak">مراجعة مواضع الأخطاء</a><a href="#t-hist">سجل المراجعة</a><a href="#t-listen">الاستماع والتلقين</a><a href="#t-hcap">يُسمع، ونبرة الخطأ</a><a href="#t-meanings">معاني الكلمات</a><a href="#t-tip">ميزة اليوم وشرح الأزرار</a><a href="#t-install">ثبّته على جوالك</a><a href="#t-stats">الإحصائيات</a><a href="#t-menu">القائمة والإعدادات</a></nav>
   <article class="tr" id="t-tasmee">
    <div class="tx"><span class="lab">التسميع</span><h3>تسمّع من حفظك فيظهر المصحف كلمةً كلمة</h3><ul><li>صفحة المصحف كما هي في مصحف المدينة، خمسة عشر سطرًا، وكلماتها مخفية.</li><li>كل كلمة تقرؤها صحيحة تظهر في مكانها من السطر، وتظهر باهتة فور سماعها ثم تثبت.</li><li>إذا أخطأت نبّهك بصوت هادئ تختاره، فإن تكرر الخطأ ظهرت لك الكلمة بلون مميز.</li><li>إذا نسيت فاطّلع على الكلمة أو السطر أو نصف الوجه أو الوجه كاملًا لثوانٍ من الشريط السفلي.</li><li>وإذا رجعت تعيد ما قبل موضعك لتتذكر لم يُعدّ ذلك خطأً.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="tasmee.webp" alt="لقطة من تعاهُد: التسميع" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="peek.webp" alt="لقطة من تعاهُد: التسميع" width="540" height="1169"></div></div>
@@ -237,95 +263,99 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
    <div class="tx"><span class="lab">الختمات</span><h3>ختمات متعددة بأهداف ومقارنة إنجاز</h3><ul><li>لك ما شئت من الختمات: للحفظ، وللقراءة نظرًا، وللتعلّم مع الشيخ، ولغريب الكلمات، وللتفسير، ولكل واحدة اسم ولون علامة.</li><li>تاريخ البداية وتاريخ الهدف، فيحسب لك الوِرد اليومي، ويقارن إنجازك بالخطة: متقدّم أو متأخر وبكم صفحة.</li><li>رسم يومي للإنجاز مقابل الخطة، وجدول يقارن كل ختماتك، وتاريخ ختمك المتوقع بمعدلك.</li><li>ويُحفظ موضع توقفك، وتراجع مواضع أخطائك بعدد التكرار الذي تختاره.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="khatma.webp" alt="لقطة من تعاهُد: الختمات" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="khcmp.webp" alt="لقطة من تعاهُد: الختمات" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-myvoice">
+  <article class="tr" id="t-video">
+   <div class="tx"><span class="lab">مقطع فيديو <b class="newtag">جديد</b></span><h3>تلاوتك مقطعًا بخط المصحف</h3><ul><li>من «ختمتي بصوتي» اختر نطاقًا سجّلته (سورة أو وجهًا أو آيات)، ثم «اصنع مقطعًا من هذا النطاق».</li><li>اختر المقاس: طولي للجوال وحالات واتساب، أو عرضي ليوتيوب، أو مربع. واختر الخلفية من خمس، واسم السورة، والبسملة، واسم القارئ، وعلامة «تعاهُد».</li><li>تظهر كل آية بخط مصحف المدينة في أثناء تلاوتها بصوتك، والآية الطويلة تتقلب صفحاتها مع التلاوة، ويُختم المقطع بـ«صدق الله العظيم».</li><li>وإن سجّلت بالكاميرا ظهرت صورتك والآية فوقها.</li><li>قبل الصنع يبيّن لك مدته وحجمه، وينبّهك إذا كان أكبر مما يقبله واتساب. ثم «شارك المقطع» أو «احفظه في جهازي».</li></ul></div>
+   <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="vxdlg.webp" alt="لقطة من تعاهُد: نافذة صنع المقطع ومعاينته" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="vxf1.webp" alt="إطار من المقطع" width="405" height="720"></div></div>
+  </article>
+  <article class="tr rev" id="t-myvoice">
    <div class="tx"><span class="lab">ختمتي بصوتي <b class="newtag">جديد</b></span><h3>ختمة كاملة بصوتك الحقيقي</h3><ul><li>سجّل القرآن بصوتك آية آية، على مهل وفي أوقات متفرقة، حتى تكتمل لك ختمة كاملة بصوتك. أو سجّل جزءًا أو حزبًا أو سورة أو وجهًا أو آيات.</li><li>تُعلَّم الآية التي تسجّلها، فتقرؤها ثم تضغط «حفظتها، التالية» فيبدأ تسجيل ما بعدها، وتعيد ما لم ترضَ عنه.</li><li>نسبتك من المصحف، وخريطة الأجزاء الثلاثين ملوّنة بقدر ما سجّلت، و«استمع بصوتي» لما سجّلته متتابعًا.</li><li>اجعل صوتك هو الشيخ في «ساعدني في الحفظ» والتلقين والاستماع. التسجيلات على جهازك وحده، ولها نسخة احتياطية تنقلها إلى جهاز آخر.</li><li>وكلما فتحت التطبيق رأيت فوق المصحف شريطًا بنسبة ما سجّلته، وزر «أكمل» يبدأ التسجيل من حيث توقفت بضغطة واحدة.</li><li>تسجيل حقيقي لا توليد، فلا يُنسب إليك حرف لم تقرأه.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="myvoice.webp" alt="لقطة من تعاهُد: ختمتي بصوتي: نسبة ما سجّلته وخريطة الأجزاء" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="myvoice2.webp" alt="لقطة من تعاهُد: تسجيل آية بصوتك" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-kgharib">
+  <article class="tr" id="t-kgharib">
    <div class="tx"><span class="lab">ختمة غريب الكلمات <b class="newtag">جديد</b></span><h3>ختمة تقف بك عند كل غريب</h3><ul><li>ختمة تقرؤها نظرًا، والآيات التي ليس فيها غريب تتتابع.</li><li>إذا جاءت آية فيها غريب ظهرت وحدها، وبهت ما حولها، وسُطّرت كلماتها الغريبة.</li><li>فإذا قرأتها ظهرت معاني كلماتها من «الميسر في غريب القرآن الكريم» الصادر عن مجمع الملك فهد، ثم «التالي».</li><li>تقرأ بالمايكروفون والتطبيق يتابعك، أو تضغط «قرأتها ✓». ولها تاريخ بداية وهدف ومقارنة إنجاز ككل ختمة.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="kgharib.webp" alt="لقطة من تعاهُد: آية فيها غريب تظهر وحدها" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="kgharib2.webp" alt="لقطة من تعاهُد: معاني الكلمات الغريبة بعد قراءة الآية" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-ktafsir">
+  <article class="tr rev" id="t-ktafsir">
    <div class="tx"><span class="lab">ختمة التفسير <b class="newtag">جديد</b></span><h3>ختمة تقرأ فيها وتفهم</h3><ul><li>ختمة تقرؤها آية آية أو وجهًا وجهًا، كما تختار.</li><li>بعد كل آية أو وجه يظهر تفسيره من «التفسير الميسر» الصادر عن مجمع الملك فهد، ثم «التالي».</li><li>«أعد قراءة الآية» إن أردت، و«أوقف الختمة» متى شئت، فيُحفظ موضعك فيها.</li><li>تختارها من «ختمة جديدة» مع الحفظ والقراءة والتعلّم وغريب الكلمات، ولها الوِرد اليومي والرسم ومقارنة الإنجاز.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="ktafsir.webp" alt="لقطة من تعاهُد: تفسير الآية بعد قراءتها" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="ktafsir2.webp" alt="لقطة من تعاهُد: نوع الختمة وطريقة عرض التفسير" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-coach">
+  <article class="tr" id="t-coach">
    <div class="tx"><span class="lab">ساعدني في الحفظ</span><h3>احفظ آية آية مع الشيخ</h3><ul><li>تسمع الآية من الشيخ العدد الذي تكتبه (الافتراضي عشر)، ثم تسمّعها من حفظك والتطبيق يتابعك.</li><li>أو «مع الشيخ فقط» أو «من حفظي فقط»، و«اربط الآيات» لتسمّع بعد كل آية من أول المقطع إليها.</li><li>وفي النهاية جدول بما سمّعته وأخطائك في كل آية.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="coach.webp" alt="لقطة من تعاهُد: ساعدني في الحفظ" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="coachdlg.webp" alt="لقطة من تعاهُد: ساعدني في الحفظ" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-lock">
+  <article class="tr rev" id="t-lock">
    <div class="tx"><span class="lab">ثبّت حفظي</span><h3>لا تنتقل حتى تثبّت ما أخطأت فيه</h3><ul><li>إذا أخطأت في آية أو ذُكِّرت فيها، أعادك التطبيق إلى أولها حتى تكررها العدد الذي تختاره (المنصوح به عشرون).</li><li>ولك أن تكرر الوجه كاملًا بدل الآية، وألا يُحسب التكرار الذي فيه خطأ.</li><li>وعدّاد في الأعلى يبيّن كم بقي.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="lock.webp" alt="لقطة من تعاهُد: ثبّت حفظي" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-teach">
+  <article class="tr" id="t-teach">
    <div class="tx"><span class="lab">علّمني القراءة</span><h3>يقرأ الشيخ ثم تقرأ، ويبيّن لك الخطأ</h3><ul><li>يقرأ الشيخ الآية والمصحف ظاهر، ثم تقرؤها أنت نظرًا.</li><li>يقارن التطبيق قراءتك بنص الآية، ويسمّي الكلمة التي أخطأت فيها، ويعيد الشيخ الآية حتى تصح قراءتك.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="teach.webp" alt="لقطة من تعاهُد: علّمني القراءة" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-tashih">
+  <article class="tr rev" id="t-tashih">
    <div class="tx"><span class="lab">اقرأ وأرسل للتصحيح</span><h3>سجّل قراءتك وأرسلها إلى مُقرئ يصححها</h3><ul><li>تسجّل قراءتك للمقطع صوتًا أو فيديو يظهر فيه الفم (خمس دقائق على الأكثر)، من حفظك أو نظرًا.</li><li>ترسلها إلى المصحّح في واتساب أو تيليجرام مع بياناتها جاهزة، فيرد عليك بمقطع صوتي أو مرئي فيه تصحيح أخطائك ونصائحه.</li><li>لا يحفظ التطبيق تسجيلك ولا يرسله بنفسه. وتُستقبل حاليًا قراءات الرجال والصبيان والبنات دون سبع سنوات.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="tsdlg.webp" alt="لقطة من تعاهُد: اقرأ وأرسل للتصحيح" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="tssend.webp" alt="لقطة من تعاهُد: اقرأ وأرسل للتصحيح" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-voice">
+  <article class="tr" id="t-voice">
    <div class="tx"><span class="lab">بصمة الصوت</span><h3>الشيخ الأقرب إلى صوتك</h3><ul><li>اقرأ الفاتحة، فيقيس التطبيق طبقة صوتك ونبرته وسرعة تلاوتك.</li><li>ويقارنها ببصمات ثلاثة وعشرين قارئًا، فيقترح أقربهم إليك، وتجعله شيخك بضغطة.</li><li>ولا يُحفظ تسجيلك ولا يُرسل إلى أي مكان.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="voice.webp" alt="لقطة من تعاهُد: بصمة الصوت" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-hm">
+  <article class="tr rev" id="t-hm">
    <div class="tx"><span class="lab">أسهل طريقة للحفظ</span><h3>مختصر كتاب الشيخ د. عبدالمحسن القاسم</h3><ul><li>مختصر كتاب «أسهل طريقة لحفظ القرآن الكريم» لإمام المسجد النبوي، مع بيانات الكتاب ورابطه.</li><li>قواعد الحفظ ومقداره، وطريقة حفظ الوجه، وجدول المراجعة، والإتقان، وتحزيب «فمي بشوق».</li><li>وزر يطبّق الطريقة في «ساعدني في الحفظ».</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="hm.webp" alt="لقطة من تعاهُد: أسهل طريقة للحفظ" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="hm2.webp" alt="لقطة من تعاهُد: أسهل طريقة للحفظ" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-cmp">
+  <article class="tr" id="t-cmp">
    <div class="tx"><span class="lab">مسابقة الحفظ</span><h3>تحدّى نفسك وغيرك، ولوحة ترتيب مشتركة</h3><ul><li>تحدّي اليوم: أسئلة جديدة كل يوم بثلاثة مستويات.</li><li>مسابقة مع أهلك وأصحابك على جهاز واحد، أو رمز تحدٍّ ورابط ترسله فيجيب غيرك عن الأسئلة نفسها.</li><li>أسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت. وترسل نتيجتك إلى لوحة الترتيب.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="cmp.webp" alt="لقطة من تعاهُد: مسابقة الحفظ" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="lb.webp" alt="لقطة من تعاهُد: مسابقة الحفظ" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-stars">
+  <article class="tr rev" id="t-stars">
    <div class="tx"><span class="lab">النجوم والتشجيع</span><h3>اختبار ومسابقة فيهما حماس</h3><ul><li>نجمة إلى ثلاث نجوم على كل سؤال، وبطاقة تشجيع تتطاير حولها النجوم، بلا موسيقى ولا نغمات: «ما شاء الله!»، «حفظ متين!»، «أحسنت!».</li><li>🔥 للإجابات الجيدة المتتالية، وتهنئة أثناء التسميع كلما قرأت ١٠ و٢٠ و٣٥ و٥٠ كلمة متتالية بلا خطأ.</li><li>في النتيجة: عدّاد يصعد إلى درجتك، ومطر نجوم إذا تفوقت، ورقمك القياسي في كل سورة أو جزء، ونجوم كل متسابق في ترتيب المسابقة.</li><li>تُقرأ عبارات التشجيع في وضع المكفوفين، ويمكن إيقافها من الإعدادات لمن أراد اختبارًا هادئًا.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="stars.webp" alt="لقطة من تعاهُد: ثلاث نجوم وعبارة «حفظ متين!» بعد سؤال في الاختبار" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="stars2.webp" alt="لقطة من تعاهُد: نتيجة الاختبار بالنجوم والرقم القياسي" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-md">
+  <article class="tr" id="t-md">
    <div class="tx"><span class="lab">المدارسة</span><h3>قراءة بالتناوب على جهاز واحد</h3><ul><li>يقرأ اثنان أو أكثر المقطع بالتناوب: آية آية، أو ثلاثًا، أو خمسًا، أو وجهًا وجهًا.</li><li>يظهر اسم من عليه الدور، ويتابع التطبيق كل واحد، وفي النهاية تقرير لكل مشارك.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="mddlg.webp" alt="لقطة من تعاهُد: المدارسة" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="md.webp" alt="لقطة من تعاهُد: المدارسة" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-themes">
+  <article class="tr rev" id="t-themes">
    <div class="tx"><span class="lab">الثيمات والكرات العائمة</span><h3>ستة ثيمات، والأدوات كرات عائمة</h3><ul><li>المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي.</li><li>والأدوات كرات عائمة تنبثق من زر ذهبي إن شئت، مع تكبير خط الواجهة.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="night.webp" alt="لقطة من تعاهُد: الثيمات والكرات العائمة" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="balls.webp" alt="لقطة من تعاهُد: الثيمات والكرات العائمة" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-a11y">
+  <article class="tr" id="t-a11y">
    <div class="tx"><span class="lab">للمكفوفين وذوي الاحتياجات</span><h3>يصلح للكفيف وضعيف البصر</h3><ul><li>أول ما يصل إليه قارئ الشاشة زرٌّ لتفعيل وضع المكفوفين، فلا يحتاج الكفيف إلى البحث في الإعدادات.</li><li>يعلن قارئ الشاشة موضعك وأخطاءك وخطوات المدرّب، وزر «كلمة» يُسمعك الكلمة بصوت القارئ.</li><li>اختصارات للوحة المفاتيح لكل الأدوات، وثيم التباين العالي، وتكبير الخط.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="skip.webp" alt="لقطة من تعاهُد: للمكفوفين وذوي الاحتياجات" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="kb.webp" alt="لقطة من تعاهُد: للمكفوفين وذوي الاحتياجات" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-weak">
+  <article class="tr rev" id="t-weak">
    <div class="tx"><span class="lab">مراجعة مواضع الأخطاء</span><h3>يجمع ما أخطأت فيه لتراجعه وحده</h3><ul><li>يحفظ التطبيق كل آية أخطأت فيها أو ذُكِّرت فيها، ويعرض عددها.</li><li>تراجعها مكررًا كل آية العدد الذي تختاره، مرتّبة بالأكثر أخطاءً أو بترتيب المصحف، وتُحذف الآية من القائمة إذا أتقنتها.</li><li>وشريط في الأعلى فيه رقم الآية والتكرار، مع «تخطّ الآية» و«إنهاء المراجعة».</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="weak.webp" alt="لقطة من تعاهُد: مراجعة مواضع الأخطاء" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="weakrv.webp" alt="لقطة من تعاهُد: مراجعة مواضع الأخطاء" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-hist">
+  <article class="tr" id="t-hist">
    <div class="tx"><span class="lab">سجل المراجعة</span><h3>جلساتك ومواضع ضعفك محفوظة</h3><ul><li>كل جلسة تسميع أو قراءة تُحفظ بتاريخها ونسبة دقتها وعدد أخطائها، وما لم يكتمل منها.</li><li>وأكثر الآيات أخطاءً في قائمة، تضغط أيًّا منها فتبدأ مراجعتها.</li><li>كل ذلك على جهازك وحده، بلا حساب ولا تسجيل دخول.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="hist.webp" alt="لقطة من تعاهُد: سجل المراجعة" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="stats2.webp" alt="لقطة من تعاهُد: سجل المراجعة" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-listen">
+  <article class="tr rev" id="t-listen">
    <div class="tx"><span class="lab">الاستماع والتلقين</span><h3>٢٣ قارئًا، والتلقين آية آية</h3><ul><li>استمع إلى المقطع بصوت قارئ تختاره، منهم الحصري المعلّم والمنشاوي وعبدالباسط والعفاسي، بالسرعة التي تريد.</li><li>التلقين: يقرأ الشيخ الآية ثم تسمّعها أنت من حفظك، فإذا أتممتها انتقل إلى التي بعدها.</li><li>و«سجّل تلاوتي» يسجّلك أثناء التسميع لتستمع إلى نفسك بعدها.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="listen.webp" alt="لقطة من تعاهُد: الاستماع والتلقين" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-hcap">
+  <article class="tr" id="t-hcap">
    <div class="tx"><span class="lab">يُسمع، ونبرة الخطأ</span><h3>ترى ما يسمعه التطبيق منك</h3><ul><li>شريط «يُسمع» فوق زر التسميع يعرض ما التقطه التطبيق من قراءتك لحظةً بلحظة، فتعرف هل يسمعك بوضوح.</li><li>عند الخطأ تصدر نبرة تختار نوعها (نقرة خشبية، أو قطرة ماء، أو نقرات خفيفة) وقوتها ومدتها، مع اهتزاز إن شئت.</li><li>وتحدد متى تظهر الكلمة بعد الخطأ، ومدة التوقف قبل التنبيه.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="hcap.webp" alt="لقطة من تعاهُد: يُسمع، ونبرة الخطأ" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="sounds.webp" alt="لقطة من تعاهُد: يُسمع، ونبرة الخطأ" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-meanings">
+  <article class="tr rev" id="t-meanings">
    <div class="tx"><span class="lab">معاني الكلمات</span><h3>غريب القرآن وأسباب النزول للمقطع كله</h3><ul><li>من القائمة: معاني الكلمات الغريبة في المقطع الذي تراجعه، وأسباب نزول آياته.</li><li>ويعمل دون اتصال بالإنترنت.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="meanings.webp" alt="لقطة من تعاهُد: معاني الكلمات" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-tip">
+  <article class="tr" id="t-tip">
    <div class="tx"><span class="lab">ميزة اليوم وشرح الأزرار</span><h3>تتعرف على التطبيق شيئًا فشيئًا</h3><ul><li>كل يوم تظهر في أعلى المصحف ميزة واحدة تجرّبها بضغطة.</li><li>و«وضع الشرح» في الدليل: علامة «؟» على كل زر وخيار، تضغطها فيُشرح لك عمله.</li><li>ودليل مفصّل لكل الميزات.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="tip.webp" alt="لقطة من تعاهُد: ميزة اليوم وشرح الأزرار" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-install">
+  <article class="tr rev" id="t-install">
    <div class="tx"><span class="lab">ثبّته على جوالك</span><h3>تطبيق على الشاشة الرئيسية، ويعمل دون اتصال</h3><ul><li>زر «ثبّت التطبيق» يثبّته بضغطة، أو يشرح لك الخطوات بحسب جهازك ومتصفحك: أندرويد، وسامسونج، وآيفون، وهواوي، وشاومي، والحاسب.</li><li>بعد فتحه أول مرة يعمل المصحف والتفسير ومعاني الكلمات دون إنترنت.</li><li>ويُخبرك إذا صدر تحديث جديد.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="inst.webp" alt="لقطة من تعاهُد: ثبّته على جوالك" width="540" height="1169"></div></div>
   </article>
-  <article class="tr rev" id="t-stats">
+  <article class="tr" id="t-stats">
    <div class="tx"><span class="lab">الإحصائيات</span><h3>إحصائيات المصحف وإحصائياتك</h3><ul><li>بنية المصحف، والسور الأكثر متشابهات، والفواصل، وأوائل الآيات وحروفها.</li><li>وحاسبة لخطة الحفظ أو المراجعة، وإحصائيات مراجعتك أنت.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="stats2.webp" alt="لقطة من تعاهُد: الإحصائيات" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="stats.webp" alt="لقطة من تعاهُد: الإحصائيات" width="540" height="1169"></div></div>
   </article>
-  <article class="tr" id="t-menu">
+  <article class="tr rev" id="t-menu">
    <div class="tx"><span class="lab">القائمة والإعدادات</span><h3>كل الأدوات في قائمة جانبية أو كرات عائمة، والواجهة للمصحف</h3><ul><li>زر الخطوط في الأعلى يفتح القائمة: المقطع، والاختبار، والدروس، والتفسير، والإحصائيات، والسجل، والدليل.</li><li>وتضبط في الإعدادات دقة المطابقة، وصوت التنبيه وقوته ومدته، وعدد التنبيهات قبل ظهور الكلمة.</li><li>ولكل زر علامة «؟» تشرح عمله، ودليل كامل يجمعها.</li></ul></div>
    <div class="shots"><div class="ph"><img loading="lazy" decoding="async" src="drawer.webp" alt="لقطة من تعاهُد: القائمة والإعدادات" width="540" height="1169"></div><div class="ph ph2"><img loading="lazy" decoding="async" src="settings.webp" alt="لقطة من تعاهُد: القائمة والإعدادات" width="540" height="1169"></div></div>
   </article>
@@ -446,6 +476,7 @@ const F=[
 ['أحكام التجويد','تتلوّن الغنة والإخفاء والإدغام والإقلاب والقلقلة والمدود وما لا يُنطق، من علامات ضبط مصحف المدينة نفسه، مع شرح كل حكم بلمسه.'],
 ['خلاف شعبة لحفص','تُعلَّم مواضع خلاف شعبة على صفحات حفص، وتلمس الكلمة فترى رسمها في الروايتين بخط مجمع الملك فهد، مع قائمة المواضع لكل سورة.'],
 ['الإحصائيات','أضعف صفحاتك ونوع أخطائك، وصفحات كل سورة وجزء مع حاسبة لخطط الختم والحفظ، والآيات المكررة والمتشابهة في كلمة، والفواصل، وأوائل الأرباع، والآيات بحسب حرفها الأول.'],
+['مقطع فيديو من تلاوتك','اصنع من تسجيلاتك مقطعًا تظهر فيه الآيات بخط المصحف مع صوتك، أو بالكاميرا، وأرسله في واتساب.'],
 ['ختمتي بصوتي','سجّل القرآن بصوتك آية آية حتى تكتمل لك ختمة كاملة بصوتك، واستمع إليها، واجعل صوتك هو الشيخ في الحفظ والتلقين.'],
 ['ختمة غريب الكلمات','آية فيها غريب تظهر وحدها، فإذا قرأتها ظهرت معاني كلماتها من «الميسر في غريب القرآن الكريم».'],
 ['ختمة التفسير','آية آية أو وجهًا وجهًا، وبعد القراءة يظهر التفسير من «التفسير الميسر».'],
