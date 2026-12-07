@@ -632,5 +632,6 @@ catch(e){L_.innerHTML='<p class="lead">تعذر تحميل الآراء الآن
 document.querySelectorAll('.fsb').forEach(b=>b.addEventListener('click',async()=>{const a=b.closest('article'),u=B+b.dataset.f+'.html',lab=(a.querySelector('.lab')||{}).textContent.replace('جديد','').trim(),h=(a.querySelector('h3')||{}).textContent,t=lab+': '+h+' — تعاهُد';
  if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(t+'\n'+u);tst('نُسخ رابط الميزة ✓ الصقه حيث شئت')}catch(e){prompt('انسخ الرابط:',u)}}))})();</script>
+<script>if(location.hostname==="kmasskmass-svg.github.io"){var g=document.createElement("script");g.async=1;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://taadud.goatcounter.com/count";document.head.appendChild(g)}</script>
 </body>
 </html>
