@@ -8,5 +8,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  // مكتبة نموذج التلاوة وملفات onnxruntime: من المحفوظ أولًا، لتعمل بلا إنترنت
  if(u.host==='cdn.jsdelivr.net'&&/@huggingface\/transformers|onnxruntime-web/.test(u.pathname)){e.respondWith(caches.open(CX).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));return}
  if(u.origin!==location.origin)return;
+ // ملف النموذج الكبير يحفظه التطبيق بنفسه، فلا نكرره هنا
+ if(u.pathname.includes('/models/'))return;
  e.respondWith(fetch(r).then(res=>{if(res.ok&&!u.pathname.endsWith('version.json')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})
   .catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('app.html'):Response.error()))))});
