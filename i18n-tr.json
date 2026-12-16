@@ -2594,56 +2594,7 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Fâtiha’yı okuyun; uygulama perde, tını ve hızda sesinize en yakın kârileri, onlarla çalışmanız için önerir",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Bölümü tek cihazda sırayla okuyun: ayet ayet veya sayfa sayfa; uygulama herkesi takip eder ve raporunu verir",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Uygulamayı puanlayın, görüş ve önerinizi yazın, başkalarının görüşlerini okuyun",
-"__guide": [
-[
-"Bölüm seçme",
-"Menüyü açıp üstteki bölüm düğmesine dokunun (ör. “Sure Fâtiha 1–7”). Bir sure ve ayetler, sayfalar, cüz veya hizb seçin, sonra “Tekrara başla”."
-],
-[
-"Ezberden okuma",
-"Mushafın üstünde “Ezberden okuma”yı seçin, “Ezberden okumaya başla”ya basın ve mikrofona izin verin. Sayfa gizlenir, kelimeler doğru okudukça görünür. Hata yaparsanız kısa bir uyarı duyarsınız; durursanız uygulama kelimeyi hatırlatır. Düzelttiğiniz hatalar ve hatırlatılan kelimeler oturum raporunda sayılır."
-],
-[
-"Yüzünden okuma",
-"“Yüzünden okuma”yı seçin: sayfa görünür kalır, uygulama sizi kelime kelime takip eder ve hatalarda uyarır."
-],
-[
-"Okurken ipuçları",
-"Alttaki düğmeler: “Kelime” sonraki kelimeyi gösterir; “Satır”, “Yarım” ve “Bir sayfa” metne birkaç saniye bakmanızı sağlar. Bakışlar rapora işlenir."
-],
-[
-"Ayetin meali",
-"Mushafta herhangi bir ayet numarasına dokunun: ayetin dilinizdeki mealini, garip kelimelerinin anlamlarını (Arapça), benzer ayetlerini ve sahihse nüzul sebebini görürsünüz."
-],
-[
-"Kârileri dinleme",
-"Menüden: “Kârileri dinleme”. Kâriyi, tekrar sayısını ve hızı seçin. “Telkin” ile hoca ayeti okur, sonra siz ezberden tekrar edersiniz."
-],
-[
-"Ezberlememe yardım et",
-"Uygulama size ayet ayet öğretir: ayeti hocadan dinlersiniz, uygulama takip ederken ezberden okursunuz ve öncekiyle bağlarsınız."
-],
-[
-"Test ve yarışmalar",
-"“Test” aralıktan rastgele yerler seçip ilk kelimelerini gösterir; ezberden devam eder ve puan alırsınız. “Ezber yarışması”nda günün meydan okuması, tek cihazda yarışma ve arkadaşlarınıza gönderdiğiniz meydan okumalar vardır."
-],
-[
-"Yerim ve hatimlerim",
-"Uygulama yerinizi otomatik kaydeder. Başlangıç tarihi ve hedefle bir hatim (ezber, okuma, öğrenme, meal) oluşturun; uygulama ilerlemenizi planla karşılaştırır."
-],
-[
-"Halkam ve ödevlerim",
-"Öğrenciler hesap açmadan kodla öğretmenlerinin halkasına katılır, sonuçları öğretmene giden süreli ödevleri yapar. Öğretmenler Ayarlar’dan “Öğretmen modu”nu açarak halka, ödev, plan, yoklama, rapor ve belge oluşturur."
-],
-[
-"İnternetsiz düzeltme",
-"Ayarlar’da çevrimiçiyken bir kez “İnternetsiz otomatik düzeltme”yi kurun. Bağlantı kesilirse uygulama ona geçer ve size bildirir."
-],
-[
-"Dil",
-"Dili menünün üstündeki 🌐 çubuğundan değiştirin. Mushaf ve ezberden okuma Arapça olarak kalır."
-]
-],
+"__guide": [["Bölüm seçme", "Menüyü açıp üstteki bölüm düğmesine dokunun (ör. “Sure Fâtiha 1–7”). Bir sure ve ayetler, sayfalar, cüz veya hizb seçin, sonra “Tekrara başla”."], ["Ezberden okuma", "Mushafın üstünde “Ezberden okuma”yı seçin, “Ezberden okumaya başla”ya basın ve mikrofona izin verin. Sayfa gizlenir, kelimeler doğru okudukça görünür. Hata yaparsanız kısa bir uyarı duyarsınız; durursanız uygulama kelimeyi hatırlatır. Düzelttiğiniz hatalar ve hatırlatılan kelimeler oturum raporunda sayılır."], ["Yüzünden okuma", "“Yüzünden okuma”yı seçin: sayfa görünür kalır, uygulama sizi kelime kelime takip eder ve hatalarda uyarır."], ["Okurken ipuçları", "Alttaki düğmeler: “Kelime” sonraki kelimeyi gösterir; “Satır”, “Yarım” ve “Bir sayfa” metne birkaç saniye bakmanızı sağlar. Bakışlar rapora işlenir."], ["Ayetin meali", "Mushafta herhangi bir ayet numarasına dokunun: ayetin dilinizdeki mealini, garip kelimelerinin anlamlarını (Arapça), benzer ayetlerini ve sahihse nüzul sebebini görürsünüz."], ["Kârileri dinleme", "Menüden: “Kârileri dinleme”. Kâriyi, tekrar sayısını ve hızı seçin. “Telkin” ile hoca ayeti okur, sonra siz ezberden tekrar edersiniz."], ["Ezberlememe yardım et", "Uygulama size ayet ayet öğretir: ayeti hocadan dinlersiniz, uygulama takip ederken ezberden okursunuz ve öncekiyle bağlarsınız."], ["Test ve yarışmalar", "“Test” aralıktan rastgele yerler seçip ilk kelimelerini gösterir; ezberden devam eder ve puan alırsınız. “Ezber yarışması”nda günün meydan okuması, tek cihazda yarışma ve arkadaşlarınıza gönderdiğiniz meydan okumalar vardır."], ["Yerim ve hatimlerim", "Uygulama yerinizi otomatik kaydeder. Başlangıç tarihi ve hedefle bir hatim (ezber, okuma, öğrenme, meal) oluşturun; uygulama ilerlemenizi planla karşılaştırır."], ["Halkam ve ödevlerim", "Öğrenciler hesap açmadan kodla öğretmenlerinin halkasına katılır, sonuçları öğretmene giden süreli ödevleri yapar. Öğretmenler Ayarlar’dan “Öğretmen modu”nu açarak halka, ödev, plan, yoklama, rapor ve belge oluşturur."], ["İnternetsiz düzeltme", "Ayarlar’da çevrimiçiyken bir kez “İnternetsiz otomatik düzeltme”yi kurun. Bağlantı kesilirse uygulama ona geçer ve size bildirir."], ["Dil", "Dili menünün üstündeki 🌐 çubuğundan değiştirin. Mushaf ve ezberden okuma Arapça olarak kalır."]],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -3997,5 +3948,44 @@
 "عشرة فصول قصيرة تشرح ميزات تعاهُد كلها: المصحف، والتسميع، وتابع مباشرة، والمراجعة، والتفسير، والنشر، وصوتك، ومع غيرك، وبلا إنترنت، والدليل. اختر فصلًا، أو شاهدها كلها متتابعة.": "Ten short chapters explaining all of Taahud’s features: the mushaf, reciting, follow directly, review, tafsir, sharing, your voice, with others, offline, and the guide. Choose a chapter, or watch them all in sequence.",
 "عشرة فصول قصيرة تشرح ميزات تعاهُد كلها: المصحف، والتسميع، وتابع مباشرة، والمراجعة، والتفسير، والنشر، وصوتك، ومع غيرك، وبلا إنترنت، والدليل. اختر فصلًا، أو شاهدها كلها متتابعة": "Ten short chapters explaining all of Taahud’s features: the mushaf, reciting, follow directly, review, tafsir, sharing, your voice, with others, offline, and the guide. Choose a chapter, or watch them all in sequence",
 "من القائمة أو من أعلى الدليل: «🎬 شرح التطبيق بالفيديو». فيه عشرة فصول قصيرة (نحو ست دقائق كلها) بلقطات حقيقية من التطبيق وشرح مكتوب لكل خطوة: تعاهُد في دقيقة، والتسميع من الحفظ، وتابع مباشرة، وراجع يومك، وافهم ما تقرأ، وانشر آية ولك الأجر، وبصوتك، ومع غيرك، ودائمًا معك، والدليل والمساعدة. اختر فصلًا، و«شغّل الفصل التالي وحده» يكمل الفصول متتابعة. وتحتاج الإنترنت للمشاهدة.": "From the menu or the top of the Guide: “🎬 App video guide”. It has ten short chapters (about six minutes in all) with real screenshots of the app and a written explanation for each step: Taahud in a minute, reciting from memory, follow directly, review your day, understand what you read, share a verse and earn the reward, in your voice, with others, always with you, and guide and help. Choose a chapter; “Play the next chapter automatically” continues through them. Watching needs the internet.",
-"من القائمة أو من أعلى الدليل: «🎬 شرح التطبيق بالفيديو». فيه عشرة فصول قصيرة (نحو ست دقائق كلها) بلقطات حقيقية من التطبيق وشرح مكتوب لكل خطوة: تعاهُد في دقيقة، والتسميع من الحفظ، وتابع مباشرة، وراجع يومك، وافهم ما تقرأ، وانشر آية ولك الأجر، وبصوتك، ومع غيرك، ودائمًا معك، والدليل والمساعدة. اختر فصلًا، و«شغّل الفصل التالي وحده» يكمل الفصول متتابعة. وتحتاج الإنترنت للمشاهدة": "From the menu or the top of the Guide: “🎬 App video guide”. It has ten short chapters (about six minutes in all) with real screenshots of the app and a written explanation for each step: Taahud in a minute, reciting from memory, follow directly, review your day, understand what you read, share a verse and earn the reward, in your voice, with others, always with you, and guide and help. Choose a chapter; “Play the next chapter automatically” continues through them. Watching needs the internet"
+"من القائمة أو من أعلى الدليل: «🎬 شرح التطبيق بالفيديو». فيه عشرة فصول قصيرة (نحو ست دقائق كلها) بلقطات حقيقية من التطبيق وشرح مكتوب لكل خطوة: تعاهُد في دقيقة، والتسميع من الحفظ، وتابع مباشرة، وراجع يومك، وافهم ما تقرأ، وانشر آية ولك الأجر، وبصوتك، ومع غيرك، ودائمًا معك، والدليل والمساعدة. اختر فصلًا، و«شغّل الفصل التالي وحده» يكمل الفصول متتابعة. وتحتاج الإنترنت للمشاهدة": "From the menu or the top of the Guide: “🎬 App video guide”. It has ten short chapters (about six minutes in all) with real screenshots of the app and a written explanation for each step: Taahud in a minute, reciting from memory, follow directly, review your day, understand what you read, share a verse and earn the reward, in your voice, with others, always with you, and guide and help. Choose a chapter; “Play the next chapter automatically” continues through them. Watching needs the internet",
+"الاستدراك لا يُحسب خطأً: إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن تُظهر لك، فلا تُحسب في أخطائك (ويمكن إلغاء ذلك من الإعدادات)": "Self-corrections aren’t counted as mistakes: if you say a wrong word and then correct it yourself before it is shown to you, it isn’t counted among your mistakes (you can turn this off in Settings)",
+"قبول «كعصف المأكول» في سورة الفيل، فالمتعرّف يكتبها بـ«ال»، من بلاغات المستخدمين": "“ka-ʿaṣfin maʾkūl” in Surat al-Fil is now accepted, since the recognizer writes it with “al-”, from users’ reports",
+"في «التسميع» مع اختيار «أزرار التلميح ظاهرة» صارت الصفحة تقف فوق الأزرار، فلا تُغطّى آخر الأسطر": "When reciting with “Hint buttons visible”, the page now stops above the buttons, so the last lines aren’t covered",
+"صفحة «آراء المستخدمين»: يظهر ردّ معدّ التطبيق تحت كل رأي، وتُختصر بلاغات السماع": "“Users’ reviews” page: the app author’s reply appears under each review, and hearing reports are shortened",
+"إذا أخطأتُ ثم صحّحتُ بنفسي فلا يُحسب خطأً": "If I make a mistake and correct it myself, don’t count it",
+"الاستدراك لا يُحسب خطأً": "Self-corrections aren’t mistakes",
+"💚 معدّ التطبيق:": "💚 App author:",
+"💚 معدّ التطبيق": "💚 App author",
+"🛠️ بلاغ عن خطأ في السماع، وصل إلى معدّ التطبيق.": "🛠️ A report of a hearing mistake, received by the app author.",
+"🛠️ بلاغ عن خطأ في السماع، وصل إلى معدّ التطبيق": "🛠️ A report of a hearing mistake, received by the app author",
+"💬 رأيك يهمّنا": "💬 Your opinion matters",
+"دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك.": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others.",
+"دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others",
+"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت.": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before.",
+"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before",
+"مصدر التفسير": "Tefsir kaynağı",
+"المختصر في التفسير": "El-Muhtasar fi’t-Tefsir",
+"التفسير الميسّر (مجمع الملك فهد)": "Et-Tefsîru’l-Müyesser (Kral Fahd Kompleksi)",
+"المختصر في تفسير القرآن الكريم (مركز تفسير)": "Kur’an Tefsirinde el-Muhtasar (Tefsir Merkezi)",
+"خط البيان": "Açıklama yazı tipi",
+"أميري": "Amiri",
+"نسخ": "Nesih",
+"حديث": "Modern",
+"حجم خط البيان": "Açıklama yazı boyutu",
+"ضبط الأسطر من الجانبين (كالكتب)": "Satırları iki yana yasla (kitaplardaki gibi)",
+"خط البيان وحجمه": "Açıklama yazı tipi ve boyutu",
+"المصدر: «المختصر في تفسير القرآن الكريم»، جماعة من علماء التفسير بإشراف مركز تفسير للدراسات القرآنية": "Kaynak: “el-Muhtasar fî Tefsîri’l-Kur’âni’l-Kerîm”, Tefsir Merkezi gözetiminde bir grup tefsir âlimi",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة.": "Açıklama metninin yazı tipini — “Amiri”, “Nesih” veya “Modern” — ve boyutunu seçin: daha küçük, orta veya daha büyük. Ayetler mushaf yazısıyla kalır. “Satırları iki yana yasla”yı açın; satırlar kitaplardaki gibi kenardan kenara uzanır, her paragrafın son satırı hariç.",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة": "Açıklama metninin yazı tipini — “Amiri”, “Nesih” veya “Modern” — ve boyutunu seçin: daha küçük, orta veya daha büyük. Ayetler mushaf yazısıyla kalır. “Satırları iki yana yasla”yı açın; satırlar kitaplardaki gibi kenardan kenara uzanır, her paragrafın son satırı hariç",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره).": "Kral Fahd Kompleksi’nden “et-Tefsîru’l-Müyesser” veya Tefsir Merkezi gözetimindeki “el-Muhtasar” (seçildiğinde bir kez indirilir). Diğer dillerde meal gösterilir.",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره)": "Kral Fahd Kompleksi’nden “et-Tefsîru’l-Müyesser” veya Tefsir Merkezi gözetimindeki “el-Muhtasar” (seçildiğinde bir kez indirilir). Diğer dillerde meal gösterilir",
+"📚 مصدر تفسير ثانٍ: «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية، تختاره من الإعدادات أو من «تنسيق الصفحة» بدل «التفسير الميسّر»، ويتبعه كل ما فيه تفسير": "📚 İkinci tefsir kaynağı: Tefsir Merkezi gözetimindeki “el-Muhtasar”; Ayarlar’dan veya “Sayfa düzeni”nden “et-Tefsîru’l-Müyesser” yerine seçin, tefsir olan her yer ona uyar",
+"🎬 مقطع البيان: الأسطر مضبوطة من الجانبين كالكتب، وتختار خط البيان (أميري أو نسخ أو حديث) وحجمه": "🎬 Açıklama klibi: satırlar kitaplardaki gibi iki yana yaslı; açıklama yazı tipini (Amiri, Nesih veya Modern) ve boyutunu seçersiniz",
+"📚 المختصر في التفسير": "📚 el-Muhtasar fi’t-Tefsir",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة».": "Ayarlar’dan veya “Sayfa düzeni”nden seçilen ikinci tefsir kaynağı.",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "Ayarlar’dan veya “Sayfa düzeni”nden seçilen ikinci tefsir kaynağı",
+"✍️ خط مقطع البيان": "✍️ Açıklama klibi yazı tipi",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "İki yana yaslı satırlar, seçtiğiniz yazı tipi ve boyutla.",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "İki yana yaslı satırlar, seçtiğiniz yazı tipi ve boyutla"
 }
