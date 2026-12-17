@@ -2594,7 +2594,56 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Read Al-Fatihah and the app suggests the reciters closest to your voice in pitch, timbre and speed, to train with",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Read the passage in turns on one device: ayah by ayah or page by page, and the app follows each person and gives them their report",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Rate the app, write your opinion and suggestion, and read others’ opinions",
-"__guide": [["Choosing a passage", "Open the menu and tap the passage button at the top (e.g. “Surah Al-Fatihah 1–7”). Choose a surah and ayahs, pages, a juz or a hizb, then “Start the review”."], ["Recitation from memory", "Choose “Recitation from memory” above the Mushaf, then press “Start reciting” and allow the microphone. The page is hidden and words appear as you recite them correctly. If you make a mistake you hear a short alert; if you stop, the app reminds you of the word. Mistakes you corrected and words you were reminded of are counted in the session report."], ["Reading (looking)", "Choose “Reading (looking)”: the page stays visible, and the app follows you word by word and alerts you to mistakes."], ["Hints while reciting", "The buttons at the bottom: “Word” shows the next word, “Line”, “Half” and “A page” let you glance at the text for a few seconds. Glances are recorded in the report."], ["Meaning of an ayah", "Tap any ayah number in the Mushaf to see the meaning (translation) of the ayah in your language, the meanings of its rare words (Arabic), its similar verses, and its occasion of revelation if authentic."], ["Listening to reciters", "From the menu: “Listening to reciters”. Choose a reciter, the number of repetitions and the speed. With “Prompting”, the Sheikh recites the ayah and then you repeat it from memory."], ["Help me memorize", "The app teaches you ayah by ayah: you hear the ayah from the Sheikh, recite it from memory while the app follows you, and link it with what came before."], ["Test and competitions", "“Test” picks random places in the range and shows their first words; you continue from memory and get a score. “Memorization competition” has today’s challenge, a competition on one device, and challenges you send to friends."], ["My place and khatmas", "The app saves your place automatically. Create a khatma (memorization, reading, learning, meanings) with a start date and a target; the app compares your progress with the plan."], ["My circle and assignments", "Students join their teacher’s circle with a code, without an account, and do timed assignments whose results reach the teacher. Teachers turn on “Teacher mode” in Settings to create circles, assignments, plans, attendance, reports and certificates."], ["Correction without internet", "In Settings, set up “Automatic correction without internet” once while online. If the connection drops, the app switches to it and tells you."], ["Language", "Change the language from the 🌐 bar at the top of the menu. The Mushaf and recitation stay in Arabic as they are."]],
+"__guide": [
+[
+"Choosing a passage",
+"Open the menu and tap the passage button at the top (e.g. “Surah Al-Fatihah 1–7”). Choose a surah and ayahs, pages, a juz or a hizb, then “Start the review”."
+],
+[
+"Recitation from memory",
+"Choose “Recitation from memory” above the Mushaf, then press “Start reciting” and allow the microphone. The page is hidden and words appear as you recite them correctly. If you make a mistake you hear a short alert; if you stop, the app reminds you of the word. Mistakes you corrected and words you were reminded of are counted in the session report."
+],
+[
+"Reading (looking)",
+"Choose “Reading (looking)”: the page stays visible, and the app follows you word by word and alerts you to mistakes."
+],
+[
+"Hints while reciting",
+"The buttons at the bottom: “Word” shows the next word, “Line”, “Half” and “A page” let you glance at the text for a few seconds. Glances are recorded in the report."
+],
+[
+"Meaning of an ayah",
+"Tap any ayah number in the Mushaf to see the meaning (translation) of the ayah in your language, the meanings of its rare words (Arabic), its similar verses, and its occasion of revelation if authentic."
+],
+[
+"Listening to reciters",
+"From the menu: “Listening to reciters”. Choose a reciter, the number of repetitions and the speed. With “Prompting”, the Sheikh recites the ayah and then you repeat it from memory."
+],
+[
+"Help me memorize",
+"The app teaches you ayah by ayah: you hear the ayah from the Sheikh, recite it from memory while the app follows you, and link it with what came before."
+],
+[
+"Test and competitions",
+"“Test” picks random places in the range and shows their first words; you continue from memory and get a score. “Memorization competition” has today’s challenge, a competition on one device, and challenges you send to friends."
+],
+[
+"My place and khatmas",
+"The app saves your place automatically. Create a khatma (memorization, reading, learning, meanings) with a start date and a target; the app compares your progress with the plan."
+],
+[
+"My circle and assignments",
+"Students join their teacher’s circle with a code, without an account, and do timed assignments whose results reach the teacher. Teachers turn on “Teacher mode” in Settings to create circles, assignments, plans, attendance, reports and certificates."
+],
+[
+"Correction without internet",
+"In Settings, set up “Automatic correction without internet” once while online. If the connection drops, the app switches to it and tells you."
+],
+[
+"Language",
+"Change the language from the 🌐 bar at the top of the menu. The Mushaf and recitation stay in Arabic as they are."
+]
+],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -3987,5 +4036,95 @@
 "مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "A second tafsir source, chosen in Settings or “Page format”",
 "✍️ خط مقطع البيان": "✍️ Explanation clip font",
 "أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "Justified lines, with a font and size you choose.",
-"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Justified lines, with a font and size you choose"
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Justified lines, with a font and size you choose",
+"لا يصل إليّ صوت المايك، فلعل تطبيقًا آخر أو مكالمة تستعمله": "No sound is reaching me from the microphone; another app or a call may be using it",
+"لم أسمعك بعد. إن كنت تقرأ فافحص المايك": "I have not heard you yet. If you are reciting, check the microphone",
+"أوقفتُ تسجيل صوتك ليسمعك التطبيق؛ جوالك لا يجمع بينهما. وتصل نتيجتك إلى معلمك بلا تسجيل": "I stopped recording your voice so the app can hear you; your phone cannot do both. Your result reaches your teacher without a recording",
+"أوقفتُ «سجّل تلاوتي» ليسمعك التطبيق؛ جوالك لا يجمع بينهما": "I turned off “Record my recitation” so the app can hear you; your phone cannot do both",
+"«سجّل تلاوتي» لا يعمل مع التسميع في تطبيق الجوال، لأن المايك لا يخدم اثنين معًا": "“Record my recitation” does not work during recitation in the phone app, because the microphone cannot serve both",
+"ابدأ الفحص": "Start the check",
+"أعد الفحص": "Check again",
+"جارٍ الفحص": "Checking",
+"١ من ٢: اقرأ الآن بصوتك المعتاد": "1 of 2: recite now in your usual voice",
+"٢ من ٢: اقرأ الآن هذه الآية": "2 of 2: now recite this ayah",
+"1 من 2: اقرأ الآن بصوتك المعتاد": "1 of 2: recite now in your usual voice",
+"2 من 2: اقرأ الآن هذه الآية": "2 of 2: now recite this ayah",
+"المايك يلتقط صوتك بوضوح": "The microphone picks up your voice clearly",
+"يصل صوتك ضعيفًا": "Your voice comes through faintly",
+"لا يصل من المايك أي صوت": "No sound is coming from the microphone",
+"حولك ضجيج عالٍ يزاحم صوتك": "Loud noise around you is competing with your voice",
+"إذن المايك مرفوض لهذا الموقع": "Microphone permission is denied for this site",
+"لا مايك في هذا الجهاز": "This device has no microphone",
+"المايك مشغول بتطبيق آخر أو مكالمة": "The microphone is in use by another app or a call",
+"متصفحك لا يتعرّف على الكلام": "Your browser does not recognize speech",
+"يفهم التطبيق قراءتك": "The app understands your recitation",
+"يسمعك التطبيق، لكنه لم يفهم قراءتك كما ينبغي": "The app hears you but did not understand your recitation well",
+"لم يفهم المتعرّف شيئًا": "The recognizer understood nothing",
+"قرّب الجوال من فمك، ولا تغطِّ المايك بيدك أو بغطاء الجوال": "Bring the phone closer to your mouth, and do not cover the microphone with your hand or case",
+"افصل سماعة البلوتوث إن كانت متصلة، فقد يُؤخذ الصوت منها": "Disconnect any Bluetooth headset; the sound may be taken from it",
+"ابتعد عن مصدر الصوت، أو استعمل سماعة سلكية فيها مايك": "Move away from the noise, or use a wired headset with a microphone",
+"أنهِ المكالمة، وأغلق ما يستعمل المايك من التطبيقات والصفحات، ثم أعد الفحص": "End the call, close apps and pages that use the microphone, then check again",
+"اسمح بالمايك من إعدادات المتصفح أو الجوال، ثم أعد فتح الصفحة": "Allow the microphone in the browser or phone settings, then reopen the page",
+"افتح التطبيق في سفاري، وفعّل «الإملاء» من إعدادات الآيفون: عام، ثم لوحة المفاتيح": "Open the app in Safari, and turn on “Enable Dictation” in iPhone Settings: General, then Keyboard",
+"افتح التطبيق في كروم، وتأكد أن تطبيق Google محدّث ومسموح له بالمايك": "Open the app in Chrome, and make sure the Google app is up to date and allowed to use the microphone",
+"التصحيح الآن داخل جهازك وهو تقريبي. إن توفّر الإنترنت فهو أدق": "Correction is now on your device and is approximate. Online it is more accurate",
+"إن كان الإنترنت ضعيفًا فجرّب شبكة أخرى": "If the internet is weak, try another network",
+"من الإعدادات اجعل «دقة المطابقة» متساهلة، فيقلّ التنبيه على ما قرأته صحيحًا": "In Settings set “Matching accuracy” to lenient, to get fewer alerts on words you recited correctly",
+"كل شيء على ما يرام. ابدأ التسميع على بركة الله": "All is well. Begin reciting, with Allah’s blessing",
+"جرّب هذا": "Try this",
+"الذي يسمعك الآن": "What is listening to you now",
+"متعرّف الجوال (تطبيق رياحين)": "the phone’s recognizer (Rayaheen app)",
+"متعرّف المتصفح بالإنترنت": "the browser’s online recognizer",
+"افحص المايك": "Check the microphone",
+"في نحو ربع دقيقة تعرف: أيصل صوتك إلى التطبيق؟ وهل يفهم قراءتك؟ ولا يُحفظ من صوتك شيء": "In about fifteen seconds you will know: does your voice reach the app, and does it understand your recitation? None of your voice is saved",
+"انسخ النتيجة لترسلها إلينا": "Copy the result to send it to us",
+"نُسخت النتيجة، فألصقها في رسالتك": "Result copied; paste it into your message",
+"حيّاك الله في «تعاهُد»": "Welcome to Taʿāhud",
+"جرّبه الآن بسورة الفاتحة: تختفي الآيات، ثم تظهر كلمةً كلمة كلما قرأت": "Try it now with Al-Fatihah: the verses disappear, then appear word by word as you recite",
+"سمّع لي الفاتحة": "Listen to my Al-Fatihah",
+"أقرأ من المصحف": "Read from the Mushaf",
+"اختر سورة أخرى": "Choose another surah",
+"المس العين 👁 متى أردت إخفاء الآيات لتسمّع من حفظك": "Tap the eye 👁 whenever you want to hide the verses and recite from memory",
+"احفظ بياناتي": "Save my data",
+"ختماتك وسجلك ومواضع أخطائك وإعداداتك في متصفح هذا الجهاز وحده. فاحفظها في ملف، واستعدها متى غيّرت جوالك أو مُسحت بيانات المتصفح": "Your khatmahs, history, mistakes and settings live only in this device’s browser. Save them to a file, and restore them when you change phones or the browser data is cleared",
+"احفظ نسخة الآن": "Save a copy now",
+"استعد من ملف": "Restore from a file",
+"أو ألصق النسخة نصًّا": "Or paste the copy as text",
+"استعد من النص": "Restore from text",
+"استعدها": "Restore it",
+"لا، دعها": "No, leave it",
+"تراجع عن آخر استعادة": "Undo the last restore",
+"تسجيلات «ختمتي بصوتي» لا تدخل في هذا الملف لكبر حجمها، ولها نسخة مستقلة في نافذتها": "“My khatmah in my voice” recordings are too large for this file; they have their own backup in their window",
+"في هذه النسخة": "In this copy",
+"وفي هذا الجهاز الآن": "On this device now",
+"حُفظت في": "Saved on",
+"الختمات": "Khatmahs",
+"والجلسات": "sessions",
+"ومواضع الأخطاء": "mistakes",
+"إذا استعدتها حلّت محل ما في هذا الجهاز، ولك أن تتراجع بعدها": "Restoring replaces what is on this device; you can undo it afterwards",
+"لم تحفظ نسخة بعد": "You have not saved a copy yet",
+"آخر نسخة حفظتها": "Your last saved copy",
+"حُفظت نسخة من بياناتك في ملف": "A copy of your data was saved to a file",
+"نُسخت بياناتك نصًّا. الصقها في رسالة إلى نفسك واحفظها": "Your data was copied as text. Paste it into a message to yourself and keep it",
+"انسخ النص الظاهر كله واحفظه في رسالة إلى نفسك": "Copy all the text shown and keep it in a message to yourself",
+"هذا ليس ملف بيانات من «تعاهُد»، أو أنه ناقص": "This is not a Taʿāhud data file, or it is incomplete",
+"الملف أكبر من أن يكون نسخة بيانات": "The file is too large to be a data copy",
+"لم تتسع مساحة المتصفح للنسخة، وبقيت بياناتك كما كانت": "The browser had no room for the copy; your data is unchanged",
+"استُعيدت بياناتك": "Your data was restored",
+"رجعت بياناتك كما كانت": "Your data is back as it was",
+"احفظ نسخة من بياناتك": "Save a copy of your data",
+"ختماتك وسجلك في متصفح هذا الجهاز وحده، وتضيع إن مُسحت بياناته. احفظها في ملف بضغطة": "Your khatmahs and history are only in this device’s browser and are lost if its data is cleared. Save them to a file with one tap",
+"«افحص المايك» من القائمة والإعدادات: يقيس قوة صوتك، ثم يريك ما فهمه من قراءتك، ويخبرك بالسبب وما تفعله": "“Check the microphone” in the menu and Settings: measures your voice, shows what it understood, and tells you the cause and what to do",
+"«لم أسمعك بعد»: إذا لم يصل من المايك صوت أخبرك التطبيق، ولم يعدّ سكوته ترددًا منك ولم يكشف لك الكلمات": "“I have not heard you yet”: when no sound arrives the app tells you, instead of counting it as hesitation and revealing words",
+"تطبيق رياحين في أندرويد: صار «تعاهُد» يستعمل فيه متعرّف الجوال نفسه بدل النموذج الصغير (بعد تثبيت أحدث نسخة من رياحين)": "Rayaheen app on Android: Taʿāhud now uses the phone’s own recognizer there instead of the small model (after installing the latest Rayaheen)",
+"إصلاح: إذا حجب «سجّل تلاوتي» أو تسجيل الواجب الصوت عن المتعرّف أوقفه التطبيق ليسمعك وأخبرك": "Fix: if recording blocks the recognizer from hearing you, the app stops the recording and tells you",
+"إصلاح: إذا كان المايك مشغولًا بتطبيق آخر أو مكالمة قال لك التطبيق ذلك، بعد أن كان يطلب منك التأكد من الإنترنت": "Fix: if another app or a call is using the microphone, the app says so instead of asking you to check the internet",
+"بلاغ «أخطأ التطبيق في سماعي» صار يذكر الجهاز والمتصفح والمتعرّف ونتيجة آخر فحص، فيُعرف السبب أسرع": "The “misheard me” report now includes the device, browser, recognizer and last check, so the cause is found faster",
+"«احفظ بياناتي»: نسخة من ختماتك وسجلك وأخطائك وإعداداتك في ملف، تستعيدها في جوال جديد أو بعد مسح المتصفح": "“Save my data”: a copy of your khatmahs, history, mistakes and settings in a file, to restore on a new phone or after clearing the browser",
+"أول فتح للتطبيق: الفاتحة ظاهرة، ومعها «سمّع لي الفاتحة» و«أقرأ من المصحف»، بعد أن كانت الصفحة تظهر خالية": "First opening: Al-Fatihah is visible with two choices, instead of an empty page",
+"إصلاح: لا تظهر نسبة ١٠٠٪ إلا لمن سلم من الخطأ والتذكير": "Fix: 100% now appears only when there are no mistakes and no reminders",
+"يقيس صوتك ويريك ما يفهمه التطبيق من قراءتك، ثم يخبرك بالسبب والحل": "Measures your voice, shows what the app understands, then tells you the cause and the fix",
+"لم أسمعك بعد": "I have not heard you yet",
+"إذا لم يصل صوتك أخبرك التطبيق ولم يحسبه عليك": "If your voice does not arrive, the app tells you and does not count it against you",
+"ختماتك وسجلك وإعداداتك في ملف تستعيده متى شئت": "Your khatmahs, history and settings in a file you can restore any time"
 }

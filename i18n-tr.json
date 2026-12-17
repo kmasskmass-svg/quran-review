@@ -2594,7 +2594,56 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Fâtiha’yı okuyun; uygulama perde, tını ve hızda sesinize en yakın kârileri, onlarla çalışmanız için önerir",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Bölümü tek cihazda sırayla okuyun: ayet ayet veya sayfa sayfa; uygulama herkesi takip eder ve raporunu verir",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Uygulamayı puanlayın, görüş ve önerinizi yazın, başkalarının görüşlerini okuyun",
-"__guide": [["Bölüm seçme", "Menüyü açıp üstteki bölüm düğmesine dokunun (ör. “Sure Fâtiha 1–7”). Bir sure ve ayetler, sayfalar, cüz veya hizb seçin, sonra “Tekrara başla”."], ["Ezberden okuma", "Mushafın üstünde “Ezberden okuma”yı seçin, “Ezberden okumaya başla”ya basın ve mikrofona izin verin. Sayfa gizlenir, kelimeler doğru okudukça görünür. Hata yaparsanız kısa bir uyarı duyarsınız; durursanız uygulama kelimeyi hatırlatır. Düzelttiğiniz hatalar ve hatırlatılan kelimeler oturum raporunda sayılır."], ["Yüzünden okuma", "“Yüzünden okuma”yı seçin: sayfa görünür kalır, uygulama sizi kelime kelime takip eder ve hatalarda uyarır."], ["Okurken ipuçları", "Alttaki düğmeler: “Kelime” sonraki kelimeyi gösterir; “Satır”, “Yarım” ve “Bir sayfa” metne birkaç saniye bakmanızı sağlar. Bakışlar rapora işlenir."], ["Ayetin meali", "Mushafta herhangi bir ayet numarasına dokunun: ayetin dilinizdeki mealini, garip kelimelerinin anlamlarını (Arapça), benzer ayetlerini ve sahihse nüzul sebebini görürsünüz."], ["Kârileri dinleme", "Menüden: “Kârileri dinleme”. Kâriyi, tekrar sayısını ve hızı seçin. “Telkin” ile hoca ayeti okur, sonra siz ezberden tekrar edersiniz."], ["Ezberlememe yardım et", "Uygulama size ayet ayet öğretir: ayeti hocadan dinlersiniz, uygulama takip ederken ezberden okursunuz ve öncekiyle bağlarsınız."], ["Test ve yarışmalar", "“Test” aralıktan rastgele yerler seçip ilk kelimelerini gösterir; ezberden devam eder ve puan alırsınız. “Ezber yarışması”nda günün meydan okuması, tek cihazda yarışma ve arkadaşlarınıza gönderdiğiniz meydan okumalar vardır."], ["Yerim ve hatimlerim", "Uygulama yerinizi otomatik kaydeder. Başlangıç tarihi ve hedefle bir hatim (ezber, okuma, öğrenme, meal) oluşturun; uygulama ilerlemenizi planla karşılaştırır."], ["Halkam ve ödevlerim", "Öğrenciler hesap açmadan kodla öğretmenlerinin halkasına katılır, sonuçları öğretmene giden süreli ödevleri yapar. Öğretmenler Ayarlar’dan “Öğretmen modu”nu açarak halka, ödev, plan, yoklama, rapor ve belge oluşturur."], ["İnternetsiz düzeltme", "Ayarlar’da çevrimiçiyken bir kez “İnternetsiz otomatik düzeltme”yi kurun. Bağlantı kesilirse uygulama ona geçer ve size bildirir."], ["Dil", "Dili menünün üstündeki 🌐 çubuğundan değiştirin. Mushaf ve ezberden okuma Arapça olarak kalır."]],
+"__guide": [
+[
+"Bölüm seçme",
+"Menüyü açıp üstteki bölüm düğmesine dokunun (ör. “Sure Fâtiha 1–7”). Bir sure ve ayetler, sayfalar, cüz veya hizb seçin, sonra “Tekrara başla”."
+],
+[
+"Ezberden okuma",
+"Mushafın üstünde “Ezberden okuma”yı seçin, “Ezberden okumaya başla”ya basın ve mikrofona izin verin. Sayfa gizlenir, kelimeler doğru okudukça görünür. Hata yaparsanız kısa bir uyarı duyarsınız; durursanız uygulama kelimeyi hatırlatır. Düzelttiğiniz hatalar ve hatırlatılan kelimeler oturum raporunda sayılır."
+],
+[
+"Yüzünden okuma",
+"“Yüzünden okuma”yı seçin: sayfa görünür kalır, uygulama sizi kelime kelime takip eder ve hatalarda uyarır."
+],
+[
+"Okurken ipuçları",
+"Alttaki düğmeler: “Kelime” sonraki kelimeyi gösterir; “Satır”, “Yarım” ve “Bir sayfa” metne birkaç saniye bakmanızı sağlar. Bakışlar rapora işlenir."
+],
+[
+"Ayetin meali",
+"Mushafta herhangi bir ayet numarasına dokunun: ayetin dilinizdeki mealini, garip kelimelerinin anlamlarını (Arapça), benzer ayetlerini ve sahihse nüzul sebebini görürsünüz."
+],
+[
+"Kârileri dinleme",
+"Menüden: “Kârileri dinleme”. Kâriyi, tekrar sayısını ve hızı seçin. “Telkin” ile hoca ayeti okur, sonra siz ezberden tekrar edersiniz."
+],
+[
+"Ezberlememe yardım et",
+"Uygulama size ayet ayet öğretir: ayeti hocadan dinlersiniz, uygulama takip ederken ezberden okursunuz ve öncekiyle bağlarsınız."
+],
+[
+"Test ve yarışmalar",
+"“Test” aralıktan rastgele yerler seçip ilk kelimelerini gösterir; ezberden devam eder ve puan alırsınız. “Ezber yarışması”nda günün meydan okuması, tek cihazda yarışma ve arkadaşlarınıza gönderdiğiniz meydan okumalar vardır."
+],
+[
+"Yerim ve hatimlerim",
+"Uygulama yerinizi otomatik kaydeder. Başlangıç tarihi ve hedefle bir hatim (ezber, okuma, öğrenme, meal) oluşturun; uygulama ilerlemenizi planla karşılaştırır."
+],
+[
+"Halkam ve ödevlerim",
+"Öğrenciler hesap açmadan kodla öğretmenlerinin halkasına katılır, sonuçları öğretmene giden süreli ödevleri yapar. Öğretmenler Ayarlar’dan “Öğretmen modu”nu açarak halka, ödev, plan, yoklama, rapor ve belge oluşturur."
+],
+[
+"İnternetsiz düzeltme",
+"Ayarlar’da çevrimiçiyken bir kez “İnternetsiz otomatik düzeltme”yi kurun. Bağlantı kesilirse uygulama ona geçer ve size bildirir."
+],
+[
+"Dil",
+"Dili menünün üstündeki 🌐 çubuğundan değiştirin. Mushaf ve ezberden okuma Arapça olarak kalır."
+]
+],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -3987,5 +4036,95 @@
 "مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "Ayarlar’dan veya “Sayfa düzeni”nden seçilen ikinci tefsir kaynağı",
 "✍️ خط مقطع البيان": "✍️ Açıklama klibi yazı tipi",
 "أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "İki yana yaslı satırlar, seçtiğiniz yazı tipi ve boyutla.",
-"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "İki yana yaslı satırlar, seçtiğiniz yazı tipi ve boyutla"
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "İki yana yaslı satırlar, seçtiğiniz yazı tipi ve boyutla",
+"لا يصل إليّ صوت المايك، فلعل تطبيقًا آخر أو مكالمة تستعمله": "Mikrofondan ses gelmiyor; başka bir uygulama veya arama kullanıyor olabilir",
+"لم أسمعك بعد. إن كنت تقرأ فافحص المايك": "Henüz sizi duymadım. Okuyorsanız mikrofonu kontrol edin",
+"أوقفتُ تسجيل صوتك ليسمعك التطبيق؛ جوالك لا يجمع بينهما. وتصل نتيجتك إلى معلمك بلا تسجيل": "Uygulama sizi duyabilsin diye ses kaydını durdurdum; telefonunuz ikisini birlikte yapamıyor. Sonucunuz öğretmeninize kayıt olmadan ulaşır",
+"أوقفتُ «سجّل تلاوتي» ليسمعك التطبيق؛ جوالك لا يجمع بينهما": "Uygulama sizi duyabilsin diye “Tilavetimi kaydet” kapatıldı; telefonunuz ikisini birlikte yapamıyor",
+"«سجّل تلاوتي» لا يعمل مع التسميع في تطبيق الجوال، لأن المايك لا يخدم اثنين معًا": "“Tilavetimi kaydet” telefon uygulamasında ezber okurken çalışmaz; mikrofon ikisine birden hizmet edemez",
+"ابدأ الفحص": "Kontrolü başlat",
+"أعد الفحص": "Yeniden kontrol et",
+"جارٍ الفحص": "Kontrol ediliyor",
+"١ من ٢: اقرأ الآن بصوتك المعتاد": "1/2: Şimdi her zamanki sesinizle okuyun",
+"٢ من ٢: اقرأ الآن هذه الآية": "2/2: Şimdi bu ayeti okuyun",
+"1 من 2: اقرأ الآن بصوتك المعتاد": "1/2: Şimdi her zamanki sesinizle okuyun",
+"2 من 2: اقرأ الآن هذه الآية": "2/2: Şimdi bu ayeti okuyun",
+"المايك يلتقط صوتك بوضوح": "Mikrofon sesinizi net alıyor",
+"يصل صوتك ضعيفًا": "Sesiniz zayıf geliyor",
+"لا يصل من المايك أي صوت": "Mikrofondan hiç ses gelmiyor",
+"حولك ضجيج عالٍ يزاحم صوتك": "Çevrenizdeki yüksek gürültü sesinizi bastırıyor",
+"إذن المايك مرفوض لهذا الموقع": "Bu site için mikrofon izni reddedilmiş",
+"لا مايك في هذا الجهاز": "Bu cihazda mikrofon yok",
+"المايك مشغول بتطبيق آخر أو مكالمة": "Mikrofon başka bir uygulama veya aramada",
+"متصفحك لا يتعرّف على الكلام": "Tarayıcınız konuşmayı tanımıyor",
+"يفهم التطبيق قراءتك": "Uygulama okuyuşunuzu anlıyor",
+"يسمعك التطبيق، لكنه لم يفهم قراءتك كما ينبغي": "Uygulama sizi duyuyor ama okuyuşunuzu yeterince anlayamadı",
+"لم يفهم المتعرّف شيئًا": "Tanıyıcı hiçbir şey anlamadı",
+"قرّب الجوال من فمك، ولا تغطِّ المايك بيدك أو بغطاء الجوال": "Telefonu ağzınıza yaklaştırın; mikrofonu elinizle veya kılıfla kapatmayın",
+"افصل سماعة البلوتوث إن كانت متصلة، فقد يُؤخذ الصوت منها": "Bağlı Bluetooth kulaklığı ayırın; ses oradan alınıyor olabilir",
+"ابتعد عن مصدر الصوت، أو استعمل سماعة سلكية فيها مايك": "Gürültüden uzaklaşın veya mikrofonlu kablolu kulaklık kullanın",
+"أنهِ المكالمة، وأغلق ما يستعمل المايك من التطبيقات والصفحات، ثم أعد الفحص": "Aramayı bitirin, mikrofonu kullanan uygulama ve sayfaları kapatın, sonra yeniden kontrol edin",
+"اسمح بالمايك من إعدادات المتصفح أو الجوال، ثم أعد فتح الصفحة": "Tarayıcı veya telefon ayarlarından mikrofona izin verin, sonra sayfayı yeniden açın",
+"افتح التطبيق في سفاري، وفعّل «الإملاء» من إعدادات الآيفون: عام، ثم لوحة المفاتيح": "Uygulamayı Safari’de açın ve iPhone Ayarları: Genel, ardından Klavye bölümünden “Dikte”yi açın",
+"افتح التطبيق في كروم، وتأكد أن تطبيق Google محدّث ومسموح له بالمايك": "Uygulamayı Chrome’da açın; Google uygulamasının güncel ve mikrofon izinli olduğundan emin olun",
+"التصحيح الآن داخل جهازك وهو تقريبي. إن توفّر الإنترنت فهو أدق": "Düzeltme şu an cihazınızda ve yaklaşıktır. İnternetle daha isabetlidir",
+"إن كان الإنترنت ضعيفًا فجرّب شبكة أخرى": "İnternet zayıfsa başka bir ağ deneyin",
+"من الإعدادات اجعل «دقة المطابقة» متساهلة، فيقلّ التنبيه على ما قرأته صحيحًا": "Ayarlardan “Eşleştirme hassasiyeti”ni esnek yapın; doğru okuduklarınıza gelen uyarılar azalır",
+"كل شيء على ما يرام. ابدأ التسميع على بركة الله": "Her şey yolunda. Allah’ın bereketiyle okumaya başlayın",
+"جرّب هذا": "Bunu deneyin",
+"الذي يسمعك الآن": "Şu an sizi dinleyen",
+"متعرّف الجوال (تطبيق رياحين)": "telefonun tanıyıcısı (Rayaheen uygulaması)",
+"متعرّف المتصفح بالإنترنت": "tarayıcının çevrimiçi tanıyıcısı",
+"افحص المايك": "Mikrofonu kontrol et",
+"في نحو ربع دقيقة تعرف: أيصل صوتك إلى التطبيق؟ وهل يفهم قراءتك؟ ولا يُحفظ من صوتك شيء": "Yaklaşık on beş saniyede öğrenirsiniz: Sesiniz uygulamaya ulaşıyor mu, okuyuşunuz anlaşılıyor mu? Sesinizden hiçbir şey saklanmaz",
+"انسخ النتيجة لترسلها إلينا": "Bize göndermek için sonucu kopyalayın",
+"نُسخت النتيجة، فألصقها في رسالتك": "Sonuç kopyalandı; mesajınıza yapıştırın",
+"حيّاك الله في «تعاهُد»": "Taʿāhud’a hoş geldiniz",
+"جرّبه الآن بسورة الفاتحة: تختفي الآيات، ثم تظهر كلمةً كلمة كلما قرأت": "Şimdi Fâtiha ile deneyin: Ayetler kaybolur, siz okudukça kelime kelime belirir",
+"سمّع لي الفاتحة": "Fâtiha’mı dinle",
+"أقرأ من المصحف": "Mushaftan okuyayım",
+"اختر سورة أخرى": "Başka bir sure seç",
+"المس العين 👁 متى أردت إخفاء الآيات لتسمّع من حفظك": "Ayetleri gizleyip ezberden okumak istediğinizde göze 👁 dokunun",
+"احفظ بياناتي": "Verilerimi kaydet",
+"ختماتك وسجلك ومواضع أخطائك وإعداداتك في متصفح هذا الجهاز وحده. فاحفظها في ملف، واستعدها متى غيّرت جوالك أو مُسحت بيانات المتصفح": "Hatimleriniz, geçmişiniz, hata yerleriniz ve ayarlarınız yalnızca bu cihazın tarayıcısındadır. Bir dosyaya kaydedin; telefon değiştirdiğinizde veya veriler silindiğinde geri yükleyin",
+"احفظ نسخة الآن": "Şimdi yedek al",
+"استعد من ملف": "Dosyadan geri yükle",
+"أو ألصق النسخة نصًّا": "Veya yedeği metin olarak yapıştırın",
+"استعد من النص": "Metinden geri yükle",
+"استعدها": "Geri yükle",
+"لا، دعها": "Hayır, kalsın",
+"تراجع عن آخر استعادة": "Son geri yüklemeyi geri al",
+"تسجيلات «ختمتي بصوتي» لا تدخل في هذا الملف لكبر حجمها، ولها نسخة مستقلة في نافذتها": "“Kendi sesimle hatmim” kayıtları büyük olduğundan bu dosyaya girmez; kendi penceresinde ayrı yedeği vardır",
+"في هذه النسخة": "Bu yedekte",
+"وفي هذا الجهاز الآن": "Şu an bu cihazda",
+"حُفظت في": "Kayıt tarihi:",
+"الختمات": "Hatimler",
+"والجلسات": "oturumlar",
+"ومواضع الأخطاء": "hata yerleri",
+"إذا استعدتها حلّت محل ما في هذا الجهاز، ولك أن تتراجع بعدها": "Geri yüklerseniz bu cihazdakilerin yerine geçer; sonra geri alabilirsiniz",
+"لم تحفظ نسخة بعد": "Henüz yedek almadınız",
+"آخر نسخة حفظتها": "Son yedeğiniz",
+"حُفظت نسخة من بياناتك في ملف": "Verilerinizin bir yedeği dosyaya kaydedildi",
+"نُسخت بياناتك نصًّا. الصقها في رسالة إلى نفسك واحفظها": "Verileriniz metin olarak kopyalandı. Kendinize bir mesaja yapıştırıp saklayın",
+"انسخ النص الظاهر كله واحفظه في رسالة إلى نفسك": "Görünen metnin tamamını kopyalayıp kendinize bir mesajda saklayın",
+"هذا ليس ملف بيانات من «تعاهُد»، أو أنه ناقص": "Bu bir Taʿāhud veri dosyası değil veya eksik",
+"الملف أكبر من أن يكون نسخة بيانات": "Dosya, veri yedeği olamayacak kadar büyük",
+"لم تتسع مساحة المتصفح للنسخة، وبقيت بياناتك كما كانت": "Tarayıcıda yedek için yer yoktu; verileriniz olduğu gibi kaldı",
+"استُعيدت بياناتك": "Verileriniz geri yüklendi",
+"رجعت بياناتك كما كانت": "Verileriniz eski hâline döndü",
+"احفظ نسخة من بياناتك": "Verilerinizin yedeğini alın",
+"ختماتك وسجلك في متصفح هذا الجهاز وحده، وتضيع إن مُسحت بياناته. احفظها في ملف بضغطة": "Hatimleriniz ve geçmişiniz yalnızca bu cihazın tarayıcısındadır; veriler silinirse kaybolur. Tek dokunuşla dosyaya kaydedin",
+"«افحص المايك» من القائمة والإعدادات: يقيس قوة صوتك، ثم يريك ما فهمه من قراءتك، ويخبرك بالسبب وما تفعله": "Menü ve Ayarlar’da “Mikrofonu kontrol et”: sesinizi ölçer, anladığını gösterir, sebebi ve çözümü söyler",
+"«لم أسمعك بعد»: إذا لم يصل من المايك صوت أخبرك التطبيق، ولم يعدّ سكوته ترددًا منك ولم يكشف لك الكلمات": "“Henüz sizi duymadım”: ses gelmezse uygulama bildirir; bunu duraksama saymaz ve kelimeleri açmaz",
+"تطبيق رياحين في أندرويد: صار «تعاهُد» يستعمل فيه متعرّف الجوال نفسه بدل النموذج الصغير (بعد تثبيت أحدث نسخة من رياحين)": "Android’de Rayaheen uygulaması: Taʿāhud artık küçük model yerine telefonun kendi tanıyıcısını kullanır (en son Rayaheen kurulduktan sonra)",
+"إصلاح: إذا حجب «سجّل تلاوتي» أو تسجيل الواجب الصوت عن المتعرّف أوقفه التطبيق ليسمعك وأخبرك": "Düzeltme: kayıt, tanıyıcının sizi duymasını engellerse uygulama kaydı durdurur ve bildirir",
+"إصلاح: إذا كان المايك مشغولًا بتطبيق آخر أو مكالمة قال لك التطبيق ذلك، بعد أن كان يطلب منك التأكد من الإنترنت": "Düzeltme: mikrofon başka bir uygulama veya aramadaysa uygulama bunu söyler, interneti kontrol etmenizi istemez",
+"بلاغ «أخطأ التطبيق في سماعي» صار يذكر الجهاز والمتصفح والمتعرّف ونتيجة آخر فحص، فيُعرف السبب أسرع": "“Beni yanlış duydu” bildirimi artık cihazı, tarayıcıyı, tanıyıcıyı ve son kontrolü içerir",
+"«احفظ بياناتي»: نسخة من ختماتك وسجلك وأخطائك وإعداداتك في ملف، تستعيدها في جوال جديد أو بعد مسح المتصفح": "“Verilerimi kaydet”: hatim, geçmiş, hata ve ayarlarınızın dosya yedeği; yeni telefonda geri yüklersiniz",
+"أول فتح للتطبيق: الفاتحة ظاهرة، ومعها «سمّع لي الفاتحة» و«أقرأ من المصحف»، بعد أن كانت الصفحة تظهر خالية": "İlk açılış: boş sayfa yerine Fâtiha ve iki seçenek görünür",
+"إصلاح: لا تظهر نسبة ١٠٠٪ إلا لمن سلم من الخطأ والتذكير": "Düzeltme: %100 yalnızca hatasız ve hatırlatmasız okuyuşta görünür",
+"يقيس صوتك ويريك ما يفهمه التطبيق من قراءتك، ثم يخبرك بالسبب والحل": "Sesinizi ölçer, anlaşılanı gösterir, sebebi ve çözümü söyler",
+"لم أسمعك بعد": "Henüz sizi duymadım",
+"إذا لم يصل صوتك أخبرك التطبيق ولم يحسبه عليك": "Sesiniz ulaşmazsa uygulama bildirir ve aleyhinize saymaz",
+"ختماتك وسجلك وإعداداتك في ملف تستعيده متى شئت": "Hatimleriniz, geçmişiniz ve ayarlarınız istediğinizde geri yükleyeceğiniz bir dosyada"
 }

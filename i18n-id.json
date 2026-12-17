@@ -2594,7 +2594,56 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Bacalah Al-Fatihah dan aplikasi menyarankan qari yang paling mirip suara Anda dalam nada, warna suara dan kecepatan, untuk berlatih bersamanya",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Bacalah bagian bergiliran di satu perangkat: ayat demi ayat atau halaman demi halaman, aplikasi mengikuti tiap orang dan memberi laporannya",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Beri nilai aplikasi, tulis pendapat dan saran Anda, dan baca pendapat orang lain",
-"__guide": [["Memilih bagian", "Buka menu dan ketuk tombol bagian di atas (mis. “Surah Al-Fatihah 1–7”). Pilih surah dan ayat, halaman, juz atau hizb, lalu “Mulai murajaah”."], ["Setoran hafalan", "Pilih “Setoran hafalan” di atas mushaf, lalu tekan “Mulai setoran” dan izinkan mikrofon. Halaman disembunyikan dan kata-kata muncul saat Anda membacanya dengan benar. Jika salah terdengar peringatan singkat; jika berhenti, aplikasi mengingatkan kata itu. Kesalahan yang Anda betulkan dan kata yang diingatkan dihitung dalam laporan sesi."], ["Membaca (melihat)", "Pilih “Membaca (melihat)”: halaman tetap terlihat, aplikasi mengikuti Anda kata demi kata dan memberi tahu kesalahan."], ["Bantuan saat setoran", "Tombol di bawah: “Kata” menampilkan kata berikutnya, “Baris”, “Setengah” dan “Satu halaman” untuk melirik teks beberapa detik. Lirikan dicatat dalam laporan."], ["Terjemahan ayat", "Ketuk nomor ayat mana pun di mushaf untuk melihat terjemahan ayat dalam bahasa Anda, makna kata gharib (bahasa Arab), ayat-ayat miripnya, dan sebab turunnya jika sahih."], ["Mendengarkan qari", "Dari menu: “Mendengarkan qari”. Pilih qari, jumlah pengulangan dan kecepatan. Dengan “Talqin”, Syekh membaca ayat lalu Anda mengulanginya dari hafalan."], ["Bantu saya menghafal", "Aplikasi mengajari Anda ayat demi ayat: Anda mendengar ayat dari Syekh, menyetorkannya dari hafalan sementara aplikasi mengikuti, lalu menyambungnya dengan sebelumnya."], ["Tes dan lomba", "“Tes” memilih tempat acak dalam cakupan dan menampilkan kata awalnya; Anda melanjutkan dari hafalan dan mendapat nilai. “Lomba hafalan” berisi tantangan hari ini, lomba di satu perangkat, dan tantangan yang Anda kirim ke teman."], ["Posisi dan khatam saya", "Aplikasi menyimpan posisi Anda otomatis. Buat khatam (hafalan, bacaan, belajar, terjemahan) dengan tanggal mulai dan target; aplikasi membandingkan pencapaian Anda dengan rencana."], ["Halaqah dan tugas saya", "Murid bergabung ke halaqah gurunya dengan kode, tanpa akun, dan mengerjakan tugas berbatas waktu yang hasilnya sampai ke guru. Guru mengaktifkan “Mode guru” di Pengaturan untuk membuat halaqah, tugas, rencana, kehadiran, laporan dan sertifikat."], ["Koreksi tanpa internet", "Di Pengaturan, siapkan “Koreksi otomatis tanpa internet” sekali saat terhubung. Jika koneksi terputus, aplikasi beralih ke sana dan memberi tahu Anda."], ["Bahasa", "Ubah bahasa dari bilah 🌐 di atas menu. Mushaf dan setoran tetap dalam bahasa Arab."]],
+"__guide": [
+[
+"Memilih bagian",
+"Buka menu dan ketuk tombol bagian di atas (mis. “Surah Al-Fatihah 1–7”). Pilih surah dan ayat, halaman, juz atau hizb, lalu “Mulai murajaah”."
+],
+[
+"Setoran hafalan",
+"Pilih “Setoran hafalan” di atas mushaf, lalu tekan “Mulai setoran” dan izinkan mikrofon. Halaman disembunyikan dan kata-kata muncul saat Anda membacanya dengan benar. Jika salah terdengar peringatan singkat; jika berhenti, aplikasi mengingatkan kata itu. Kesalahan yang Anda betulkan dan kata yang diingatkan dihitung dalam laporan sesi."
+],
+[
+"Membaca (melihat)",
+"Pilih “Membaca (melihat)”: halaman tetap terlihat, aplikasi mengikuti Anda kata demi kata dan memberi tahu kesalahan."
+],
+[
+"Bantuan saat setoran",
+"Tombol di bawah: “Kata” menampilkan kata berikutnya, “Baris”, “Setengah” dan “Satu halaman” untuk melirik teks beberapa detik. Lirikan dicatat dalam laporan."
+],
+[
+"Terjemahan ayat",
+"Ketuk nomor ayat mana pun di mushaf untuk melihat terjemahan ayat dalam bahasa Anda, makna kata gharib (bahasa Arab), ayat-ayat miripnya, dan sebab turunnya jika sahih."
+],
+[
+"Mendengarkan qari",
+"Dari menu: “Mendengarkan qari”. Pilih qari, jumlah pengulangan dan kecepatan. Dengan “Talqin”, Syekh membaca ayat lalu Anda mengulanginya dari hafalan."
+],
+[
+"Bantu saya menghafal",
+"Aplikasi mengajari Anda ayat demi ayat: Anda mendengar ayat dari Syekh, menyetorkannya dari hafalan sementara aplikasi mengikuti, lalu menyambungnya dengan sebelumnya."
+],
+[
+"Tes dan lomba",
+"“Tes” memilih tempat acak dalam cakupan dan menampilkan kata awalnya; Anda melanjutkan dari hafalan dan mendapat nilai. “Lomba hafalan” berisi tantangan hari ini, lomba di satu perangkat, dan tantangan yang Anda kirim ke teman."
+],
+[
+"Posisi dan khatam saya",
+"Aplikasi menyimpan posisi Anda otomatis. Buat khatam (hafalan, bacaan, belajar, terjemahan) dengan tanggal mulai dan target; aplikasi membandingkan pencapaian Anda dengan rencana."
+],
+[
+"Halaqah dan tugas saya",
+"Murid bergabung ke halaqah gurunya dengan kode, tanpa akun, dan mengerjakan tugas berbatas waktu yang hasilnya sampai ke guru. Guru mengaktifkan “Mode guru” di Pengaturan untuk membuat halaqah, tugas, rencana, kehadiran, laporan dan sertifikat."
+],
+[
+"Koreksi tanpa internet",
+"Di Pengaturan, siapkan “Koreksi otomatis tanpa internet” sekali saat terhubung. Jika koneksi terputus, aplikasi beralih ke sana dan memberi tahu Anda."
+],
+[
+"Bahasa",
+"Ubah bahasa dari bilah 🌐 di atas menu. Mushaf dan setoran tetap dalam bahasa Arab."
+]
+],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -3987,5 +4036,95 @@
 "مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "Sumber tafsir kedua, dipilih di Pengaturan atau “Format halaman”",
 "✍️ خط مقطع البيان": "✍️ Huruf klip penjelasan",
 "أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "Baris rata, dengan huruf dan ukuran pilihan Anda.",
-"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Baris rata, dengan huruf dan ukuran pilihan Anda"
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Baris rata, dengan huruf dan ukuran pilihan Anda",
+"لا يصل إليّ صوت المايك، فلعل تطبيقًا آخر أو مكالمة تستعمله": "Suara mikrofon tidak sampai; mungkin sedang dipakai aplikasi lain atau panggilan",
+"لم أسمعك بعد. إن كنت تقرأ فافحص المايك": "Saya belum mendengar Anda. Jika Anda sedang membaca, periksa mikrofon",
+"أوقفتُ تسجيل صوتك ليسمعك التطبيق؛ جوالك لا يجمع بينهما. وتصل نتيجتك إلى معلمك بلا تسجيل": "Perekaman suara dihentikan agar aplikasi dapat mendengar Anda; ponsel Anda tidak bisa melakukan keduanya. Hasil Anda tetap sampai ke guru tanpa rekaman",
+"أوقفتُ «سجّل تلاوتي» ليسمعك التطبيق؛ جوالك لا يجمع بينهما": "“Rekam tilawah saya” dihentikan agar aplikasi dapat mendengar Anda; ponsel Anda tidak bisa melakukan keduanya",
+"«سجّل تلاوتي» لا يعمل مع التسميع في تطبيق الجوال، لأن المايك لا يخدم اثنين معًا": "“Rekam tilawah saya” tidak berfungsi saat setoran di aplikasi ponsel karena mikrofon tidak dapat melayani keduanya",
+"ابدأ الفحص": "Mulai pemeriksaan",
+"أعد الفحص": "Periksa lagi",
+"جارٍ الفحص": "Memeriksa",
+"١ من ٢: اقرأ الآن بصوتك المعتاد": "1 dari 2: bacalah sekarang dengan suara biasa",
+"٢ من ٢: اقرأ الآن هذه الآية": "2 dari 2: sekarang baca ayat ini",
+"1 من 2: اقرأ الآن بصوتك المعتاد": "1 dari 2: bacalah sekarang dengan suara biasa",
+"2 من 2: اقرأ الآن هذه الآية": "2 dari 2: sekarang baca ayat ini",
+"المايك يلتقط صوتك بوضوح": "Mikrofon menangkap suara Anda dengan jelas",
+"يصل صوتك ضعيفًا": "Suara Anda terdengar lemah",
+"لا يصل من المايك أي صوت": "Tidak ada suara dari mikrofon",
+"حولك ضجيج عالٍ يزاحم صوتك": "Suara bising di sekitar mengganggu suara Anda",
+"إذن المايك مرفوض لهذا الموقع": "Izin mikrofon ditolak untuk situs ini",
+"لا مايك في هذا الجهاز": "Perangkat ini tidak memiliki mikrofon",
+"المايك مشغول بتطبيق آخر أو مكالمة": "Mikrofon sedang dipakai aplikasi lain atau panggilan",
+"متصفحك لا يتعرّف على الكلام": "Peramban Anda tidak mengenali ucapan",
+"يفهم التطبيق قراءتك": "Aplikasi memahami bacaan Anda",
+"يسمعك التطبيق، لكنه لم يفهم قراءتك كما ينبغي": "Aplikasi mendengar Anda, tetapi belum memahami bacaan dengan baik",
+"لم يفهم المتعرّف شيئًا": "Pengenal suara tidak memahami apa pun",
+"قرّب الجوال من فمك، ولا تغطِّ المايك بيدك أو بغطاء الجوال": "Dekatkan ponsel ke mulut dan jangan tutupi mikrofon dengan tangan atau casing",
+"افصل سماعة البلوتوث إن كانت متصلة، فقد يُؤخذ الصوت منها": "Lepaskan headset Bluetooth bila tersambung; suara mungkin diambil darinya",
+"ابتعد عن مصدر الصوت، أو استعمل سماعة سلكية فيها مايك": "Jauhi sumber suara atau gunakan headset kabel bermikrofon",
+"أنهِ المكالمة، وأغلق ما يستعمل المايك من التطبيقات والصفحات، ثم أعد الفحص": "Akhiri panggilan, tutup aplikasi dan halaman yang memakai mikrofon, lalu periksa lagi",
+"اسمح بالمايك من إعدادات المتصفح أو الجوال، ثم أعد فتح الصفحة": "Izinkan mikrofon di pengaturan peramban atau ponsel, lalu buka lagi halaman",
+"افتح التطبيق في سفاري، وفعّل «الإملاء» من إعدادات الآيفون: عام، ثم لوحة المفاتيح": "Buka aplikasi di Safari dan aktifkan “Dikte” di Pengaturan iPhone: Umum, lalu Papan Ketik",
+"افتح التطبيق في كروم، وتأكد أن تطبيق Google محدّث ومسموح له بالمايك": "Buka aplikasi di Chrome, pastikan aplikasi Google terbaru dan diizinkan memakai mikrofon",
+"التصحيح الآن داخل جهازك وهو تقريبي. إن توفّر الإنترنت فهو أدق": "Koreksi sekarang berjalan di perangkat dan bersifat perkiraan. Dengan internet lebih akurat",
+"إن كان الإنترنت ضعيفًا فجرّب شبكة أخرى": "Jika internet lemah, coba jaringan lain",
+"من الإعدادات اجعل «دقة المطابقة» متساهلة، فيقلّ التنبيه على ما قرأته صحيحًا": "Di Pengaturan, jadikan “Ketelitian pencocokan” longgar agar peringatan atas bacaan benar berkurang",
+"كل شيء على ما يرام. ابدأ التسميع على بركة الله": "Semuanya baik. Mulailah setoran, semoga Allah memberkahi",
+"جرّب هذا": "Coba ini",
+"الذي يسمعك الآن": "Yang mendengar Anda sekarang",
+"متعرّف الجوال (تطبيق رياحين)": "pengenal suara ponsel (aplikasi Rayaheen)",
+"متعرّف المتصفح بالإنترنت": "pengenal daring peramban",
+"افحص المايك": "Periksa mikrofon",
+"في نحو ربع دقيقة تعرف: أيصل صوتك إلى التطبيق؟ وهل يفهم قراءتك؟ ولا يُحفظ من صوتك شيء": "Dalam sekitar lima belas detik Anda akan tahu: apakah suara Anda sampai dan bacaan Anda dipahami? Suara Anda tidak disimpan",
+"انسخ النتيجة لترسلها إلينا": "Salin hasilnya untuk dikirim kepada kami",
+"نُسخت النتيجة، فألصقها في رسالتك": "Hasil disalin; tempelkan di pesan Anda",
+"حيّاك الله في «تعاهُد»": "Selamat datang di Taʿāhud",
+"جرّبه الآن بسورة الفاتحة: تختفي الآيات، ثم تظهر كلمةً كلمة كلما قرأت": "Coba sekarang dengan Al-Fatihah: ayat menghilang, lalu muncul kata demi kata saat Anda membaca",
+"سمّع لي الفاتحة": "Simak Al-Fatihah saya",
+"أقرأ من المصحف": "Baca dari mushaf",
+"اختر سورة أخرى": "Pilih surah lain",
+"المس العين 👁 متى أردت إخفاء الآيات لتسمّع من حفظك": "Ketuk mata 👁 kapan pun ingin menyembunyikan ayat dan membaca dari hafalan",
+"احفظ بياناتي": "Simpan data saya",
+"ختماتك وسجلك ومواضع أخطائك وإعداداتك في متصفح هذا الجهاز وحده. فاحفظها في ملف، واستعدها متى غيّرت جوالك أو مُسحت بيانات المتصفح": "Khatam, riwayat, letak kesalahan, dan pengaturan Anda hanya ada di peramban perangkat ini. Simpan ke berkas dan pulihkan saat ganti ponsel atau data peramban terhapus",
+"احفظ نسخة الآن": "Simpan salinan sekarang",
+"استعد من ملف": "Pulihkan dari berkas",
+"أو ألصق النسخة نصًّا": "Atau tempel salinan sebagai teks",
+"استعد من النص": "Pulihkan dari teks",
+"استعدها": "Pulihkan",
+"لا، دعها": "Tidak, biarkan",
+"تراجع عن آخر استعادة": "Batalkan pemulihan terakhir",
+"تسجيلات «ختمتي بصوتي» لا تدخل في هذا الملف لكبر حجمها، ولها نسخة مستقلة في نافذتها": "Rekaman “Khatamku dengan suaraku” terlalu besar untuk berkas ini; cadangannya ada di jendelanya sendiri",
+"في هذه النسخة": "Dalam salinan ini",
+"وفي هذا الجهاز الآن": "Di perangkat ini sekarang",
+"حُفظت في": "Disimpan pada",
+"الختمات": "Khatam",
+"والجلسات": "sesi",
+"ومواضع الأخطاء": "letak kesalahan",
+"إذا استعدتها حلّت محل ما في هذا الجهاز، ولك أن تتراجع بعدها": "Pemulihan akan menggantikan data di perangkat ini; Anda dapat membatalkannya setelah itu",
+"لم تحفظ نسخة بعد": "Anda belum menyimpan salinan",
+"آخر نسخة حفظتها": "Salinan terakhir Anda",
+"حُفظت نسخة من بياناتك في ملف": "Salinan data Anda disimpan ke berkas",
+"نُسخت بياناتك نصًّا. الصقها في رسالة إلى نفسك واحفظها": "Data Anda disalin sebagai teks. Tempelkan ke pesan untuk diri sendiri dan simpan",
+"انسخ النص الظاهر كله واحفظه في رسالة إلى نفسك": "Salin semua teks yang tampil dan simpan dalam pesan untuk diri sendiri",
+"هذا ليس ملف بيانات من «تعاهُد»، أو أنه ناقص": "Ini bukan berkas data Taʿāhud, atau tidak lengkap",
+"الملف أكبر من أن يكون نسخة بيانات": "Berkas terlalu besar untuk salinan data",
+"لم تتسع مساحة المتصفح للنسخة، وبقيت بياناتك كما كانت": "Ruang peramban tidak cukup untuk salinan; data Anda tidak berubah",
+"استُعيدت بياناتك": "Data Anda dipulihkan",
+"رجعت بياناتك كما كانت": "Data Anda kembali seperti semula",
+"احفظ نسخة من بياناتك": "Simpan salinan data Anda",
+"ختماتك وسجلك في متصفح هذا الجهاز وحده، وتضيع إن مُسحت بياناته. احفظها في ملف بضغطة": "Khatam dan riwayat Anda hanya di peramban perangkat ini dan hilang bila datanya dihapus. Simpan ke berkas dengan sekali ketuk",
+"«افحص المايك» من القائمة والإعدادات: يقيس قوة صوتك، ثم يريك ما فهمه من قراءتك، ويخبرك بالسبب وما تفعله": "“Periksa mikrofon” di menu dan Pengaturan: mengukur suara Anda, menampilkan yang dipahami, serta sebab dan solusinya",
+"«لم أسمعك بعد»: إذا لم يصل من المايك صوت أخبرك التطبيق، ولم يعدّ سكوته ترددًا منك ولم يكشف لك الكلمات": "“Saya belum mendengar Anda”: bila tidak ada suara, aplikasi memberi tahu dan tidak menghitungnya sebagai ragu",
+"تطبيق رياحين في أندرويد: صار «تعاهُد» يستعمل فيه متعرّف الجوال نفسه بدل النموذج الصغير (بعد تثبيت أحدث نسخة من رياحين)": "Aplikasi Rayaheen di Android: Taʿāhud kini memakai pengenal suara ponsel, bukan model kecil (setelah memasang Rayaheen terbaru)",
+"إصلاح: إذا حجب «سجّل تلاوتي» أو تسجيل الواجب الصوت عن المتعرّف أوقفه التطبيق ليسمعك وأخبرك": "Perbaikan: bila perekaman menghalangi pengenal suara, aplikasi menghentikannya dan memberi tahu Anda",
+"إصلاح: إذا كان المايك مشغولًا بتطبيق آخر أو مكالمة قال لك التطبيق ذلك، بعد أن كان يطلب منك التأكد من الإنترنت": "Perbaikan: bila mikrofon dipakai aplikasi lain atau panggilan, aplikasi memberitahukannya, bukan meminta memeriksa internet",
+"بلاغ «أخطأ التطبيق في سماعي» صار يذكر الجهاز والمتصفح والمتعرّف ونتيجة آخر فحص، فيُعرف السبب أسرع": "Laporan “salah dengar” kini memuat perangkat, peramban, pengenal suara, dan hasil pemeriksaan terakhir",
+"«احفظ بياناتي»: نسخة من ختماتك وسجلك وأخطائك وإعداداتك في ملف، تستعيدها في جوال جديد أو بعد مسح المتصفح": "“Simpan data saya”: salinan khatam, riwayat, kesalahan, dan pengaturan dalam berkas untuk dipulihkan di ponsel baru",
+"أول فتح للتطبيق: الفاتحة ظاهرة، ومعها «سمّع لي الفاتحة» و«أقرأ من المصحف»، بعد أن كانت الصفحة تظهر خالية": "Pembukaan pertama: Al-Fatihah tampil dengan dua pilihan, bukan halaman kosong",
+"إصلاح: لا تظهر نسبة ١٠٠٪ إلا لمن سلم من الخطأ والتذكير": "Perbaikan: 100% hanya muncul bila tanpa kesalahan dan tanpa pengingat",
+"يقيس صوتك ويريك ما يفهمه التطبيق من قراءتك، ثم يخبرك بالسبب والحل": "Mengukur suara Anda, menampilkan yang dipahami, lalu sebab dan solusinya",
+"لم أسمعك بعد": "Saya belum mendengar Anda",
+"إذا لم يصل صوتك أخبرك التطبيق ولم يحسبه عليك": "Bila suara Anda tidak sampai, aplikasi memberi tahu dan tidak menghitungnya",
+"ختماتك وسجلك وإعداداتك في ملف تستعيده متى شئت": "Khatam, riwayat, dan pengaturan dalam berkas yang bisa dipulihkan kapan saja"
 }

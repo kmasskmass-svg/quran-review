@@ -2594,7 +2594,56 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Lisez Al-Fatiha et l’application vous propose les récitateurs les plus proches de votre voix en hauteur, timbre et vitesse, pour vous entraîner avec eux",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Lisez le passage à tour de rôle sur un seul appareil : verset par verset ou page par page, et l’application suit chacun et lui remet son rapport",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Notez l’application, donnez votre avis et votre suggestion, et lisez les avis des autres",
-"__guide": [["Choisir un passage", "Ouvrez le menu et touchez le bouton du passage en haut (ex. « Sourate Al-Fatiha 1–7 »). Choisissez une sourate et des versets, des pages, un juz ou un hizb, puis « Commencer la révision »."], ["Récitation de mémoire", "Choisissez « Récitation de mémoire » au-dessus du Mushaf, puis appuyez sur « Commencer la récitation » et autorisez le microphone. La page est masquée et les mots apparaissent à mesure que vous les récitez correctement. En cas d’erreur, vous entendez une courte alerte ; si vous vous arrêtez, l’application vous rappelle le mot. Les erreurs corrigées et les mots rappelés sont comptés dans le rapport de la séance."], ["Lecture (sur le Mushaf)", "Choisissez « Lecture (sur le Mushaf) » : la page reste visible, et l’application vous suit mot à mot et vous signale les erreurs."], ["Indices pendant la récitation", "Les boutons du bas : « Mot » affiche le mot suivant, « Ligne », « Moitié » et « Page » vous laissent jeter un coup d’œil au texte quelques secondes. Les coups d’œil sont notés dans le rapport."], ["Sens d’un verset", "Touchez n’importe quel numéro de verset dans le Mushaf pour voir le sens (traduction de Muhammad Hamidullah) du verset, le sens de ses mots rares (en arabe), ses versets similaires et sa circonstance de révélation si elle est authentique."], ["Écoute des récitateurs", "Depuis le menu : « Écoute des récitateurs ». Choisissez un récitateur, le nombre de répétitions et la vitesse. Avec le « Souffleur », le Cheikh récite le verset puis vous le répétez de mémoire."], ["Aide-moi à mémoriser", "L’application vous enseigne verset par verset : vous écoutez le verset du Cheikh, le récitez de mémoire pendant qu’elle vous suit, et le liez à ce qui précède."], ["Test et concours", "« Test » choisit des emplacements au hasard dans l’étendue et affiche leurs premiers mots ; vous continuez de mémoire et obtenez un score. « Concours de mémorisation » propose le défi du jour, un concours sur un seul appareil, et des défis à envoyer à vos amis."], ["Ma place et mes khatmas", "L’application enregistre votre place automatiquement. Créez une khatma (mémorisation, lecture, apprentissage, sens) avec une date de début et un objectif ; l’application compare votre progression au plan."], ["Ma halaqa et mes devoirs", "Les élèves rejoignent la halaqa de leur enseignant avec un code, sans compte, et font des devoirs minutés dont les résultats parviennent à l’enseignant. Les enseignants activent le « Mode enseignant » dans les Réglages pour créer halaqas, devoirs, plans, présence, rapports et certificats."], ["Correction sans internet", "Dans les Réglages, configurez une fois « Correction automatique sans internet » en étant connecté. Si la connexion est coupée, l’application bascule dessus et vous prévient."], ["Langue", "Changez la langue depuis la barre 🌐 en haut du menu. Le Mushaf et la récitation restent en arabe tels quels. Le guide détaillé et l’aide « ? » s’affichent en anglais."]],
+"__guide": [
+[
+"Choisir un passage",
+"Ouvrez le menu et touchez le bouton du passage en haut (ex. « Sourate Al-Fatiha 1–7 »). Choisissez une sourate et des versets, des pages, un juz ou un hizb, puis « Commencer la révision »."
+],
+[
+"Récitation de mémoire",
+"Choisissez « Récitation de mémoire » au-dessus du Mushaf, puis appuyez sur « Commencer la récitation » et autorisez le microphone. La page est masquée et les mots apparaissent à mesure que vous les récitez correctement. En cas d’erreur, vous entendez une courte alerte ; si vous vous arrêtez, l’application vous rappelle le mot. Les erreurs corrigées et les mots rappelés sont comptés dans le rapport de la séance."
+],
+[
+"Lecture (sur le Mushaf)",
+"Choisissez « Lecture (sur le Mushaf) » : la page reste visible, et l’application vous suit mot à mot et vous signale les erreurs."
+],
+[
+"Indices pendant la récitation",
+"Les boutons du bas : « Mot » affiche le mot suivant, « Ligne », « Moitié » et « Page » vous laissent jeter un coup d’œil au texte quelques secondes. Les coups d’œil sont notés dans le rapport."
+],
+[
+"Sens d’un verset",
+"Touchez n’importe quel numéro de verset dans le Mushaf pour voir le sens (traduction de Muhammad Hamidullah) du verset, le sens de ses mots rares (en arabe), ses versets similaires et sa circonstance de révélation si elle est authentique."
+],
+[
+"Écoute des récitateurs",
+"Depuis le menu : « Écoute des récitateurs ». Choisissez un récitateur, le nombre de répétitions et la vitesse. Avec le « Souffleur », le Cheikh récite le verset puis vous le répétez de mémoire."
+],
+[
+"Aide-moi à mémoriser",
+"L’application vous enseigne verset par verset : vous écoutez le verset du Cheikh, le récitez de mémoire pendant qu’elle vous suit, et le liez à ce qui précède."
+],
+[
+"Test et concours",
+"« Test » choisit des emplacements au hasard dans l’étendue et affiche leurs premiers mots ; vous continuez de mémoire et obtenez un score. « Concours de mémorisation » propose le défi du jour, un concours sur un seul appareil, et des défis à envoyer à vos amis."
+],
+[
+"Ma place et mes khatmas",
+"L’application enregistre votre place automatiquement. Créez une khatma (mémorisation, lecture, apprentissage, sens) avec une date de début et un objectif ; l’application compare votre progression au plan."
+],
+[
+"Ma halaqa et mes devoirs",
+"Les élèves rejoignent la halaqa de leur enseignant avec un code, sans compte, et font des devoirs minutés dont les résultats parviennent à l’enseignant. Les enseignants activent le « Mode enseignant » dans les Réglages pour créer halaqas, devoirs, plans, présence, rapports et certificats."
+],
+[
+"Correction sans internet",
+"Dans les Réglages, configurez une fois « Correction automatique sans internet » en étant connecté. Si la connexion est coupée, l’application bascule dessus et vous prévient."
+],
+[
+"Langue",
+"Changez la langue depuis la barre 🌐 en haut du menu. Le Mushaf et la récitation restent en arabe tels quels. Le guide détaillé et l’aide « ? » s’affichent en anglais."
+]
+],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -3987,5 +4036,95 @@
 "مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "Une seconde source de tafsir, à choisir dans Réglages ou « Mise en page »",
 "✍️ خط مقطع البيان": "✍️ Police du clip d’explication",
 "أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "Lignes justifiées, avec la police et la taille de votre choix.",
-"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Lignes justifiées, avec la police et la taille de votre choix"
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Lignes justifiées, avec la police et la taille de votre choix",
+"لا يصل إليّ صوت المايك، فلعل تطبيقًا آخر أو مكالمة تستعمله": "Aucun son ne me parvient du micro ; une autre application ou un appel l’utilise peut-être",
+"لم أسمعك بعد. إن كنت تقرأ فافحص المايك": "Je ne vous ai pas encore entendu. Si vous récitez, vérifiez le micro",
+"أوقفتُ تسجيل صوتك ليسمعك التطبيق؛ جوالك لا يجمع بينهما. وتصل نتيجتك إلى معلمك بلا تسجيل": "J’ai arrêté l’enregistrement pour que l’application vous entende ; votre téléphone ne peut pas faire les deux. Votre résultat parvient à l’enseignant sans enregistrement",
+"أوقفتُ «سجّل تلاوتي» ليسمعك التطبيق؛ جوالك لا يجمع بينهما": "J’ai arrêté « Enregistrer ma récitation » pour que l’application vous entende ; votre téléphone ne peut pas faire les deux",
+"«سجّل تلاوتي» لا يعمل مع التسميع في تطبيق الجوال، لأن المايك لا يخدم اثنين معًا": "« Enregistrer ma récitation » ne fonctionne pas pendant la récitation dans l’application mobile, car le micro ne peut servir aux deux",
+"ابدأ الفحص": "Lancer la vérification",
+"أعد الفحص": "Vérifier à nouveau",
+"جارٍ الفحص": "Vérification en cours",
+"١ من ٢: اقرأ الآن بصوتك المعتاد": "1 sur 2 : récitez maintenant de votre voix habituelle",
+"٢ من ٢: اقرأ الآن هذه الآية": "2 sur 2 : récitez maintenant ce verset",
+"1 من 2: اقرأ الآن بصوتك المعتاد": "1 sur 2 : récitez maintenant de votre voix habituelle",
+"2 من 2: اقرأ الآن هذه الآية": "2 sur 2 : récitez maintenant ce verset",
+"المايك يلتقط صوتك بوضوح": "Le micro capte clairement votre voix",
+"يصل صوتك ضعيفًا": "Votre voix arrive faiblement",
+"لا يصل من المايك أي صوت": "Aucun son ne vient du micro",
+"حولك ضجيج عالٍ يزاحم صوتك": "Un bruit fort autour de vous couvre votre voix",
+"إذن المايك مرفوض لهذا الموقع": "L’accès au micro est refusé pour ce site",
+"لا مايك في هذا الجهاز": "Cet appareil n’a pas de micro",
+"المايك مشغول بتطبيق آخر أو مكالمة": "Le micro est utilisé par une autre application ou un appel",
+"متصفحك لا يتعرّف على الكلام": "Votre navigateur ne reconnaît pas la parole",
+"يفهم التطبيق قراءتك": "L’application comprend votre récitation",
+"يسمعك التطبيق، لكنه لم يفهم قراءتك كما ينبغي": "L’application vous entend, mais n’a pas bien compris votre récitation",
+"لم يفهم المتعرّف شيئًا": "La reconnaissance n’a rien compris",
+"قرّب الجوال من فمك، ولا تغطِّ المايك بيدك أو بغطاء الجوال": "Rapprochez le téléphone de votre bouche et ne couvrez pas le micro avec la main ou la coque",
+"افصل سماعة البلوتوث إن كانت متصلة، فقد يُؤخذ الصوت منها": "Déconnectez le casque Bluetooth ; le son vient peut-être de lui",
+"ابتعد عن مصدر الصوت، أو استعمل سماعة سلكية فيها مايك": "Éloignez-vous du bruit ou utilisez un casque filaire avec micro",
+"أنهِ المكالمة، وأغلق ما يستعمل المايك من التطبيقات والصفحات، ثم أعد الفحص": "Terminez l’appel, fermez les applications et pages qui utilisent le micro, puis vérifiez à nouveau",
+"اسمح بالمايك من إعدادات المتصفح أو الجوال، ثم أعد فتح الصفحة": "Autorisez le micro dans les réglages du navigateur ou du téléphone, puis rouvrez la page",
+"افتح التطبيق في سفاري، وفعّل «الإملاء» من إعدادات الآيفون: عام، ثم لوحة المفاتيح": "Ouvrez l’application dans Safari et activez « Dictée » dans Réglages : Général, puis Clavier",
+"افتح التطبيق في كروم، وتأكد أن تطبيق Google محدّث ومسموح له بالمايك": "Ouvrez l’application dans Chrome et vérifiez que l’application Google est à jour et autorisée à utiliser le micro",
+"التصحيح الآن داخل جهازك وهو تقريبي. إن توفّر الإنترنت فهو أدق": "La correction se fait sur votre appareil et reste approximative. En ligne, elle est plus précise",
+"إن كان الإنترنت ضعيفًا فجرّب شبكة أخرى": "Si la connexion est faible, essayez un autre réseau",
+"من الإعدادات اجعل «دقة المطابقة» متساهلة، فيقلّ التنبيه على ما قرأته صحيحًا": "Dans les réglages, choisissez une « précision de correspondance » souple pour réduire les alertes sur ce que vous avez bien récité",
+"كل شيء على ما يرام. ابدأ التسميع على بركة الله": "Tout va bien. Commencez à réciter, avec la bénédiction d’Allah",
+"جرّب هذا": "Essayez ceci",
+"الذي يسمعك الآن": "Ce qui vous écoute en ce moment",
+"متعرّف الجوال (تطبيق رياحين)": "la reconnaissance du téléphone (application Rayaheen)",
+"متعرّف المتصفح بالإنترنت": "la reconnaissance en ligne du navigateur",
+"افحص المايك": "Vérifier le micro",
+"في نحو ربع دقيقة تعرف: أيصل صوتك إلى التطبيق؟ وهل يفهم قراءتك؟ ولا يُحفظ من صوتك شيء": "En une quinzaine de secondes, vous saurez si votre voix arrive et si votre récitation est comprise. Rien de votre voix n’est conservé",
+"انسخ النتيجة لترسلها إلينا": "Copier le résultat pour nous l’envoyer",
+"نُسخت النتيجة، فألصقها في رسالتك": "Résultat copié ; collez-le dans votre message",
+"حيّاك الله في «تعاهُد»": "Bienvenue dans Taʿāhud",
+"جرّبه الآن بسورة الفاتحة: تختفي الآيات، ثم تظهر كلمةً كلمة كلما قرأت": "Essayez maintenant avec Al-Fatiha : les versets disparaissent, puis apparaissent mot à mot à mesure que vous récitez",
+"سمّع لي الفاتحة": "Écoute ma Fatiha",
+"أقرأ من المصحف": "Lire dans le Mushaf",
+"اختر سورة أخرى": "Choisir une autre sourate",
+"المس العين 👁 متى أردت إخفاء الآيات لتسمّع من حفظك": "Touchez l’œil 👁 quand vous voulez masquer les versets et réciter de mémoire",
+"احفظ بياناتي": "Sauvegarder mes données",
+"ختماتك وسجلك ومواضع أخطائك وإعداداتك في متصفح هذا الجهاز وحده. فاحفظها في ملف، واستعدها متى غيّرت جوالك أو مُسحت بيانات المتصفح": "Vos khatmas, votre historique, vos erreurs et vos réglages ne sont que dans le navigateur de cet appareil. Enregistrez-les dans un fichier et restaurez-les si vous changez de téléphone ou si les données sont effacées",
+"احفظ نسخة الآن": "Enregistrer une copie",
+"استعد من ملف": "Restaurer depuis un fichier",
+"أو ألصق النسخة نصًّا": "Ou collez la copie en texte",
+"استعد من النص": "Restaurer depuis le texte",
+"استعدها": "Restaurer",
+"لا، دعها": "Non, laisser",
+"تراجع عن آخر استعادة": "Annuler la dernière restauration",
+"تسجيلات «ختمتي بصوتي» لا تدخل في هذا الملف لكبر حجمها، ولها نسخة مستقلة في نافذتها": "Les enregistrements « Ma khatma avec ma voix » sont trop volumineux pour ce fichier ; leur copie se fait dans leur fenêtre",
+"في هذه النسخة": "Dans cette copie",
+"وفي هذا الجهاز الآن": "Sur cet appareil maintenant",
+"حُفظت في": "Enregistrée le",
+"الختمات": "Khatmas",
+"والجلسات": "séances",
+"ومواضع الأخطاء": "erreurs",
+"إذا استعدتها حلّت محل ما في هذا الجهاز، ولك أن تتراجع بعدها": "La restauration remplace ce qui est sur cet appareil ; vous pourrez l’annuler ensuite",
+"لم تحفظ نسخة بعد": "Vous n’avez pas encore enregistré de copie",
+"آخر نسخة حفظتها": "Votre dernière copie",
+"حُفظت نسخة من بياناتك في ملف": "Une copie de vos données a été enregistrée",
+"نُسخت بياناتك نصًّا. الصقها في رسالة إلى نفسك واحفظها": "Vos données ont été copiées en texte. Collez-les dans un message à vous-même et gardez-le",
+"انسخ النص الظاهر كله واحفظه في رسالة إلى نفسك": "Copiez tout le texte affiché et gardez-le dans un message à vous-même",
+"هذا ليس ملف بيانات من «تعاهُد»، أو أنه ناقص": "Ce n’est pas un fichier de données Taʿāhud, ou il est incomplet",
+"الملف أكبر من أن يكون نسخة بيانات": "Le fichier est trop gros pour être une copie de données",
+"لم تتسع مساحة المتصفح للنسخة، وبقيت بياناتك كما كانت": "Le navigateur manquait de place ; vos données n’ont pas changé",
+"استُعيدت بياناتك": "Vos données ont été restaurées",
+"رجعت بياناتك كما كانت": "Vos données sont revenues à leur état précédent",
+"احفظ نسخة من بياناتك": "Enregistrez une copie de vos données",
+"ختماتك وسجلك في متصفح هذا الجهاز وحده، وتضيع إن مُسحت بياناته. احفظها في ملف بضغطة": "Vos khatmas et votre historique ne sont que dans ce navigateur et disparaissent si ses données sont effacées. Enregistrez-les d’une touche",
+"«افحص المايك» من القائمة والإعدادات: يقيس قوة صوتك، ثم يريك ما فهمه من قراءتك، ويخبرك بالسبب وما تفعله": "« Vérifier le micro » dans le menu et les réglages : mesure votre voix, montre ce qui a été compris, et indique la cause et la solution",
+"«لم أسمعك بعد»: إذا لم يصل من المايك صوت أخبرك التطبيق، ولم يعدّ سكوته ترددًا منك ولم يكشف لك الكلمات": "« Je ne vous ai pas encore entendu » : si aucun son n’arrive, l’application vous le dit au lieu d’y voir une hésitation",
+"تطبيق رياحين في أندرويد: صار «تعاهُد» يستعمل فيه متعرّف الجوال نفسه بدل النموذج الصغير (بعد تثبيت أحدث نسخة من رياحين)": "Application Rayaheen sur Android : Taʿāhud y utilise désormais la reconnaissance du téléphone au lieu du petit modèle (après installation de la dernière version)",
+"إصلاح: إذا حجب «سجّل تلاوتي» أو تسجيل الواجب الصوت عن المتعرّف أوقفه التطبيق ليسمعك وأخبرك": "Correction : si l’enregistrement empêche la reconnaissance de vous entendre, l’application l’arrête et vous prévient",
+"إصلاح: إذا كان المايك مشغولًا بتطبيق آخر أو مكالمة قال لك التطبيق ذلك، بعد أن كان يطلب منك التأكد من الإنترنت": "Correction : si le micro est pris par une autre application ou un appel, l’application le dit au lieu de vous parler d’Internet",
+"بلاغ «أخطأ التطبيق في سماعي» صار يذكر الجهاز والمتصفح والمتعرّف ونتيجة آخر فحص، فيُعرف السبب أسرع": "Le signalement « mal entendu » indique désormais l’appareil, le navigateur, la reconnaissance et la dernière vérification",
+"«احفظ بياناتي»: نسخة من ختماتك وسجلك وأخطائك وإعداداتك في ملف، تستعيدها في جوال جديد أو بعد مسح المتصفح": "« Sauvegarder mes données » : une copie de vos khatmas, historique, erreurs et réglages, à restaurer sur un nouveau téléphone",
+"أول فتح للتطبيق: الفاتحة ظاهرة، ومعها «سمّع لي الفاتحة» و«أقرأ من المصحف»، بعد أن كانت الصفحة تظهر خالية": "Première ouverture : Al-Fatiha est visible avec deux choix, au lieu d’une page vide",
+"إصلاح: لا تظهر نسبة ١٠٠٪ إلا لمن سلم من الخطأ والتذكير": "Correction : 100 % n’apparaît que sans erreur ni rappel",
+"يقيس صوتك ويريك ما يفهمه التطبيق من قراءتك، ثم يخبرك بالسبب والحل": "Mesure votre voix, montre ce qui est compris, puis indique la cause et la solution",
+"لم أسمعك بعد": "Je ne vous ai pas encore entendu",
+"إذا لم يصل صوتك أخبرك التطبيق ولم يحسبه عليك": "Si votre voix n’arrive pas, l’application vous le dit sans vous pénaliser",
+"ختماتك وسجلك وإعداداتك في ملف تستعيده متى شئت": "Vos khatmas, votre historique et vos réglages dans un fichier à restaurer quand vous voulez"
 }
